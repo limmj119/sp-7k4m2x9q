@@ -145,36 +145,31 @@ button.kid-tag {
 .score-badge b { color: var(--ink); font-size: 16px; }
 .score-badge .sb-sep { color: var(--line); }
 
-/* ---------- Tabs ---------- */
+/* ---------- Tabs (3×2 grid so all 6 tabs stay readable on a 390px phone) ---------- */
 .tabs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
   min-width: 0;
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
   position: sticky; top: 0; z-index: 20;
   background: var(--paper);
   padding: 7px 3px 8px;
   margin-bottom: 4px;
 }
-.tabs::-webkit-scrollbar { display: none; }
 .tab-btn {
   position: relative;
-  flex: 1 0 auto;
-  min-height: 50px;
-  min-width: 44px;
+  min-height: 46px;
+  min-width: 0;
   border-radius: 14px;
   border: 2px solid var(--line);
   background: var(--sheet);
   color: var(--ink);
   font-family: 'Jua', 'Pretendard', sans-serif;
-  font-size: clamp(10.5px, 3.05vw, 15px);
+  font-size: clamp(12px, 3.4vw, 15px);
   letter-spacing: -0.02em;
   line-height: 1.15;
-  padding: 4px 6px;
+  padding: 4px 4px;
   display: flex; align-items: center; justify-content: center;
   white-space: nowrap;
 }
@@ -814,6 +809,107 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   border: 2px dashed var(--line); border-radius: 16px; background: var(--sheet);
 }
 
+/* ---------- 급식 탭 ---------- */
+.lunch-wrap { --lunch-accent: var(--mint); --lunch-accent-ink: var(--mint-ink); --lunch-accent-soft: var(--mint-soft); --lunch-radius: 18px; min-width: 0; }
+.lunch-hero {
+  background: var(--sheet);
+  border: 2px solid var(--line);
+  border-radius: var(--lunch-radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.lunch-hero.has-menu {
+  border-color: var(--lunch-accent);
+  background: linear-gradient(180deg, var(--lunch-accent-soft) 0%, var(--sheet) 78%);
+}
+.lunch-hero-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.lunch-hero-icon { font-size: 34px; line-height: 1; flex: 0 0 auto; }
+.lunch-hero-titles { flex: 1 1 auto; min-width: 0; }
+.lunch-hero-kicker { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.lunch-hero-date {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 22px; line-height: 1.2; color: var(--ink); word-break: keep-all;
+}
+.lunch-flag {
+  flex: 0 0 auto;
+  font-size: 12px; font-weight: 800;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+}
+.lunch-off-note {
+  margin: 0 0 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--sun-soft);
+  color: var(--sun-ink);
+  font-size: 14.5px; font-weight: 800; line-height: 1.4;
+  word-break: keep-all;
+}
+.lunch-hero-sub { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.lunch-next-label { font-size: 12.5px; font-weight: 800; color: var(--lunch-accent-ink); margin: 0 0 6px; }
+.lunch-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.lunch-chip {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px; font-weight: 800; line-height: 1.35;
+  word-break: keep-all;
+}
+.lunch-hero .lunch-chip { background: var(--sheet); font-size: 15.5px; padding: 8px 13px; }
+.lunch-next {
+  background: var(--sheet);
+  border: 2px dashed var(--line);
+  border-radius: var(--lunch-radius);
+  padding: 12px 14px;
+  margin-bottom: 4px;
+  min-width: 0;
+}
+.lunch-next-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.lunch-next-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 18px; color: var(--lunch-accent-ink);
+}
+.lunch-next-date { font-size: 13px; font-weight: 800; color: var(--muted); }
+.lunch-next .lunch-chip { font-size: 13.5px; padding: 5px 10px; }
+.lunch-next-empty { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.lunch-month { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 620px) { .lunch-month { grid-template-columns: 1fr 1fr; } }
+.lunch-day {
+  background: var(--sheet);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 11px 12px;
+  min-width: 0;
+  box-shadow: var(--shadow);
+}
+.lunch-day.is-today { border-color: var(--lunch-accent); background: var(--lunch-accent-soft); }
+.lunch-day.is-holiday { background: var(--paper2); }
+.lunch-day-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.lunch-day-date {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 19px; line-height: 1.15; color: var(--ink);
+}
+.lunch-day-dow { color: var(--lunch-accent-ink); }
+.lunch-day-tags { display: inline-flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.lunch-tag { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+.lunch-tag.today { background: var(--ink); color: var(--paper); }
+.lunch-tag.holiday { background: var(--sun-soft); color: var(--sun-ink); }
+.lunch-day .lunch-chip { font-size: 13.5px; padding: 5px 10px; }
+.lunch-day-empty { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+.lunch-empty-big { margin: 0; padding: 8px 0 2px; font-size: 14.5px; font-weight: 700; color: var(--muted); }
+.lunch-foot { margin: 12px 2px 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%;
@@ -856,6 +952,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     <button type="button" class="tab-btn" role="tab" data-tab="news" id="tabbtn-news" aria-selected="true">오늘 신문</button>
     <button type="button" class="tab-btn" role="tab" data-tab="words" id="tabbtn-words" aria-selected="false">단어장</button>
     <button type="button" class="tab-btn" role="tab" data-tab="roulette" id="tabbtn-roulette" aria-selected="false">룰렛·보관함<span class="tab-count" id="tabBoxCount" hidden></span></button>
+    <button type="button" class="tab-btn" role="tab" data-tab="lunch" id="tabbtn-lunch" aria-selected="false">급식</button>
   </nav>
 
   <!-- ================= 오늘 신문 ================= -->
@@ -926,6 +1023,25 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       </div>
       <div id="boxList" class="box-list"></div>
       <button type="button" class="add-btn" id="addBoardBtn">＋ 뽑기판 상품 추가</button>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <div style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px;">📱 아이 폰 웹앱 주소 (피클 없이 열기)</div>
+      <div style="padding:9px 10px;border-radius:10px;background:var(--sheet);border:1.5px solid var(--line);font-size:12.5px;color:var(--ink);font-weight:700;word-break:break-all;user-select:text;-webkit-user-select:text;">https://limmj119.github.io/sp-7k4m2x9q/j/</div>
+      <a href="https://limmj119.github.io/sp-7k4m2x9q/j/" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:800;text-decoration:none;">열기 · 길게 눌러 주소 복사</a>
+    </div>
+  </section>
+
+  <!-- ================= 급식 ================= -->
+  <section class="panel" data-panel="lunch" id="panel-lunch" hidden>
+    <div class="back-row"><button type="button" class="back-btn" id="backLunchBtn">← 오늘 신문</button></div>
+    <h2 class="panel-title">🍱 급식</h2>
+    <p class="panel-sub">오늘의 점심 메뉴와 이번 달 급식표를 한눈에 봐요.</p>
+    <div class="lunch-wrap" id="lunchWrap">
+      <div class="lunch-hero" id="lunchHero"></div>
+      <div class="lunch-next" id="lunchNext"></div>
+      <h3 class="sec-title" id="lunchMonthTitle">12월 전체 급식표</h3>
+      <div class="lunch-month" id="lunchMonth"></div>
+      <p class="lunch-foot" id="lunchFoot">※ 12/14~12/31 급식표 기준이에요. 다음 달 급식표가 준비되면 이어서 보여 줄게요!</p>
     </div>
   </section>
 
@@ -1045,6 +1161,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 </div>
 
 <script src="issues.js"></script>
+<script src="lunch_menu.js"></script>
 <script src="sync.js"></script>
 <script>
 /* J 쏙쏙 신문 — localStorage 키 (모두 studyplay:j:v1: 접두사, 항목별 분리)
@@ -2785,6 +2902,149 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     if (e.target === this) closeAddSheet();
   });
 
+  /* ================= 급식 ================= */
+  var LUNCH_MENU = window.LUNCH_MENU || {};
+  var LUNCH_DOW = ["일", "월", "화", "수", "목", "금", "토"];
+  var LUNCH_DAYS = (function () {
+    var d = LUNCH_MENU.days || {};
+    return Object.keys(d).sort();
+  })();
+  var LUNCH_NOTES = LUNCH_MENU.notes || {};
+
+  // 기기 시간대와 상관없이 한국 시간(UTC+9)의 오늘 날짜 YYYY-MM-DD
+  function lunchTodayISO() {
+    var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+  function lunchParts(iso) {
+    var p = String(iso || "").split("-");
+    return { y: Number(p[0]) || 0, m: Number(p[1]) || 0, d: Number(p[2]) || 0 };
+  }
+  function lunchDow(iso) {
+    var p = lunchParts(iso);
+    return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
+  }
+  function lunchShift(iso, days) {
+    var p = lunchParts(iso);
+    var t = new Date(Date.UTC(p.y, p.m - 1, p.d + days));
+    return t.getUTCFullYear() + "-" + pad2(t.getUTCMonth() + 1) + "-" + pad2(t.getUTCDate());
+  }
+  function lunchDishes(iso) {
+    var list = (LUNCH_MENU.days || {})[iso];
+    return Array.isArray(list) ? list : [];
+  }
+  function lunchHasMenu(iso) { return lunchDishes(iso).length > 0; }
+  function lunchNote(iso) { return LUNCH_NOTES[iso] || ""; }
+  function lunchShort(iso) { var p = lunchParts(iso); return p.m + "/" + p.d; }
+  function lunchPretty(iso) { return lunchShort(iso) + "(" + LUNCH_DOW[lunchDow(iso)] + ")"; }
+  function lunchLong(iso) {
+    var p = lunchParts(iso);
+    return p.m + "월 " + p.d + "일 " + LUNCH_DOW[lunchDow(iso)] + "요일";
+  }
+  function lunchNextMenu(iso) {
+    for (var i = 0; i < LUNCH_DAYS.length; i++) {
+      if (LUNCH_DAYS[i] > iso && lunchHasMenu(LUNCH_DAYS[i])) return LUNCH_DAYS[i];
+    }
+    return "";
+  }
+  function lunchChips(dishes) {
+    var h = "";
+    for (var i = 0; i < dishes.length; i++) h += '<span class="lunch-chip">' + esc(dishes[i]) + '</span>';
+    return h;
+  }
+  function renderLunch() {
+    var hero = document.getElementById("lunchHero");
+    var next = document.getElementById("lunchNext");
+    var month = document.getElementById("lunchMonth");
+    var title = document.getElementById("lunchMonthTitle");
+    if (!hero || !next || !month) return;
+
+    var today = lunchTodayISO();
+    var todayDishes = lunchDishes(today);
+    var nextISO = lunchNextMenu(today);
+    var isTomorrow = nextISO !== "" && nextISO === lunchShift(today, 1);
+    var h;
+
+    /* 1) 오늘의 급식 히어로 (오늘 급식이 없으면 다음 급식 날을 안내) */
+    if (todayDishes.length) {
+      h = '<div class="lunch-hero-top">' +
+            '<span class="lunch-hero-icon" aria-hidden="true">🍱</span>' +
+            '<div class="lunch-hero-titles">' +
+              '<div class="lunch-hero-kicker">오늘의 급식</div>' +
+              '<div class="lunch-hero-date">' + esc(lunchLong(today)) + '</div>' +
+            '</div>' +
+            '<span class="lunch-flag">오늘</span>' +
+          '</div>' +
+          '<div class="lunch-chips">' + lunchChips(todayDishes) + '</div>';
+      hero.className = "lunch-hero has-menu";
+    } else {
+      var offMsg = "오늘은 급식이 없어요";
+      if (nextISO) offMsg += " · 다음 급식은 " + lunchPretty(nextISO);
+      h = '<div class="lunch-hero-top">' +
+            '<span class="lunch-hero-icon" aria-hidden="true">🍱</span>' +
+            '<div class="lunch-hero-titles">' +
+              '<div class="lunch-hero-kicker">오늘의 급식</div>' +
+              '<div class="lunch-hero-date">' + esc(lunchLong(today)) + '</div>' +
+            '</div>' +
+            '<span class="lunch-flag">오늘</span>' +
+          '</div>' +
+          '<p class="lunch-off-note">' + esc(offMsg) + '</p>';
+      if (lunchNote(today)) h += '<p class="lunch-hero-sub">' + esc(lunchNote(today)) + '</p>';
+      if (nextISO) {
+        h += '<div class="lunch-next-label">다음 급식 · ' + esc(lunchPretty(nextISO)) + '</div>' +
+             '<div class="lunch-chips">' + lunchChips(lunchDishes(nextISO)) + '</div>';
+      } else {
+        h += '<p class="lunch-empty-big">다음 급식 정보는 아직 없어요.</p>';
+      }
+      hero.className = "lunch-hero is-off";
+    }
+    hero.innerHTML = h;
+
+    /* 2) 내일의 급식(다음 급식) 미리보기 */
+    var nh;
+    if (nextISO) {
+      nh = '<div class="lunch-next-head">' +
+             '<span class="lunch-next-title">' + (isTomorrow ? "내일의 급식" : "다음 급식") + '</span>' +
+             '<span class="lunch-next-date">' + esc(lunchPretty(nextISO)) + '</span>' +
+           '</div>' +
+           '<div class="lunch-chips">' + lunchChips(lunchDishes(nextISO)) + '</div>';
+    } else {
+      nh = '<div class="lunch-next-head">' +
+             '<span class="lunch-next-title">다음 급식</span>' +
+           '</div>' +
+           '<p class="lunch-next-empty">다음 급식 정보는 아직 없어요.</p>';
+    }
+    next.innerHTML = nh;
+
+    /* 3) 이번 달 전체 급식표 */
+    var mp = lunchParts(LUNCH_MENU.month || today);
+    if (title) title.textContent = (mp.m || lunchParts(today).m) + "월 전체 급식표";
+    var mh = "";
+    for (var i = 0; i < LUNCH_DAYS.length; i++) {
+      var iso = LUNCH_DAYS[i];
+      var dishes = lunchDishes(iso);
+      var p = lunchParts(iso);
+      var cls = "lunch-day";
+      if (iso === today) cls += " is-today";
+      if (!dishes.length) cls += " is-holiday";
+      var tags = "";
+      if (!dishes.length && lunchNote(iso)) tags += '<span class="lunch-tag holiday">' + esc(lunchNote(iso)) + '</span>';
+      if (iso === today) tags += '<span class="lunch-tag today">오늘</span>';
+      mh += '<article class="' + cls + '" data-date="' + esc(iso) + '">' +
+              '<div class="lunch-day-head">' +
+                '<span class="lunch-day-date">' + p.m + '/' + p.d + ' <span class="lunch-day-dow">' + LUNCH_DOW[lunchDow(iso)] + '</span></span>' +
+                '<span class="lunch-day-tags">' + tags + '</span>' +
+              '</div>';
+      if (dishes.length) {
+        mh += '<div class="lunch-chips">' + lunchChips(dishes) + '</div>';
+      } else {
+        mh += '<p class="lunch-day-empty">이 날은 급식이 없어요.</p>';
+      }
+      mh += '</article>';
+    }
+    month.innerHTML = mh;
+  }
+
   /* ================= 로컬 별명 + 시트 동기화 ================= */
   var NICK_KEY = "studyplay:nick:J";   // 이 기기에만 저장 · 동기화하지 않음
   var SYNC_STATE_TEXT = {
@@ -2889,7 +3149,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   });
 
   function setTab(tab) {
-    var tabs = ["news", "words", "roulette"];
+    var tabs = ["news", "words", "roulette", "lunch"];
     if (tabs.indexOf(tab) === -1) tab = "news";
     state.tab = tab;
     ssSet("tab", tab);
@@ -2905,6 +3165,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     }
     if (tab === "words") { renderWordIssueChips(); renderWordList(); }
     if (tab === "roulette") { renderRouletteIssueTitle(); renderRouletteInfo(); renderBox(); }
+    if (tab === "lunch") { renderLunch(); }
     if (tab === "news") { updateSummary(); renderStudyBar(); }
     else { stopStudyTick(); }
   }
@@ -2914,6 +3175,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   });
   document.getElementById("backWordsBtn").addEventListener("click", function () { setTab("news"); });
   document.getElementById("backRouletteBtn").addEventListener("click", function () { setTab("news"); });
+  document.getElementById("backLunchBtn").addEventListener("click", function () { setTab("news"); });
 
   /* 엄마 비밀번호 시트 버튼 */
   document.getElementById("pinOk").addEventListener("click", submitPinSheet);
@@ -2952,6 +3214,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   renderNewsTab();
   renderWordIssueChips();
   renderWordList();
+  renderLunch();
   renderBox();
   renderRouletteIssueTitle();
   syncWheelToIssue();
