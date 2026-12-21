@@ -145,7 +145,7 @@ button.kid-tag {
 .tabs {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 5px;
+  gap: 4px;
   position: sticky; top: 0; z-index: 20;
   background: var(--paper);
   padding: 6px 0 8px;
@@ -160,7 +160,7 @@ button.kid-tag {
   background: var(--sheet);
   color: var(--ink);
   font-family: 'Jua', 'Pretendard', sans-serif;
-  font-size: clamp(9.2px, 2.65vw, 14.5px);
+  font-size: clamp(8.4px, 2.55vw, 14px);
   letter-spacing: -0.03em;
   line-height: 1.15;
   padding: 4px 1px;
@@ -3095,14 +3095,24 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 
   function toggleUsed(itemId) {
     if (lsGet("use:" + itemId) === "1") {
-      lsDel("use:" + itemId);
-      lsDel("usedat:" + itemId);
-      showToast("미사용으로 되돌렸어요");
-    } else {
-      lsSet("use:" + itemId, "1");
-      lsSet("usedat:" + itemId, todayISO());
-      showToast("사용 완료! 오늘 날짜로 기록했어요");
+      /* 사용 완료 → 미사용(사용 취소)은 엄마 비밀번호 확인 후에만 되돌려요 */
+      var item = null;
+      collectBoxItems().forEach(function (it) { if (it.id === itemId) item = it; });
+      var nm = item && item.label ? ("‘" + item.label + "’") : "이 상품";
+      requireParent(function () {
+        if (lsGet("use:" + itemId) === "1") {
+          lsDel("use:" + itemId);
+          lsDel("usedat:" + itemId);
+          showToast("미사용으로 되돌렸어요");
+        }
+        renderBox();
+        updateTabBoxCount();
+      }, nm + " 상품을 '미사용'으로 되돌리려면 엄마 비밀번호를 확인해 주세요. 사용 완료 기록이 지워지고 다시 미사용 상품이 돼요.");
+      return;
     }
+    lsSet("use:" + itemId, "1");
+    lsSet("usedat:" + itemId, todayISO());
+    showToast("사용 완료! 오늘 날짜로 기록했어요");
     renderBox();
     updateTabBoxCount();
   }

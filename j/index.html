@@ -2689,14 +2689,29 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 
   function toggleUsed(itemId) {
     if (lsGet("use:" + itemId) === "1") {
-      lsDel("use:" + itemId);
-      lsDel("usedat:" + itemId);
-      showToast("미사용으로 되돌렸어요");
-    } else {
-      lsSet("use:" + itemId, "1");
-      lsSet("usedat:" + itemId, todayISO());
-      showToast("사용 완료! 오늘 날짜로 기록했어요");
+      /* 사용 완료 → 미사용(사용 취소)은 엄마 비밀번호 확인 후에만 되돌려요 */
+      var item = null;
+      collectBoxItems().forEach(function (it) { if (it.id === itemId) item = it; });
+      var nm = item && item.label ? ("‘" + item.label + "’") : "이 상품";
+      requireParent(function () {
+        if (lsGet("use:" + itemId) === "1") {
+          lsDel("use:" + itemId);
+          lsDel("usedat:" + itemId);
+          showToast("미사용으로 되돌렸어요");
+        }
+        renderBox();
+        var countEl = document.getElementById("tabBoxCount");
+        if (countEl) {
+          var unused = collectBoxItems().filter(function (it) { return !it.used; }).length;
+          if (unused > 0) { countEl.textContent = String(unused); countEl.hidden = false; }
+          else { countEl.hidden = true; }
+        }
+      }, nm + " 상품을 '미사용'으로 되돌리려면 엄마 비밀번호를 확인해 주세요. 사용 완료 기록이 지워지고 다시 미사용 상품이 돼요.");
+      return;
     }
+    lsSet("use:" + itemId, "1");
+    lsSet("usedat:" + itemId, todayISO());
+    showToast("사용 완료! 오늘 날짜로 기록했어요");
     renderBox();
     var countEl = document.getElementById("tabBoxCount");
     if (countEl) {
