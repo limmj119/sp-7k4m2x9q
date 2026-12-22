@@ -7,7 +7,8 @@
 //   wordBank:[{en,ko,kind:"phonics"|"sight"}] }
 // (영어 코너가 없는 호는 phonics:[], sightWords:[], wordBank:[], complete:false)
 // (공개 미리보기에는 인쇄용 PDF 파일을 포함하지 않습니다.)
-window.J_ISSUES = [
+window.J_ISSUES =
+[
  {
   "id": "2026-12-19",
   "no": 1,
@@ -591,6 +592,528 @@ window.J_ISSUES = [
    {
     "en": "look",
     "ko": "보다/봐라",
+    "kind": "sight"
+   }
+  ],
+  "noEnglishNote": ""
+ },
+ {
+  "id": "2026-12-22",
+  "no": 4,
+  "weekday": "화",
+  "dateLabel": "2026년 12월 22일 화요일",
+  "complete": true,
+  "news": [
+   {
+    "tag": "뉴스 1 · 동물의 비밀",
+    "title": "물 없이도 수십 년 버티는 물곰!",
+    "body": "물곰은 다리 8개, 몸길이 1mm 안팎의 아주 작은 동물이에요. 물이 사라지면 몸을 동그랗게 말고 대사활동을 멈추는 '무수생존' 상태로 수십 년을 버틴답니다! 최근 과학자들은 물곰 세포의 건조질량 밀도가 1mL당 평균 444mg(헬라세포 152mg의 약 3배)이고, 마르면 817mg까지 높아진다는 사실을 밝혔어요. 평소 리보솜의 83%를 휴면 상태로 아껴 두었다가 물이 돌아오면 빠르게 깨운대요!",
+    "think": "물 없이 수십 년을 잠자는 물곰에게 어떤 비밀이 있을까요?"
+   },
+   {
+    "tag": "뉴스 2 · 우주 탐사",
+    "title": "AI와 함께 찾은 새 왜소행성 후보",
+    "body": "전문 천문학자가 아닌 개발자·AI 연구자 3명이 칠레의 베라 C. 루빈 천문대가 2025년에 찍은 우주 사진을 살폈어요. AI 프로그램으로 예상 궤도 약 500억 개를 비교하다가 새로운 천체의 흔적을 찾아낸 거예요! 추정 지름은 약 590km, 태양을 한 바퀴 도는 데 약 410년, 태양빛이 닿는 데도 약 11시간이나 걸린대요. 아직 국제천문연맹(IAU)의 공식 인정을 기다리는 후보랍니다.",
+    "think": "사람과 AI가 힘을 합치면 우주에서 무엇을 더 찾을 수 있을까요?"
+   },
+   {
+    "tag": "뉴스 3 · 동지와 팥죽",
+    "title": "12월 22일은 동지! 붉은 팥죽의 지혜",
+    "body": "2026년 12월 22일 화요일은 일 년 중 밤이 가장 길고 낮이 가장 짧은 '동지'예요. 음력 11월 14일이라 '중동지'라고 부르고, 이날부터 낮이 다시 길어져서 옛사람들은 '작은 설'이라 했어요! 붉은 팥 껍질에는 항산화 성분인 안토시아닌과 폴리페놀, 식이섬유·칼륨·비타민 B1이 풍부해요. 첫 삶은 물은 떫은맛 성분이 우러나 버리고 새 물로 끓이는 것이 지혜랍니다!",
+    "think": "일 년 중 가장 긴 밤, 가족과 어떤 약속을 하면 좋을까요?"
+   }
+  ],
+  "history": [
+   {
+    "tag": "한국사 · 초등 교과 (겨울 절기)",
+    "title": "작은 설, 동지와 달력·팥죽",
+    "body": "조선 시대에도 동지는 '작은 설'이었어요! 임금님은 신하들에게 새해 달력(책력)을 선물했고, 집집마다 붉은 팥죽을 쑤어 나누며 나쁜 기운을 쫓았답니다. 음력 11월 중순에 드는 해는 '중동지'라고 불렀어요."
+   },
+   {
+    "tag": "세계사 · 초등 교과 (가장 긴 밤)",
+    "title": "고대 사람들의 '빛의 축제'",
+    "body": "고대 사람들은 밤이 가장 긴 동지가 지나면 해가 다시 길어지는 것을 보고 '빛이 돌아오는 날'로 축하했어요! 로마에서는 태양신을 기리는 '솔 인빅투스' 축제를 열고, 북유럽 사람들은 불을 밝히며 어둠을 쫓았답니다."
+   }
+  ],
+  "phonics": [
+   {
+    "id": "p1",
+    "badge": "파닉스 1",
+    "title": "첫소리 / 끝소리 고르기",
+    "instruction": "뜻을 보고 빈칸에 들어갈 첫소리나 끝소리 알파벳을 골라 보세요!",
+    "items": [
+     {
+      "id": "p1-0",
+      "q": "① 지도 ( _ ap ) — 첫소리",
+      "options": [
+       "m",
+       "b",
+       "p"
+      ],
+      "answer": "m",
+      "explain": "map(맵)은 지도! 첫소리 m(므) 소리예요."
+     },
+     {
+      "id": "p1-1",
+      "q": "② 암탉 ( he _ ) — 끝소리",
+      "options": [
+       "n",
+       "p",
+       "t"
+      ],
+      "answer": "n",
+      "explain": "hen(헨)은 암탉! 끝소리 n(느) 소리예요."
+     },
+     {
+      "id": "p1-2",
+      "q": "③ 잼 ( _ am ) — 첫소리",
+      "options": [
+       "j",
+       "g",
+       "k"
+      ],
+      "answer": "j",
+      "explain": "jam(잼)은 잼! 첫소리 j(즈) 소리예요."
+     },
+     {
+      "id": "p1-3",
+      "q": "④ 컵 ( cu _ ) — 끝소리",
+      "options": [
+       "p",
+       "b",
+       "t"
+      ],
+      "answer": "p",
+      "explain": "cup(컵)은 컵! 끝소리 p(프) 소리예요."
+     },
+     {
+      "id": "p1-4",
+      "q": "⑤ 염소 ( _ oat ) — 첫소리",
+      "options": [
+       "g",
+       "c",
+       "b"
+      ],
+      "answer": "g",
+      "explain": "goat(고트)는 염소! 첫소리 g(그) 소리예요."
+     },
+     {
+      "id": "p1-5",
+      "q": "⑥ 여우 ( fo _ ) — 끝소리",
+      "options": [
+       "x",
+       "s",
+       "t"
+      ],
+      "answer": "x",
+      "explain": "fox(폭스)는 여우! 끝소리 x(크스) 소리예요."
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "badge": "파닉스 2",
+    "title": "가운데 짧은 모음 (a, e, i, o, u)",
+    "instruction": "소리 내어 읽고 빈칸에 알맞은 모음을 골라 보세요! ★ hat은 '햇'(a), hut은 '헛'(u)!",
+    "items": [
+     {
+      "id": "p2-0",
+      "q": "① h ___ t  (모자)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "a",
+      "explain": "h + a + t = hat! 입을 크게 벌려 '햇'! 모자예요."
+     },
+     {
+      "id": "p2-1",
+      "q": "② h ___ t  (오두막)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "u",
+      "explain": "h + u + t = hut! 입술을 오므려 '헛'! 오두막이에요. hat(햇)과 소리가 달라요."
+     },
+     {
+      "id": "p2-2",
+      "q": "③ b ___ g  (가방)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "a",
+      "explain": "b + a + g = bag! 가운데 '애(a)' 소리예요."
+     },
+     {
+      "id": "p2-3",
+      "q": "④ p ___ n  (펜)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "e",
+      "explain": "p + e + n = pen! 가운데 '에(e)' 소리예요."
+     },
+     {
+      "id": "p2-4",
+      "q": "⑤ s ___ x  (여섯)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "i",
+      "explain": "s + i + x = six! 가운데 '이(i)' 소리예요."
+     },
+     {
+      "id": "p2-5",
+      "q": "⑥ b ___ x  (상자)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "o",
+      "explain": "b + o + x = box! 가운데 '오(o)' 소리예요."
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "badge": "파닉스 3",
+    "title": "라임(Rhyming) 짝꿍 찾기",
+    "instruction": "끝소리가 비슷하게 들리는 짝꿍을 골라 보세요!",
+    "items": [
+     {
+      "id": "p3-0",
+      "q": "① map (지도)와 끝소리가 같은 낱말은?",
+      "options": [
+       "cap (야구 모자)",
+       "pen (펜)",
+       "mix (섞다)"
+      ],
+      "answer": "cap (야구 모자)",
+      "explain": "map과 cap은 둘 다 '-ap(앱)' 소리로 끝나요. 라임 짝꿍!"
+     },
+     {
+      "id": "p3-1",
+      "q": "② hen (암탉)와 끝소리가 같은 낱말은?",
+      "options": [
+       "cap (야구 모자)",
+       "pen (펜)",
+       "fox (여우)"
+      ],
+      "answer": "pen (펜)",
+      "explain": "hen과 pen은 둘 다 '-en(엔)' 소리로 끝나요."
+     },
+     {
+      "id": "p3-2",
+      "q": "③ six (여섯)와 끝소리가 같은 낱말은?",
+      "options": [
+       "mix (섞다)",
+       "pup (강아지)",
+       "pen (펜)"
+      ],
+      "answer": "mix (섞다)",
+      "explain": "six와 mix는 둘 다 '-ix(익스)' 소리로 끝나요."
+     },
+     {
+      "id": "p3-3",
+      "q": "④ box (상자)와 끝소리가 같은 낱말은?",
+      "options": [
+       "fox (여우)",
+       "cap (야구 모자)",
+       "pup (강아지)"
+      ],
+      "answer": "fox (여우)",
+      "explain": "box와 fox는 둘 다 '-ox(옥스)' 소리로 끝나요."
+     },
+     {
+      "id": "p3-4",
+      "q": "⑤ cup (컵)와 끝소리가 같은 낱말은?",
+      "options": [
+       "pup (강아지)",
+       "mix (섞다)",
+       "pen (펜)"
+      ],
+      "answer": "pup (강아지)",
+      "explain": "cup과 pup은 둘 다 '-up(업)' 소리로 끝나요."
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "badge": "파닉스 4",
+    "title": "단어와 뜻 연결하기",
+    "instruction": "단어를 소리 내어 읽고 알맞은 뜻을 골라 보세요! see는 '봐요', love는 '좋아해요'예요.",
+    "items": [
+     {
+      "id": "p4-0",
+      "q": "① see (씨) — 뜻은 무엇일까요?",
+      "options": [
+       "봐요",
+       "좋아해요",
+       "자요"
+      ],
+      "answer": "봐요",
+      "explain": "see(씨)는 '봐요'! 'I see a dog.' = 나는 강아지를 봐요."
+     },
+     {
+      "id": "p4-1",
+      "q": "② love (러브) — 뜻은 무엇일까요?",
+      "options": [
+       "봐요",
+       "좋아해요",
+       "놀아요"
+      ],
+      "answer": "좋아해요",
+      "explain": "love(러브)는 '좋아해요'! 'I love you.' = 너를 좋아해요. see(봐요)와 헷갈리지 마세요!"
+     },
+     {
+      "id": "p4-2",
+      "q": "③ hat (햇) — 뜻은 무엇일까요?",
+      "options": [
+       "오두막",
+       "모자",
+       "지도"
+      ],
+      "answer": "모자",
+      "explain": "hat(햇)은 '모자'! hut(헛)은 '오두막'이에요."
+     },
+     {
+      "id": "p4-3",
+      "q": "④ hut (헛) — 뜻은 무엇일까요?",
+      "options": [
+       "오두막",
+       "모자",
+       "여우"
+      ],
+      "answer": "오두막",
+      "explain": "hut(헛)은 '오두막'! h-a-t는 '햇(모자)', h-u-t는 '헛(오두막)'!"
+     },
+     {
+      "id": "p4-4",
+      "q": "⑤ map (맵) — 뜻은 무엇일까요?",
+      "options": [
+       "지도",
+       "펜",
+       "잼"
+      ],
+      "answer": "지도",
+      "explain": "map(맵)은 '지도'예요."
+     }
+    ]
+   }
+  ],
+  "sightWords": [
+   {
+    "word": "my",
+    "meaning": "나의",
+    "sentence": "This is my hat.",
+    "quiz": {
+     "id": "sw-0",
+     "q": "This is __ hat.",
+     "options": [
+      "my",
+      "can",
+      "play"
+     ],
+     "answer": "my",
+     "explain": "my = 나의. '이건 내 모자예요!'"
+    }
+   },
+   {
+    "word": "can",
+    "meaning": "~할 수 있어요",
+    "sentence": "I can play.",
+    "quiz": {
+     "id": "sw-1",
+     "q": "I __ play.",
+     "options": [
+      "can",
+      "we",
+      "my"
+     ],
+     "answer": "can",
+     "explain": "can = ~할 수 있어요. '나는 놀 수 있어요!'"
+    }
+   },
+   {
+    "word": "play",
+    "meaning": "놀다",
+    "sentence": "We play with a ball.",
+    "quiz": {
+     "id": "sw-2",
+     "q": "We __ with a ball.",
+     "options": [
+      "play",
+      "can",
+      "big"
+     ],
+     "answer": "play",
+     "explain": "play = 놀다. '우리는 공을 가지고 놀아요!'"
+    }
+   },
+   {
+    "word": "we",
+    "meaning": "우리",
+    "sentence": "We see a big moon.",
+    "quiz": {
+     "id": "sw-3",
+     "q": "__ see a big moon.",
+     "options": [
+      "We",
+      "My",
+      "Can"
+     ],
+     "answer": "We",
+     "explain": "we = 우리. '우리는 큰 달을 봐요!'"
+    }
+   },
+   {
+    "word": "big",
+    "meaning": "크다",
+    "sentence": "I see a big box.",
+    "quiz": {
+     "id": "sw-4",
+     "q": "I see a __ box.",
+     "options": [
+      "big",
+      "my",
+      "play"
+     ],
+     "answer": "big",
+     "explain": "big = 크다. '나는 큰 상자를 봐요!'"
+    }
+   }
+  ],
+  "wordBank": [
+   {
+    "en": "map",
+    "ko": "지도",
+    "kind": "phonics"
+   },
+   {
+    "en": "hen",
+    "ko": "암탉",
+    "kind": "phonics"
+   },
+   {
+    "en": "jam",
+    "ko": "잼",
+    "kind": "phonics"
+   },
+   {
+    "en": "cup",
+    "ko": "컵",
+    "kind": "phonics"
+   },
+   {
+    "en": "goat",
+    "ko": "염소",
+    "kind": "phonics"
+   },
+   {
+    "en": "fox",
+    "ko": "여우",
+    "kind": "phonics"
+   },
+   {
+    "en": "hat",
+    "ko": "모자",
+    "kind": "phonics"
+   },
+   {
+    "en": "hut",
+    "ko": "오두막",
+    "kind": "phonics"
+   },
+   {
+    "en": "bag",
+    "ko": "가방",
+    "kind": "phonics"
+   },
+   {
+    "en": "pen",
+    "ko": "펜",
+    "kind": "phonics"
+   },
+   {
+    "en": "six",
+    "ko": "여섯",
+    "kind": "phonics"
+   },
+   {
+    "en": "box",
+    "ko": "상자",
+    "kind": "phonics"
+   },
+   {
+    "en": "cap",
+    "ko": "야구 모자",
+    "kind": "phonics"
+   },
+   {
+    "en": "pup",
+    "ko": "강아지",
+    "kind": "phonics"
+   },
+   {
+    "en": "mix",
+    "ko": "섞다",
+    "kind": "phonics"
+   },
+   {
+    "en": "see",
+    "ko": "봐요",
+    "kind": "phonics"
+   },
+   {
+    "en": "love",
+    "ko": "좋아해요",
+    "kind": "phonics"
+   },
+   {
+    "en": "my",
+    "ko": "나의",
+    "kind": "sight"
+   },
+   {
+    "en": "can",
+    "ko": "~할 수 있어요",
+    "kind": "sight"
+   },
+   {
+    "en": "play",
+    "ko": "놀다",
+    "kind": "sight"
+   },
+   {
+    "en": "we",
+    "ko": "우리",
+    "kind": "sight"
+   },
+   {
+    "en": "big",
+    "ko": "크다",
     "kind": "sight"
    }
   ],
