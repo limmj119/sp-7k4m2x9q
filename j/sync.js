@@ -76,24 +76,88 @@
     pulling = true;
     if (countKeys(pending) === 0) setState("syncing");
     var url = ENDPOINT + "?kid=" + encodeURIComponent(cfg.kid) + "&t=" + Date.now();
-    return request("GET", url).then(function (json) {
+    var otherKidReq = cfg.kid === "J" ? "S" : "J";
+    var otherUrl = ENDPOINT + "?kid=" + encodeURIComponent(otherKidReq) + "&t=" + Date.now();
+    var otherP = request("GET", otherUrl).catch(function () { return null; });
+    return Promise.all([request("GET", url), otherP]).then(function (res) {
       pulling = false;
+      var json = res[0];
+      var otherJson = res[1];
       if (!json || json.ok !== true || !json.data) throw new Error("bad response");
-      var prefix = cfg.kid + ":";
+      /* 다른 아이 쪽 키도 받아 오되, 공용 rb_* 키만 아래 루프에서 골라 쓴다 */
+      if (otherJson && otherJson.ok === true && otherJson.data) {
+        var merged = {};
+        for (var mm in json.data) if (Object.prototype.hasOwnProperty.call(json.data, mm)) merged[mm] = json.data[mm];
+        for (var nn in otherJson.data) if (Object.prototype.hasOwnProperty.call(otherJson.data, nn)) merged[nn] = otherJson.data[nn];
+        json = { ok: true, data: merged };
+      }
+      var otherKid = cfg.kid === "J" ? "S" : "J";
+      var otherNs = cfg.ns.indexOf(":j:") >= 0 ? cfg.ns.replace(":j:", ":s:") : cfg.ns.replace(":s:", ":j:");
+      var shared = {};
       var applied = 0;
-      for (var full in json.data) {
-        if (!Object.prototype.hasOwnProperty.call(json.data, full)) continue;
-        if (full.indexOf(prefix) !== 0) continue;
-        var key = full.slice(prefix.length);
-        if (key.indexOf(cfg.ns) !== 0) continue;
-        var suffix = key.slice(cfg.ns.length);
-        if (Object.prototype.hasOwnProperty.call(pending, suffix)) continue; // this device's newer write wins
-        var raw = json.data[full];
-        var val = (raw === null || raw === undefined) ? "" : String(raw);
+      function isSharedSuffix(sfx) {
+        return sfx !== "rb_kids" && sfx.indexOf("rb_") === 0;
+      }
+      function stampOf(v) {
+        if (v == null) return "";
+        var s = String(v);
+        if (s.charAt(0) !== "{") return "";
+        try {
+          var o = JSON.parse(s);
+          if (o && typeof o.updatedAt === "string" && o.updatedAt) return o.updatedAt;
+          if (o && typeof o.usedDate === "string" && o.usedDate) return o.usedDate;
+          if (o && typeof o.date === "string" && o.date) return o.date;
+        } catch (e) {}
+        return "";
+      }
+      function applyIfMissing(key, suffix, val) {
+        if (Object.prototype.hasOwnProperty.call(pending, suffix)) return; // this device's newer write wins
         var existing = null;
         try { existing = localStorage.getItem(key); } catch (e) {}
         if (existing === null) {
           try { localStorage.setItem(key, val); } catch (e) {}
+          applied++;
+        }
+      }
+      for (var full in json.data) {
+        if (!Object.prototype.hasOwnProperty.call(json.data, full)) continue;
+        var sep = full.indexOf(":");
+        if (sep < 0) continue;
+        var kidPart = full.slice(0, sep);
+        var keyOnly = full.slice(sep + 1);
+        var suffix = "";
+        if (kidPart === cfg.kid) {
+          if (keyOnly.indexOf(cfg.ns) !== 0) continue;
+          suffix = keyOnly.slice(cfg.ns.length);
+        } else if (kidPart === otherKid) {
+          if (keyOnly.indexOf(otherNs) !== 0) continue;
+          suffix = keyOnly.slice(otherNs.length);
+          if (!isSharedSuffix(suffix)) continue;   // 다른 아이의 개인 기록은 받지 않는다
+          if (suffix === "rb_kids") continue;      // 이름이 담긴 키는 시트 동기화에서 뺀다
+        } else {
+          continue;
+        }
+        var raw = json.data[full];
+        var val = (raw === null || raw === undefined) ? "" : String(raw);
+        if (suffix === "rb_kids") continue;
+        if (isSharedSuffix(suffix)) {
+          /* rb_* 공용 키(뽑기판·룰렛): J·S 어느 쪽에서 바뀌든 더 최신 기록을 받는다 */
+          var st = stampOf(val);
+          if (!shared[suffix] || st > shared[suffix].stamp) shared[suffix] = { val: val, stamp: st };
+        } else if (kidPart === cfg.kid) {
+          applyIfMissing(cfg.ns + suffix, suffix, val);
+        }
+      }
+      for (var sf in shared) {
+        if (!Object.prototype.hasOwnProperty.call(shared, sf)) continue;
+        if (Object.prototype.hasOwnProperty.call(pending, sf)) continue;
+        var key2 = cfg.ns + sf;
+        var existing2 = null;
+        try { existing2 = localStorage.getItem(key2); } catch (e) {}
+        var rem = shared[sf];
+        var apply = existing2 === null || (rem.stamp && rem.stamp > stampOf(existing2));
+        if (apply) {
+          try { localStorage.setItem(key2, rem.val); } catch (e) {}
           applied++;
         }
       }
