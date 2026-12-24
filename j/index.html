@@ -2064,6 +2064,66 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   .rb-cell.opened.t3 { background: rgba(75, 214, 168, .18); border-color: #4BD6A8; }
   .rb-cell.opened.t4 { background: rgba(121, 175, 255, .18); border-color: #79AFFF; }
 }
+/* ---------- 신문 퀴즈 · 오늘의 속담 (호수별 선택 필드) ---------- */
+.nq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.nq-item {
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: var(--paper);
+  min-width: 0;
+}
+.nq-q { font-size: 16px; font-weight: 800; margin-bottom: 8px; word-break: keep-all; }
+.nq-q .nq-no { font-family: 'Jua', 'Pretendard', sans-serif; color: var(--sun-ink); margin-right: 2px; }
+.nq-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) { .nq-opts { grid-template-columns: 1fr 1fr; } }
+.nq-opt {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: 54px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 16px; font-weight: 800;
+  text-align: left; line-height: 1.35;
+  word-break: keep-all;
+  transition: transform .08s ease;
+}
+.nq-opt:active { transform: scale(0.98); }
+.nq-opt .nq-num { flex: 0 0 auto; font-size: 21px; line-height: 1; }
+.nq-opt.chosen.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.nq-opt.chosen.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.nq-opt.correct-opt { border-color: var(--good); box-shadow: inset 0 0 0 2px var(--good); }
+.nq-fb { margin-top: 10px; border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.55; }
+.nq-fb.good { background: var(--good-soft); border: 1.5px solid var(--good); color: var(--good); }
+.nq-fb.bad { background: var(--bad-soft); border: 1.5px solid var(--bad); color: var(--bad); }
+.nq-fb .fb-head { font-weight: 800; font-size: 15px; }
+.nq-fb .fb-ans { font-weight: 800; margin-top: 2px; word-break: keep-all; }
+.nq-fb .fb-ex { color: var(--ink); margin-top: 2px; word-break: keep-all; }
+.nq-fb .nq-retry-btn {
+  margin-top: 8px; min-height: 44px;
+  border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--sheet); color: var(--ink);
+  font-size: 13.5px; font-weight: 800; padding: 6px 12px;
+}
+
+.proverb-card {
+  background: var(--gold-soft);
+  border-color: #D9A93F;
+  padding: 16px 16px 14px;
+}
+.proverb-text {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(24px, 6.8vw, 30px);
+  line-height: 1.22;
+  margin: 2px 0 8px;
+  color: var(--sun-ink);
+  word-break: keep-all;
+}
+.proverb-meaning { margin: 0 0 8px; font-size: 16px; font-weight: 700; line-height: 1.6; word-break: keep-all; }
+.proverb-example { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+.proverb-example::before { content: "예 · "; font-weight: 800; }
 
 </style>
 </head>
@@ -2565,6 +2625,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 /* J 쏙쏙 신문 — localStorage 키 (모두 studyplay:j:v1: 접두사, 항목별 분리)
    note:<호수id>:<기사번호>   생각 메모
    pick:<호수id>:<문제id>     선택한 답 (p1-0…p4-4, sw-0…sw-4)
+   nquiz:<호수id>:<문항번호>  신문 퀴즈 선택한 답 (0|1, 문항마다 개별 키)
    read:<호수id>:<단어>       사이트워드 3회 읽기 체크 수(1~3)
    paper:<호수id>             종이로 풀어 룰렛 해금
    spin:<호수id>              룰렛 당첨 기록 JSON {tier,label,short,idx,at}
@@ -3718,6 +3779,82 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     '</article>';
   }
 
+  /* ===== 신문 퀴즈 · 오늘의 속담 (호수 객체에 있을 때만 그려요) ===== */
+  var NQ_NUMS = ["①", "②", "③", "④", "⑤"];
+  function nqNum(n) { return NQ_NUMS[n] || String(n + 1); }
+
+  function nquizHtml(issue) {
+    var h = '<section class="card nquiz-card" aria-label="신문 퀴즈">' +
+      '<span class="badge warm">🧩 신문 퀴즈</span>' +
+      '<h3 class="card-title">오늘 뉴스를 잘 읽었나요?</h3>' +
+      '<p class="card-note">①·② 버튼을 눌러 답을 골라 보세요. 고르는 순간 정답과 해설이 나와요!</p>' +
+      '<div class="nq-list">';
+    issue.newsQuiz.forEach(function (it, i) {
+      var opts = (it.options || []).map(function (o, oi) {
+        return '<button type="button" class="nq-opt" data-opt="' + oi + '" aria-pressed="false">' +
+          '<span class="nq-num" aria-hidden="true">' + nqNum(oi) + '</span>' +
+          '<span>' + esc(o) + '</span>' +
+        '</button>';
+      }).join("");
+      h += '<div class="nq-item" data-qi="' + i + '" data-answer="' + it.answer + '">' +
+        '<div class="nq-q"><span class="nq-no">Q' + (i + 1) + '.</span> ' + esc(it.q) + '</div>' +
+        '<div class="nq-opts" role="group" aria-label="신문 퀴즈 ' + (i + 1) + '번">' + opts + '</div>' +
+        '<div class="nq-fb" hidden role="status">' +
+          '<div class="fb-head"></div>' +
+          '<div class="fb-ans"></div>' +
+          '<div class="fb-ex"></div>' +
+          '<button type="button" class="nq-retry-btn">↺ 다시 풀기</button>' +
+        '</div>' +
+      '</div>';
+    });
+    h += '</div></section>';
+    return h;
+  }
+
+  function refreshNquiz(wrap, issue) {
+    var qi = wrap.getAttribute("data-qi");
+    var answer = parseInt(wrap.getAttribute("data-answer"), 10);
+    var item = (issue.newsQuiz || [])[parseInt(qi, 10)] || {};
+    var opts = item.options || [];
+    var saved = lsGet("nquiz:" + issue.id + ":" + qi);
+    var pick = (saved === null || saved === "") ? -1 : parseInt(saved, 10);
+    if (isNaN(pick)) pick = -1;
+    var btns = wrap.querySelectorAll(".nq-opt");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var oi = parseInt(b.getAttribute("data-opt"), 10);
+      b.classList.remove("chosen", "right", "wrong", "correct-opt");
+      b.setAttribute("aria-pressed", oi === pick ? "true" : "false");
+      if (pick >= 0) {
+        if (oi === pick) b.classList.add("chosen", pick === answer ? "right" : "wrong");
+        if (oi === answer) b.classList.add("correct-opt");
+      }
+    }
+    var fb = wrap.querySelector(".nq-fb");
+    if (pick >= 0 && !isNaN(answer)) {
+      var right = pick === answer;
+      fb.hidden = false;
+      fb.classList.remove("good", "bad");
+      fb.classList.add(right ? "good" : "bad");
+      fb.querySelector(".fb-head").textContent = right ? "정답이에요! 🎉" : "아쉬워요! 다시 골라 보세요 💪";
+      var ansEl = fb.querySelector(".fb-ans");
+      ansEl.hidden = right;
+      ansEl.textContent = "정답: " + nqNum(answer) + " " + (opts[answer] || "");
+      fb.querySelector(".fb-ex").textContent = item.explain || "";
+    } else {
+      fb.hidden = true;
+    }
+  }
+
+  function proverbHtml(p) {
+    return '<section class="card proverb-card" aria-label="오늘의 속담">' +
+      '<span class="badge gold">🍀 오늘의 속담</span>' +
+      '<h3 class="proverb-text">' + esc(p.text) + '</h3>' +
+      '<p class="proverb-meaning">' + esc(p.meaning) + '</p>' +
+      (p.example ? '<p class="proverb-example">' + esc(p.example) + '</p>' : '') +
+    '</section>';
+  }
+
   function qItemHtml(it) {
     var opts = it.options.map(function (o) {
       return '<button type="button" class="opt-btn" data-opt="' + esc(o) + '">' + esc(o) + '</button>';
@@ -3779,6 +3916,12 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     var html = '<div class="back-sticky"><button type="button" class="back-btn small" data-scroll-top="1">↑ 맨 위로</button></div>';
     html += '<h2 class="sec-title">📰 오늘의 뉴스</h2>';
     issue.news.forEach(function (n, i) { html += newsCardHtml(issue, n, i); });
+    if (issue.newsQuiz && issue.newsQuiz.length) {
+      html += nquizHtml(issue);
+    }
+    if (issue.proverb && issue.proverb.text) {
+      html += proverbHtml(issue.proverb);
+    }
     html += '<h2 class="sec-title">🏛️ 한국사 · 세계사 한 컷</h2>';
     html += '<div class="two-col">' + issue.history.map(historyCardHtml).join("") + '</div>';
     if (issue.phonics && issue.phonics.length) {
@@ -3802,6 +3945,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 
     var wraps = document.querySelectorAll("#newsContent .q-item");
     for (var i = 0; i < wraps.length; i++) refreshItem(wraps[i], issue);
+    var nqs = document.querySelectorAll("#newsContent .nq-item");
+    for (var m = 0; m < nqs.length; m++) refreshNquiz(nqs[m], issue);
     var sws = document.querySelectorAll("#newsContent .sw-item");
     for (var j = 0; j < sws.length; j++) refreshRead(sws[j], issue);
   }
@@ -3856,6 +4001,20 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     var toTop = e.target.closest("[data-scroll-top]");
     if (toTop) {
       try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { try { window.scrollTo(0, 0); } catch (e2) {} }
+      return;
+    }
+    var nqOpt = e.target.closest(".nq-opt");
+    if (nqOpt) {
+      var nqWrap = nqOpt.closest(".nq-item");
+      lsSet("nquiz:" + issue.id + ":" + nqWrap.getAttribute("data-qi"), nqOpt.getAttribute("data-opt"));
+      refreshNquiz(nqWrap, issue);
+      return;
+    }
+    var nqRetry = e.target.closest(".nq-retry-btn");
+    if (nqRetry) {
+      var nqRwrap = nqRetry.closest(".nq-item");
+      lsDel("nquiz:" + issue.id + ":" + nqRwrap.getAttribute("data-qi"));
+      refreshNquiz(nqRwrap, issue);
       return;
     }
     var opt = e.target.closest(".opt-btn");

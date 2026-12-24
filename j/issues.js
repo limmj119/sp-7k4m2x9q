@@ -4,8 +4,11 @@
 //   news:[{tag,title,body,think}], history:[{tag,title,body}],
 //   phonics:[{id,badge,title,instruction,items:[{id,q,options,answer,explain}]}],
 //   sightWords:[{word,meaning,sentence,quiz:{id,q,options,answer,explain}}],
-//   wordBank:[{en,ko,kind:"phonics"|"sight"}] }
+//   wordBank:[{en,ko,kind:"phonics"|"sight"}],
+//   newsQuiz:[{q,options:[…],answer:인덱스,explain}],   // 선택: 신문 퀴즈 (2지선다)
+//   proverb:{text,meaning,example} }                    // 선택: 오늘의 속담
 // (영어 코너가 없는 호는 phonics:[], sightWords:[], wordBank:[], complete:false)
+// (newsQuiz·proverb 는 없는 호가 있어도 오류 없이 생략됨)
 // (공개 미리보기에는 인쇄용 PDF 파일을 포함하지 않습니다.)
 window.J_ISSUES =
 [
@@ -2187,6 +2190,40 @@ window.J_ISSUES =
     "kind": "sight"
    }
   ],
-  "noEnglishNote": ""
+  "noEnglishNote": "",
+  "newsQuiz": [
+   {
+    "q": "오늘 밤 뜨는 보름달은 왜 '슈퍼문'이라고 부를까요?",
+    "options": [
+     "달이 지구에 아주 가까워서",
+     "달이 네모 모양이어서"
+    ],
+    "answer": 0,
+    "explain": "달이 지구에 약 35만 6천 km까지 가까워져서 평소보다 크고 밝게 보여요!"
+   },
+   {
+    "q": "보이저 1호가 지구에서 떨어진 '1광일'은 어떤 거리일까요?",
+    "options": [
+     "기차가 하루 동안 가는 거리",
+     "빛이 하루 동안 가는 거리"
+    ],
+    "answer": 1,
+    "explain": "빛이 하루 동안 가는 거리로, 약 259억 km나 되는 아주 먼 거리예요!"
+   },
+   {
+    "q": "진짜 사슴은 어떤 빛을 받아서 반짝일까요?",
+    "options": [
+     "눈에 안 보이는 자외선",
+     "손전등 파란 불빛"
+    ],
+    "answer": 0,
+    "explain": "햇빛에 든 '자외선'을 받아 다른 빛으로 다시 내보내요. 사슴끼리 신호를 보내는 데 쓸 수 있대요!"
+   }
+  ],
+  "proverb": {
+   "text": "천 리 길도 한 걸음부터",
+   "meaning": "아주 멀고 큰 일도 작은 첫 걸음부터 시작한다는 뜻이에요.",
+   "example": "49년째 날아가는 보이저 1호처럼, 우리도 매일 한 걸음씩!"
+  }
  }
 ];
