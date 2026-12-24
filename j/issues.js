@@ -1656,4 +1656,537 @@ window.J_ISSUES =
   ],
   "noEnglishNote": ""
  }
+,
+ {
+  "id": "2026-12-24",
+  "no": 6,
+  "weekday": "목",
+  "dateLabel": "2026년 12월 24일 목요일",
+  "complete": true,
+  "news": [
+   {
+    "tag": "뉴스 1 · 우주 · 슈퍼문",
+    "title": "크리스마스이브에 뜨는 슈퍼문!",
+    "body": "오늘 12월 24일 밤, 8년 만에 가장 크고 밝은 보름달 '슈퍼문'이 떠요! 달은 지구 둘레를 타원 모양으로 돌기 때문에 가까워질 때도, 멀어질 때도 있어요. 오늘은 달이 약 35만 6천 km까지 가까워져 평소 보름달보다 크기는 약 7%, 밝기는 약 15% 더 커 보여요. 달은 오후 5시 19분에 동쪽 지평선에서 떠서 10분 뒤인 5시 29분에 가장 가깝고 크게 보여요. 다음에 이만큼 가까운 슈퍼문은 2028년 2월에 온대요!",
+    "think": "오늘 밤 슈퍼문을 볼 수 있다면 어떤 소원을 빌까요?"
+   },
+   {
+    "tag": "뉴스 2 · 우주 탐사",
+    "title": "보이저 1호, 1광일까지 갔다!",
+    "body": "1977년에 지구를 떠난 우주선 '보이저 1호'가 인류가 만든 물체 가운데 처음으로 지구에서 '1광일'만큼 먼 곳에 도착했어요. 1광일은 빛이 하루 동안 가는 거리로 약 259억 km나 돼요! 그런데 보이저 1호는 지난달 17일부터 관측 정보를 보내지 못했어요. 신호가 지구에 닿는 데만 하루가 걸려서, 과학자들은 한 달 가까이 차근차근 고쳐 최근 다시 과학 정보를 받았답니다. 원래 5년만 일하려고 만든 우주선이 이제 49년째 성간 공간을 날고 있어요!",
+    "think": "보이저 1호에게 지구 소식을 한 줄로 보낸다면?"
+   },
+   {
+    "tag": "뉴스 3 · 동물의 비밀",
+    "title": "진짜 사슴도 빛을 낸다고?",
+    "body": "크리스마스 이야기의 빨간 코 루돌프는 상상이지만, 진짜 사슴도 빛을 낸대요! 미국 조지아대학교 연구팀이 하얀꼬리사슴 48마리의 털과 샘을 살펴봤어요. 사슴은 반딧불이처럼 스스로 빛을 만드는 게 아니라, 햇빛에 든 눈에 안 보이는 '자외선'을 받아 다른 빛으로 다시 내보내요. 사람 눈에는 잘 안 보여도 사슴에게 잘 보이는 빛이라, 서로 신호를 보내는 데 쓸 수 있다고 해요. 사슴의 빛은 먹이를 많이 먹는 가을에 가장 밝고 겨울에는 어두워진대요. 꼬리와 발가락 사이가 특히 밝았어요!",
+    "think": "사슴끼리만 보이는 빛으로 무슨 이야기를 나눌까요?"
+   }
+  ],
+  "history": [
+   {
+    "tag": "한국사 · 초등 교과 (우리 문화유산)",
+    "title": "밤하늘을 보던 돌탑, 첨성대",
+    "body": "경주에는 신라 선덕여왕 때 만든 '첨성대'가 있어요. 높이 약 9m로 돌을 27단 쌓고 맨 위에 '井' 모양 돌을 얹었어요. 옛 책에는 '사람이 가운데로 오르내리며 하늘을 관측했다'고 적혀 있어요. 동양에서 가장 오래된 천문대이고 국보랍니다."
+   },
+   {
+    "tag": "세계사 · 초등 교과 (크리스마스 문화)",
+    "title": "산타클로스의 진짜 이름, 니콜라오",
+    "body": "산타클로스는 4세기 미라(지금의 튀르키예)의 주교 '성 니콜라오'에서 시작됐어요. 가난한 세 자매에게 몰래 금화 자루를 준 이야기가 전해져요. 네덜란드의 '신터클라스'가 미국에서 '산타클로스'가 됐답니다."
+   }
+  ],
+  "phonics": [
+   {
+    "id": "p1",
+    "badge": "파닉스 1",
+    "title": "첫소리 / 끝소리 고르기",
+    "instruction": "뜻을 보고 빈칸에 들어갈 첫소리나 끝소리 알파벳을 골라 보세요! (T~Z 새 소리)",
+    "items": [
+     {
+      "id": "p1-0",
+      "q": "① 호랑이 ( _ iger ) — 첫소리",
+      "options": [
+       "t",
+       "p",
+       "r"
+      ],
+      "answer": "t",
+      "explain": "tiger(타이거)는 호랑이! 첫소리 t(트) 소리예요."
+     },
+     {
+      "id": "p1-1",
+      "q": "② 우산 ( _ mbrella ) — 첫소리",
+      "options": [
+       "u",
+       "a",
+       "o"
+      ],
+      "answer": "u",
+      "explain": "umbrella(엄브렐러)는 우산! 첫소리 u(어) 소리예요."
+     },
+     {
+      "id": "p1-2",
+      "q": "③ 노란색 ( _ ellow ) — 첫소리",
+      "options": [
+       "y",
+       "j",
+       "w"
+      ],
+      "answer": "y",
+      "explain": "yellow(옐로)는 노란색! 첫소리 y(이) 소리예요."
+     },
+     {
+      "id": "p1-3",
+      "q": "④ 얼룩말 ( _ ebra ) — 첫소리",
+      "options": [
+       "z",
+       "s",
+       "x"
+      ],
+      "answer": "z",
+      "explain": "zebra(지브러)는 얼룩말! 첫소리 z(즈) 소리예요."
+     },
+     {
+      "id": "p1-4",
+      "q": "⑤ 여우 ( fo _ ) — 끝소리",
+      "options": [
+       "x",
+       "s",
+       "n"
+      ],
+      "answer": "x",
+      "explain": "fox(폭스)는 여우! 끝소리 x(엑스) 소리예요."
+     },
+     {
+      "id": "p1-5",
+      "q": "⑥ 바이올린 ( _ iolin ) — 첫소리",
+      "options": [
+       "v",
+       "b",
+       "f"
+      ],
+      "answer": "v",
+      "explain": "violin(바이올린)은 바이올린! 첫소리 v(브) 소리예요."
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "badge": "파닉스 2",
+    "title": "빈 모음 채우기 (a, e, i, o, u)",
+    "instruction": "소리 내어 읽고 빈칸에 알맞은 모음을 골라 보세요! ★ net '넷'(e) ≠ nut '넛'(u) 복습",
+    "items": [
+     {
+      "id": "p2-0",
+      "q": "① t ___ ger  (호랑이)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "i",
+      "explain": "t + i + ger = tiger! '타이거' 소리, 호랑이예요."
+     },
+     {
+      "id": "p2-1",
+      "q": "② b ___ x  (상자)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "o",
+      "explain": "b + o + x = box! '박스' 소리, 상자예요."
+     },
+     {
+      "id": "p2-2",
+      "q": "③ f ___ x  (여우)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "o",
+      "explain": "f + o + x = fox! '폭스' 소리, 여우예요."
+     },
+     {
+      "id": "p2-3",
+      "q": "④ w ___ ter  (물)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "a",
+      "explain": "w + a + ter = water! '워터' 소리, 물이에요."
+     },
+     {
+      "id": "p2-4",
+      "q": "⑤ n ___ t  (그물)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "e",
+      "explain": "n + e + t = net! '넷' 소리, 그물이에요. 어제 배운 그물 단어 복습!"
+     },
+     {
+      "id": "p2-5",
+      "q": "⑥ n ___ t  (호두)",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "u",
+      "explain": "n + u + t = nut! 입술을 오므려 '넛' 소리, 호두예요. net(넷)과 꼭 구별해요!"
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "badge": "파닉스 3",
+    "title": "라임(Rhyming) 짝꿍 찾기",
+    "instruction": "끝소리가 비슷하게 들리는 짝꿍을 골라 보세요!",
+    "items": [
+     {
+      "id": "p3-0",
+      "q": "① fox (여우)와 끝소리가 같은 낱말은?",
+      "options": [
+       "box (상자)",
+       "cat (고양이)",
+       "sun (해)"
+      ],
+      "answer": "box (상자)",
+      "explain": "fox와 box는 둘 다 '-ox(옥스)' 소리로 끝나요. 라임 짝꿍!"
+     },
+     {
+      "id": "p3-1",
+      "q": "② hat (모자)와 끝소리가 같은 낱말은?",
+      "options": [
+       "cat (고양이)",
+       "bed (침대)",
+       "pig (돼지)"
+      ],
+      "answer": "cat (고양이)",
+      "explain": "hat과 cat은 둘 다 '-at(앳)' 소리로 끝나요. hat은 '햇', hut(오두막)과 헷갈리지 마세요!"
+     },
+     {
+      "id": "p3-2",
+      "q": "③ net (그물)와 끝소리가 같은 낱말은?",
+      "options": [
+       "wet (젖은)",
+       "run (달리다)",
+       "box (상자)"
+      ],
+      "answer": "wet (젖은)",
+      "explain": "net과 wet은 둘 다 '-et(엣)' 소리로 끝나요."
+     },
+     {
+      "id": "p3-3",
+      "q": "④ sun (해)와 끝소리가 같은 낱말은?",
+      "options": [
+       "run (달리다)",
+       "three (셋)",
+       "wet (젖은)"
+      ],
+      "answer": "run (달리다)",
+      "explain": "sun과 run은 둘 다 '-un(언)' 소리로 끝나요."
+     },
+     {
+      "id": "p3-4",
+      "q": "⑤ tree (나무)와 끝소리가 같은 낱말은?",
+      "options": [
+       "three (셋)",
+       "cat (고양이)",
+       "fox (여우)"
+      ],
+      "answer": "three (셋)",
+      "explain": "tree와 three는 둘 다 '-ee(이)' 소리로 끝나요."
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "badge": "파닉스 4",
+    "title": "단어와 뜻 연결하기",
+    "instruction": "단어를 소리 내어 읽고 알맞은 뜻을 골라 보세요! rabbit(R)·see vs love·hat/hut 복습",
+    "items": [
+     {
+      "id": "p4-0",
+      "q": "① rabbit (래빗) — 뜻은 무엇일까요?",
+      "options": [
+       "토끼",
+       "여우",
+       "얼룩말"
+      ],
+      "answer": "토끼",
+      "explain": "rabbit(래빗)은 '토끼'! 어제 R 소리가 잠깐 헷갈렸지? r은 '르' 소리예요."
+     },
+     {
+      "id": "p4-1",
+      "q": "② see (씨) — 뜻은 무엇일까요?",
+      "options": [
+       "봐요",
+       "좋아해요",
+       "자요"
+      ],
+      "answer": "봐요",
+      "explain": "see(씨)는 '봐요'! 'I see a star.' = 나는 별을 봐요."
+     },
+     {
+      "id": "p4-2",
+      "q": "③ love (러브) — 뜻은 무엇일까요?",
+      "options": [
+       "봐요",
+       "좋아해요",
+       "놀아요"
+      ],
+      "answer": "좋아해요",
+      "explain": "love(러브)는 '좋아해요'! 'I love you.' = 너를 좋아해요. see(봐요)와 헷갈리지 마세요!"
+     },
+     {
+      "id": "p4-3",
+      "q": "④ hut (헛) — 뜻은 무엇일까요?",
+      "options": [
+       "모자",
+       "오두막",
+       "우산"
+      ],
+      "answer": "오두막",
+      "explain": "hut(헛)은 '오두막'! hat(햇)은 '모자'예요."
+     },
+     {
+      "id": "p4-4",
+      "q": "⑤ tiger (타이거) — 뜻은 무엇일까요?",
+      "options": [
+       "사자",
+       "호랑이",
+       "토끼"
+      ],
+      "answer": "호랑이",
+      "explain": "tiger(타이거)는 '호랑이'! 오늘 배운 T 첫소리 단어예요."
+     }
+    ]
+   }
+  ],
+  "sightWords": [
+   {
+    "word": "to",
+    "meaning": "~에, ~로",
+    "sentence": "I go to school.",
+    "quiz": {
+     "id": "sw-0",
+     "q": "I go ___ school.",
+     "options": [
+      "to",
+      "on",
+      "this"
+     ],
+     "answer": "to",
+     "explain": "to = ~에, ~로. '나는 학교에 가요!'"
+    }
+   },
+   {
+    "word": "you",
+    "meaning": "너, 당신",
+    "sentence": "I love you.",
+    "quiz": {
+     "id": "sw-1",
+     "q": "I love ___.",
+     "options": [
+      "you",
+      "to",
+      "have"
+     ],
+     "answer": "you",
+     "explain": "you = 너. '나는 너를 좋아해요!' see(봐요)와 love(좋아해요)도 기억나지?"
+    }
+   },
+   {
+    "word": "have",
+    "meaning": "가지다",
+    "sentence": "I have a red hat.",
+    "quiz": {
+     "id": "sw-2",
+     "q": "I ___ a red hat.",
+     "options": [
+      "have",
+      "on",
+      "to"
+     ],
+     "answer": "have",
+     "explain": "have = 가지다. '나는 빨간 모자를 가졌어요!'"
+    }
+   },
+   {
+    "word": "on",
+    "meaning": "~위에",
+    "sentence": "The cat is on the bed.",
+    "quiz": {
+     "id": "sw-3",
+     "q": "The cat is ___ the bed.",
+     "options": [
+      "on",
+      "to",
+      "you"
+     ],
+     "answer": "on",
+     "explain": "on = ~위에. '고양이가 침대 위에 있어요!'"
+    }
+   },
+   {
+    "word": "this",
+    "meaning": "이것",
+    "sentence": "This is my book.",
+    "quiz": {
+     "id": "sw-4",
+     "q": "___ is my book.",
+     "options": [
+      "This",
+      "On",
+      "Have"
+     ],
+     "answer": "This",
+     "explain": "this = 이것. '이것은 내 책이에요!'"
+    }
+   }
+  ],
+  "wordBank": [
+   {
+    "en": "tiger",
+    "ko": "호랑이",
+    "kind": "phonics"
+   },
+   {
+    "en": "umbrella",
+    "ko": "우산",
+    "kind": "phonics"
+   },
+   {
+    "en": "yellow",
+    "ko": "노란색",
+    "kind": "phonics"
+   },
+   {
+    "en": "zebra",
+    "ko": "얼룩말",
+    "kind": "phonics"
+   },
+   {
+    "en": "fox",
+    "ko": "여우",
+    "kind": "phonics"
+   },
+   {
+    "en": "violin",
+    "ko": "바이올린",
+    "kind": "phonics"
+   },
+   {
+    "en": "box",
+    "ko": "상자",
+    "kind": "phonics"
+   },
+   {
+    "en": "water",
+    "ko": "물",
+    "kind": "phonics"
+   },
+   {
+    "en": "hat",
+    "ko": "모자",
+    "kind": "phonics"
+   },
+   {
+    "en": "net",
+    "ko": "그물",
+    "kind": "phonics"
+   },
+   {
+    "en": "wet",
+    "ko": "젖은",
+    "kind": "phonics"
+   },
+   {
+    "en": "sun",
+    "ko": "해",
+    "kind": "phonics"
+   },
+   {
+    "en": "run",
+    "ko": "달리다",
+    "kind": "phonics"
+   },
+   {
+    "en": "tree",
+    "ko": "나무",
+    "kind": "phonics"
+   },
+   {
+    "en": "three",
+    "ko": "셋",
+    "kind": "phonics"
+   },
+   {
+    "en": "rabbit",
+    "ko": "토끼",
+    "kind": "phonics"
+   },
+   {
+    "en": "see",
+    "ko": "봐요",
+    "kind": "phonics"
+   },
+   {
+    "en": "love",
+    "ko": "좋아해요",
+    "kind": "phonics"
+   },
+   {
+    "en": "hut",
+    "ko": "오두막",
+    "kind": "phonics"
+   },
+   {
+    "en": "to",
+    "ko": "~에, ~로",
+    "kind": "sight"
+   },
+   {
+    "en": "you",
+    "ko": "너, 당신",
+    "kind": "sight"
+   },
+   {
+    "en": "have",
+    "ko": "가지다",
+    "kind": "sight"
+   },
+   {
+    "en": "on",
+    "ko": "~위에",
+    "kind": "sight"
+   },
+   {
+    "en": "this",
+    "ko": "이것",
+    "kind": "sight"
+   }
+  ],
+  "noEnglishNote": ""
+ }
 ];
