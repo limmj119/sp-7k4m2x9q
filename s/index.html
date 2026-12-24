@@ -128,6 +128,43 @@ button.kid-tag {
   background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
 }
+/* 날짜 선택 드롭다운 (상단 호수 선택기와 같은 모양) */
+.date-select-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.date-select {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--sheet);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 8px 36px 8px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 21px) calc(50% - 3px), calc(100% - 15px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.date-select:disabled { opacity: .6; }
+.lunch-day { cursor: pointer; }
+.lunch-day.is-picked { border-color: var(--lunch-accent-ink); box-shadow: 0 0 0 2px var(--lunch-accent-soft); }
+.lunch-day.is-picked.is-today { border-color: var(--lunch-accent); }
 .score-badge {
   flex: 0 1 auto;
   display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
@@ -141,36 +178,44 @@ button.kid-tag {
 .score-badge b { color: var(--ink); font-size: 16px; }
 .score-badge .sb-sep { color: var(--line); }
 
-/* ---------- Tabs (3×2 grid so all 6 tabs stay readable on a 390px phone) ---------- */
+/* ---------- Tabs (메인 텍스트 탭 + 오른쪽 끝 컴팩트 아이콘 버튼 2개: 룰렛·급식) ---------- */
 .tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  min-width: 0;
-  max-width: 100%;
+  display: flex; align-items: stretch; gap: 4px;
+  min-width: 0; max-width: 100%;
   position: sticky; top: 0; z-index: 20;
   background: var(--paper);
-  padding: 6px 0 8px;
+  padding: 7px 4px 8px;
   margin-bottom: 4px;
 }
+.tab-main { display: flex; align-items: stretch; gap: 4px; flex: 1 1 auto; min-width: 0; }
+.tab-icons { display: flex; align-items: stretch; gap: 4px; flex: 0 0 auto; }
 .tab-btn {
   position: relative;
   min-height: 46px;
-  min-width: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 2px solid var(--line);
   background: var(--sheet);
   color: var(--ink);
   font-family: 'Jua', 'Pretendard', sans-serif;
-  font-size: clamp(12px, 3.4vw, 15px);
-  letter-spacing: -0.03em;
+  font-size: clamp(11.5px, 3.3vw, 15px);
+  letter-spacing: -0.02em;
   line-height: 1.15;
   padding: 4px 4px;
   display: flex; align-items: center; justify-content: center;
   white-space: nowrap;
+  transition: transform .08s ease;
 }
+.tab-btn:active { transform: scale(.96); }
+.tab-main .tab-btn { flex: 1 1 auto; min-width: 0; padding: 4px 3px; }
 .tab-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
 @media (prefers-color-scheme: dark) { .tab-btn.active { color: #0F1720; } }
+
+.tab-btn.tab-icon {
+  flex: 0 0 44px; width: 44px; padding: 0;
+  border-radius: 14px;
+}
+.tab-ico { display: block; width: 25px; height: 25px; }
+.tab-icon.active .ico-hub { fill: var(--navy); }
 .tab-count {
   position: absolute; top: -6px; right: -4px;
   min-width: 20px; height: 20px; padding: 0 5px;
@@ -180,8 +225,13 @@ button.kid-tag {
   font-size: 11.5px; font-weight: 800;
   display: inline-flex; align-items: center; justify-content: center;
   border: 2px solid var(--paper);
+  line-height: 1;
 }
-
+/* 좁은 화면(<380px)에서는 아이콘 버튼만 오른쪽 아래 줄로 내려 메인 탭 글자가 잘리지 않게 한다 */
+@media (max-width: 379px) {
+  .tabs { flex-wrap: wrap; row-gap: 4px; }
+  .tab-icons { margin-left: auto; }
+}
 /* ---------- Panels / common ---------- */
 .panel { display: block; min-width: 0; }
 .sec-title {
@@ -211,6 +261,18 @@ button.kid-tag {
   font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15px;
 }
 @media (prefers-color-scheme: dark) { .issue-date .issue-no { color: #0F1720; } }
+.issue-date-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.issue-date-row .issue-date { margin-bottom: 0; min-width: 0; }
+.print-mini-btn {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--sheet); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; line-height: 1;
+  white-space: nowrap;
+}
+.print-mini-btn:active { transform: scale(0.96); }
 .progress-strip { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .ps-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--muted); }
 .ps-top b { color: var(--ink); }
@@ -780,6 +842,69 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 .rv-wrong { color: var(--bad); font-size: 13px; }
 .rv-actions { display: flex; flex-direction: column; gap: 8px; }
 
+/* ---------- 캣츠잉글리쉬 탭 ---------- */
+.cats-head-card { display: flex; flex-direction: column; gap: 8px; }
+.cats-meta { font-size: 13.5px; font-weight: 800; color: var(--muted); }
+.cats-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 26px; line-height: 1.2; margin: 0; color: var(--ink); }
+.cats-audio-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 54px;
+  border-radius: 14px; border: 2px solid var(--teal);
+  background: var(--teal); color: #FFFFFF;
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px;
+  text-decoration: none; box-shadow: var(--shadow);
+}
+@media (prefers-color-scheme: dark) { .cats-audio-btn { color: #0F1720; } }
+.cats-audio-btn:active { transform: scale(0.98); }
+.cats-audio-note { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.cats-score-card { text-align: center; }
+.cats-score-top { display: flex; align-items: baseline; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.cats-score-num { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 28px; line-height: 1.1; color: var(--navy-ink); }
+.cats-score-pct { font-size: 16px; font-weight: 900; color: var(--teal-ink); }
+.cats-score-msg { margin-top: 4px; font-size: 14px; font-weight: 800; color: var(--ink); }
+.cats-score-sub { margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.cats-passage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.cats-passage-head h3 { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; margin: 0; color: var(--navy-ink); }
+.cats-passage-head span { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.cats-para { margin: 0 0 16px; font-size: 17px; line-height: 2.2; word-break: normal; }
+.cats-para:last-child { margin-bottom: 0; }
+.cats-blank-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 3px 2px; }
+.cats-blank {
+  min-height: 42px; height: 42px;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px; font-weight: 800;
+  text-align: center;
+  padding: 4px 8px;
+  line-height: 1.2;
+}
+.cats-blank.ok { border-color: var(--good); background: var(--good-soft); color: var(--good); }
+.cats-blank.ng { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.cats-ans { display: block; margin-top: 2px; font-size: 12px; font-weight: 800; color: var(--bad); line-height: 1.2; white-space: nowrap; }
+.cats-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.cats-btn {
+  min-height: 50px; padding: 8px 10px;
+  border-radius: 12px; border: 2px solid var(--navy);
+  background: var(--navy); color: #FFFFFF;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(13.5px, 3.9vw, 16px);
+  box-shadow: var(--shadow);
+  word-break: keep-all;
+}
+@media (prefers-color-scheme: dark) { .cats-btn { color: #0F1720; } }
+.cats-btn:active { transform: scale(0.98); }
+.cats-btn.light { background: var(--sheet); color: var(--ink); border-color: var(--line); border-width: 1.5px; }
+.cats-btn.ghost { background: transparent; color: var(--navy-ink); border-color: var(--navy); border-width: 1.5px; }
+.cats-btn.wide { grid-column: 1 / -1; }
+.cats-answers-card h3 { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; margin: 0 0 8px; color: var(--navy-ink); }
+.cats-answers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 0; padding: 0; list-style: none; }
+.cats-answers-grid li { font-size: 14px; font-weight: 800; display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+.cats-answers-grid .cats-a-no { color: var(--muted); font-size: 12px; min-width: 18px; text-align: right; flex: 0 0 auto; }
+.cats-answers-grid .cats-a-word { color: var(--teal-ink); word-break: break-word; }
+@media (min-width: 560px) { .cats-answers-grid { grid-template-columns: repeat(3, 1fr); } }
+
 /* ---------- 급식 탭 ---------- */
 .lunch-wrap { --lunch-accent: var(--teal); --lunch-accent-ink: var(--teal-ink); --lunch-accent-soft: var(--teal-soft); --lunch-radius: 16px; min-width: 0; }
 .lunch-hero {
@@ -898,10 +1023,579 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   .tabs, .wheel-card, .toast, .sheet-backdrop { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* ---------- 전화영어: 5칸 도장판 · 풀센텐스 미션 · 보상 건의 (sp-*) ---------- */
+.sp-card { background: var(--sheet); border: 2px solid var(--line); border-radius: 18px; padding: 14px; margin: 0 0 12px; box-shadow: var(--shadow); min-width: 0; }
+.sp-card-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 20px; line-height: 1.25; margin: 0 0 2px; color: var(--ink); }
+.sp-card-sub { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+
+/* 5칸 도장판 */
+.sp-board-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.sp-board-titlewrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.sp-board-kicker { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; line-height: 1.2; color: var(--ink); }
+.sp-week-pill { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--paper2); color: var(--muted); border: 1.5px solid var(--line); white-space: nowrap; }
+.sp-count { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.sp-count b { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 25px; line-height: 1; color: var(--ink); }
+.sp-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; max-width: 430px; margin: 0 auto 15px; padding: 4px 0 0; }
+.sp-slot {
+  position: relative; aspect-ratio: 1 / 1; min-width: 0; min-height: 44px; padding: 0;
+  border-radius: 50%; border: 2.5px dashed var(--line); background: var(--paper); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  transition: transform .12s ease;
+}
+.sp-slot:active { transform: scale(.94); }
+.sp-slot-day {
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 11px; line-height: 1;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--paper2); border: 1.5px solid var(--line); color: var(--muted); white-space: nowrap;
+}
+.sp-slot-date, .sp-slot-mark { font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(12px, 3.5vw, 17px); line-height: 1.05; white-space: nowrap; letter-spacing: -.02em; }
+.sp-slot-empty, .sp-slot-sub { font-size: 10px; font-weight: 900; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+.sp-slot-empty { font-family: 'Pretendard', sans-serif; color: var(--muted); }
+.sp-slot.is-stamped {
+  border: 3px solid var(--teal, var(--mint));
+  background: var(--teal-soft, var(--mint-soft));
+  color: var(--teal-ink, var(--mint-ink));
+  transform: rotate(-5deg);
+  box-shadow: inset 0 0 0 2px var(--sheet);
+}
+.sp-slot.is-stamped .sp-slot-day { background: var(--sheet); border-color: var(--teal, var(--mint)); color: var(--teal-ink, var(--mint-ink)); }
+.sp-slot.is-today:not(.is-stamped) {
+  border-style: solid; border-color: var(--sun-ink, #7A4E00);
+  background: var(--sun-soft, #FFF1C2); color: var(--ink);
+  box-shadow: 0 0 0 3px var(--butter, var(--gold-soft));
+}
+.sp-slot.is-today .sp-slot-day { background: var(--sun-soft, #FFF1C2); border-color: var(--sun-ink, #7A4E00); color: var(--sun-ink, #7A4E00); }
+.sp-slot.is-stamped.is-today .sp-slot-day { background: var(--sheet); border-color: var(--teal, var(--mint)); color: var(--teal-ink, var(--mint-ink)); }
+.sp-slot.is-today:not(.is-stamped) .sp-slot-date { color: var(--ink); font-weight: 700; }
+.sp-today-tag {
+  position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 10px; line-height: 1;
+  padding: 2px 6px; border-radius: 999px;
+  background: var(--sun-ink, #7A4E00); border: 1.5px solid var(--sun-ink, #7A4E00); color: var(--paper); white-space: nowrap;
+}
+.sp-slot.just-stamped { animation: spStamp .42s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes spStamp {
+  0% { transform: scale(2.1) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(.9) rotate(-4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-5deg); opacity: 1; }
+}
+.sp-bar { height: 12px; border-radius: 999px; background: var(--paper2); border: 1.5px solid var(--line); overflow: hidden; }
+.sp-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--teal, var(--mint)); transition: width .35s ease; }
+.sp-status { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 2px 10px; font-size: 13px; font-weight: 800; color: var(--muted); }
+.sp-status b { color: var(--ink); font-size: 15px; }
+.sp-roulette-btn {
+  width: 100%; min-height: 56px; padding: 8px 12px;
+  border-radius: 16px; border: 2px solid var(--ink);
+  background: var(--butter, var(--gold-soft)); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; box-shadow: var(--shadow);
+}
+.sp-roulette-btn:active { transform: scale(.98); }
+.sp-roulette-btn:disabled {
+  opacity: .72; border-style: dashed; background: var(--paper); color: var(--muted);
+  font-family: 'Pretendard', sans-serif; font-size: 14.5px; font-weight: 800; box-shadow: none; cursor: default;
+}
+.sp-roulette-btn:disabled:active { transform: none; }
+.sp-reward-box { border: 2px solid var(--teal, var(--mint)); background: var(--teal-soft, var(--mint-soft)); border-radius: 16px; padding: 10px 12px; }
+.sp-reward-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sp-reward-tier { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13.5px; padding: 2px 9px; border-radius: 999px; background: var(--teal-ink, var(--mint-ink)); color: var(--paper); }
+.sp-reward-label { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.25; color: var(--ink); }
+.sp-btn {
+  width: 100%; min-height: 50px; padding: 8px 12px;
+  border-radius: 14px; border: 2px solid var(--ink);
+  background: var(--ink); color: var(--paper);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16.5px; box-shadow: var(--shadow);
+}
+.sp-btn:active { transform: scale(.98); }
+.sp-btn:disabled { opacity: .72; cursor: default; }
+.sp-btn:disabled:active { transform: none; }
+.sp-btn.sp-btn-gold { background: var(--butter, var(--gold-soft)); color: var(--ink); }
+.sp-btn.sp-btn-primary { background: var(--teal-ink, var(--mint-ink)); border-color: var(--teal-ink, var(--mint-ink)); color: var(--paper); }
+.sp-btn.sp-btn-ghost { background: var(--sheet); color: var(--ink); border-color: var(--line); font-family: 'Pretendard', sans-serif; font-weight: 800; font-size: 15px; box-shadow: none; }
+.sp-reward-actions { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 8px; }
+.sp-admin-link {
+  min-height: 44px; border: none; background: transparent; color: var(--muted);
+  font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; padding: 6px 10px;
+}
+.sp-lock-note { margin: 8px 0 0; font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.sp-hist { margin-top: 10px; padding-top: 4px; border-top: 1.5px dashed var(--line); }
+.sp-hist summary { min-height: 44px; display: flex; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
+.sp-hist-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--ink); }
+.sp-hist-week { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sp-hist-badge { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--paper2); color: var(--muted); border: 1px solid var(--line); }
+
+/* 시작 · 예약 */
+.sp-quick { margin-top: 4px; padding-top: 12px; border-top: 1.5px dashed var(--line); }
+.sp-start-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 58px; padding: 8px 12px;
+  border-radius: 16px; border: 2px solid var(--ink);
+  background: var(--teal-ink, var(--mint-ink)); color: var(--paper);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; text-align: center; text-decoration: none;
+  box-shadow: var(--shadow);
+}
+.sp-start-link:active { transform: scale(.98); }
+.sp-hint { margin: 6px 0 0; font-size: 12.5px; font-weight: 700; color: var(--muted); text-align: center; word-break: keep-all; }
+.sp-book { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed var(--line); }
+.sp-book-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; line-height: 1.25; margin: 0 0 8px; color: var(--ink); }
+.sp-book-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sp-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sp-field > span { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.sp-select {
+  width: 100%; min-width: 0; min-height: 48px;
+  border: 2px solid var(--line); border-radius: 12px;
+  background-color: var(--sheet); color: var(--ink);
+  font-size: 15px; font-weight: 800; padding: 8px 32px 8px 10px;
+  appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% - 3px), calc(100% - 12px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+.sp-book-msg {
+  margin: 10px 0 8px; padding: 10px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--paper); border: 1.5px solid var(--line);
+  font-size: 14.5px; font-weight: 800; color: var(--ink); word-break: keep-all;
+  user-select: text; -webkit-user-select: text;
+}
+.sp-book-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.sp-res-links { display: block; }
+.sp-send-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 50px; padding: 8px 12px;
+  border-radius: 14px; border: 2px solid var(--teal-ink, var(--mint-ink));
+  background: var(--teal-soft, var(--mint-soft)); color: var(--teal-ink, var(--mint-ink));
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16.5px; text-align: center; text-decoration: none;
+}
+.sp-send-link:active { transform: scale(.98); }
+
+/* 풀센텐스 미션 */
+.sp-mission-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sp-mission { border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); padding: 10px 12px; min-width: 0; }
+.sp-mission-q {
+  display: inline-block; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13.5px; line-height: 1.3;
+  padding: 2px 10px; border-radius: 999px; background: var(--sun-soft); color: var(--sun-ink);
+  border: 1.5px solid var(--line); margin-bottom: 5px;
+}
+.sp-mission-a { font-size: 17px; font-weight: 900; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+.sp-mission-a .sp-blank { color: var(--teal-ink, var(--mint-ink)); }
+.sp-mission-ex { margin-top: 3px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.sp-mission-foot { display: flex; align-items: center; justify-content: flex-end; margin-top: 4px; }
+.sp-speak {
+  min-height: 44px; padding: 4px 14px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--sheet); color: var(--ink);
+  font-size: 13px; font-weight: 800;
+}
+.sp-speak:active { transform: scale(.97); }
+
+/* 원하는 보상 건의 */
+.sp-wish-form { display: flex; gap: 8px; margin-bottom: 8px; }
+.sp-wish-input {
+  flex: 1 1 auto; min-width: 0; min-height: 48px;
+  border: 2px solid var(--line); border-radius: 12px;
+  background: var(--paper); padding: 8px 12px; font-size: 15px; font-weight: 700;
+}
+.sp-wish-form .sp-btn { flex: 0 0 auto; width: auto; min-height: 48px; padding: 8px 14px; font-size: 15px; white-space: nowrap; }
+.sp-wish-card .sp-send-link { margin-bottom: 6px; }
+.sp-wish-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 2px 6px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.sp-wish-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sp-wish-item { display: flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); padding: 4px 6px 4px 12px; }
+.sp-wish-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+.sp-wish-text { font-size: 14.5px; font-weight: 800; color: var(--ink); word-break: break-word; }
+.sp-wish-date { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.sp-wish-del {
+  flex: 0 0 auto; min-height: 44px; min-width: 44px; padding: 4px 10px;
+  border-radius: 10px; border: 1.5px solid var(--line); background: var(--sheet); color: var(--muted);
+  font-size: 12.5px; font-weight: 800;
+}
+.sp-wish-empty { font-size: 13.5px; font-weight: 700; color: var(--muted); text-align: center; padding: 12px 6px; border: 1.5px dashed var(--line); border-radius: 12px; }
+
+/* 보상 룰렛 시트 */
+.sp-roulette-sheet { max-width: 520px; text-align: center; }
+.sp-roulette-sheet .sheet-head { text-align: left; }
+.sp-rwheel-card { margin: 2px 0 6px; }
+.sp-rwheel-wrap { position: relative; width: min(56vw, 220px); aspect-ratio: 1 / 1; margin: 2px auto 4px; }
+.sp-rwheel-pointer {
+  position: absolute; left: 50%; top: -8px; transform: translateX(-50%);
+  width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 24px solid var(--ink);
+  z-index: 4; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .25));
+}
+.sp-rwheel-rotor { position: absolute; inset: 0; will-change: transform; }
+.sp-rwheel-rotor svg { width: 100%; height: 100%; display: block; }
+.sp-rwheel-hub {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--paper2); border: 3px solid var(--ink);
+  display: flex; align-items: center; justify-content: center; font-size: 20px; z-index: 2;
+}
+.sp-rwheel-card.is-spinning .sp-rwheel-hub { animation: spPulse .5s ease-in-out infinite alternate; }
+@keyframes spPulse { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -50%) scale(1.08); } }
+.sp-rwheel-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; font-weight: 800; color: var(--muted); }
+.sp-rwheel-legend span { display: inline-flex; align-items: center; }
+.sp-rwheel-legend i { width: 11px; height: 11px; border-radius: 4px; display: inline-block; border: 1px solid rgba(0, 0, 0, .25); margin-right: 4px; }
+.sp-lt1 { background: #FFE08A; } .sp-lt2 { background: #FFD3C4; } .sp-lt3 { background: #C9F1E3; } .sp-lt4 { background: #D5EAF9; }
+.sp-rresult { min-height: 28px; margin: 2px 0 0; }
+.sp-roulette-sheet .sheet-text { margin: 2px 0 4px; font-size: 14px; }
+.sp-res-tier { display: inline-block; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; padding: 2px 10px; border-radius: 999px; background: var(--teal-ink, var(--mint-ink)); color: var(--paper); margin-bottom: 4px; }
+.sp-res-label { display: block; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 21px; line-height: 1.25; color: var(--ink); }
+.sp-res-note { margin: 4px 0 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.sp-roulette-sheet .sheet-actions { gap: 6px; }
+
+/* 전화영어 수업 복습 기록 */
+.sp-log-view { min-width: 0; }
+.sp-log-card { margin-bottom: 12px; }
+.sp-log-card.is-upcoming { border-style: dashed; background: var(--teal-soft); }
+.sp-log-top { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+.sp-log-badge { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--teal-ink); color: var(--paper); margin-bottom: 5px; }
+.sp-log-meta { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.sp-log-topic { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.3; margin: 0 0 4px; color: var(--ink); }
+.sp-log-note { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.sp-log-sec { margin: 10px 0 0; padding-top: 10px; border-top: 1.5px dashed var(--line); }
+.sp-log-sec-title { font-size: 13.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; }
+.sp-log-list { margin: 0; padding-left: 18px; font-size: 14.5px; font-weight: 700; }
+.sp-log-list li { margin-bottom: 4px; word-break: keep-all; }
+.sp-log-list b { color: var(--teal-ink); }
+.sp-log-next { margin-top: 10px; padding: 8px 10px; border-radius: 12px; background: var(--teal-soft); font-size: 13.5px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+.sp-log-next b { color: var(--teal-ink); }
+
+/* ---------- 영어 전용 대시보드 (ed-*) ---------- */
+.ed-hero {
+  background: linear-gradient(180deg, var(--teal-soft, var(--mint-soft)) 0%, var(--sheet) 72%);
+  border: 2px solid var(--teal, var(--mint));
+  border-radius: 20px; padding: 14px; margin: 0 0 12px;
+  box-shadow: var(--shadow); min-width: 0;
+}
+.ed-hero.is-complete { border-color: var(--sun-ink); }
+.ed-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.ed-hero-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 21px; line-height: 1.2; margin: 0; color: var(--ink); }
+.ed-hero-tag {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px; border-radius: 999px;
+  background: var(--teal-ink, var(--mint-ink)); color: var(--paper);
+  font-size: 12px; font-weight: 800; white-space: nowrap;
+}
+.ed-hero.is-complete .ed-hero-tag { background: var(--sun-ink); color: var(--paper); }
+.ed-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ed-stat {
+  background: var(--sheet); border: 2px solid var(--line); border-radius: 16px;
+  padding: 9px 4px 8px; text-align: center; min-width: 0;
+}
+.ed-stat-label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); line-height: 1.25; margin-bottom: 2px; white-space: nowrap; }
+.ed-stat-num {
+  display: block; font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400;
+  font-size: clamp(27px, 8.6vw, 35px); line-height: 1.05; color: var(--ink);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.ed-stat-num small { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; color: var(--muted); margin-left: 1px; }
+.ed-stat.is-goal { border-color: var(--teal, var(--mint)); background: var(--teal-soft, var(--mint-soft)); }
+.ed-stat.is-goal .ed-stat-num { color: var(--teal-ink, var(--mint-ink)); }
+.ed-stat.is-goal .ed-stat-num small { color: var(--teal-ink, var(--mint-ink)); }
+.ed-progress { margin-top: 10px; }
+.ed-progress-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.ed-progress-row b { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 15px; color: var(--teal-ink, var(--mint-ink)); font-variant-numeric: tabular-nums; }
+.ed-bar { height: 14px; border-radius: 999px; background: var(--paper2); border: 1.5px solid var(--line); overflow: hidden; }
+.ed-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--teal, var(--mint)) 0%, var(--teal-ink, var(--mint-ink)) 100%); transition: width .4s ease; }
+
+/* 5회 목표 완성 축하 */
+.sp-board-card.is-complete { border-color: var(--teal, var(--mint)); }
+.sp-celebrate {
+  position: relative; overflow: hidden; margin: 0 0 12px; padding: 12px 10px 11px;
+  border-radius: 16px; text-align: center;
+  background: linear-gradient(135deg, var(--sun-soft) 0%, var(--teal-soft, var(--mint-soft)) 100%);
+  border: 2px solid var(--teal, var(--mint));
+  animation: spCelebratePop .5s cubic-bezier(.2, 1.5, .4, 1);
+}
+.sp-celebrate-title { position: relative; z-index: 1; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 20px; line-height: 1.25; margin: 0 0 2px; color: var(--ink); }
+.sp-celebrate-sub { position: relative; z-index: 1; margin: 0; font-size: 13px; font-weight: 800; color: var(--teal-ink, var(--mint-ink)); word-break: keep-all; }
+.sp-celebrate-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sp-celebrate-confetti span {
+  position: absolute; top: -22px; left: var(--x); font-size: var(--s); line-height: 1;
+  animation: spConfettiFall var(--t) linear var(--d) infinite;
+}
+@keyframes spConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(160px) rotate(var(--r)); opacity: 0; }
+}
+@keyframes spCelebratePop { 0% { transform: scale(.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.sp-board-card.is-complete .sp-slot.is-stamped { box-shadow: inset 0 0 0 2px var(--sheet), 0 0 0 3px var(--butter, var(--gold-soft)); }
+.sp-board-card.is-complete .sp-slot.is-stamped::after {
+  content: '✨'; position: absolute; top: -7px; right: -3px; font-size: 13px; line-height: 1; pointer-events: none;
+}
+
+/* 회차별 피드백 카드 */
+.fb-card { position: relative; }
+.eng-group.is-selected .fb-card { border-color: var(--teal, var(--mint)); box-shadow: 0 0 0 2px var(--teal-soft, var(--mint-soft)), var(--shadow); }
+.fb-head { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.fb-round {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px; border-radius: 999px;
+  background: var(--teal-ink, var(--mint-ink)); color: var(--paper);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; line-height: 1.1; white-space: nowrap;
+}
+.fb-date { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16.5px; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+.fb-meta { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-left: auto; white-space: nowrap; }
+.fb-block { margin-top: 8px; padding: 9px 11px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); min-width: 0; }
+.fb-block-title { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; margin: 0 0 6px; letter-spacing: 0; }
+.fb-good .fb-block-title { color: var(--good); }
+.fb-refine .fb-block-title { color: var(--sun-ink); }
+.fb-good-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.fb-good-item { display: flex; flex-wrap: wrap; gap: 1px 8px; align-items: baseline; }
+.fb-good-en { font-weight: 900; font-size: 15.5px; color: var(--teal-ink, var(--mint-ink)); word-break: break-word; }
+.fb-good-ko { font-size: 13px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.fb-refine-item { margin-top: 7px; padding-top: 7px; border-top: 1.5px dashed var(--line); }
+.fb-refine-item:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.fb-refine-row { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; }
+.fb-said { font-weight: 700; color: var(--bad); text-decoration: line-through; word-break: keep-all; }
+.fb-arrow { font-weight: 800; color: var(--muted); }
+.fb-better { font-weight: 900; color: var(--good); word-break: keep-all; }
+.fb-example { margin-top: 3px; font-size: 13.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.fb-example-label { color: var(--muted); font-weight: 800; }
+.fb-refine-note { margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.fb-memo { margin: 8px 0 0; padding: 9px 11px; border-radius: 14px; background: var(--teal-soft, var(--mint-soft)); border: 1.5px solid var(--teal, var(--mint)); font-size: 14px; font-weight: 800; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+.fb-memo-label { display: block; font-size: 12.5px; font-weight: 800; color: var(--teal-ink, var(--mint-ink)); margin-bottom: 2px; }
+.fb-details { margin-top: 10px; padding-top: 2px; border-top: 1.5px dashed var(--line); }
+.fb-details > summary { min-height: 44px; display: flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 800; color: var(--muted); cursor: pointer; list-style-position: inside; }
+.fb-details[open] > summary { color: var(--ink); }
+.fb-empty { margin: 2px 0 0; padding: 22px 14px 20px; text-align: center; border: 2px dashed var(--line); border-radius: 16px; background: var(--paper); }
+.fb-empty-icon { font-size: 34px; line-height: 1; margin-bottom: 6px; }
+.fb-empty-title { margin: 0 0 4px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.25; color: var(--ink); }
+.fb-empty-note { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+
+/* 다음 통화 추천 주제 · 오늘의 미션 */
+.ed-mission-box { margin-top: 8px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); min-width: 0; }
+.ed-mission-box.is-topic { background: var(--teal-soft, var(--mint-soft)); border-color: var(--teal, var(--mint)); }
+.ed-mission-kicker { display: inline-flex; align-items: center; min-height: 24px; padding: 1px 9px; border-radius: 999px; background: var(--sheet); border: 1.5px solid var(--line); font-size: 11.5px; font-weight: 800; color: var(--teal-ink, var(--mint-ink)); margin-bottom: 5px; }
+.ed-mission-box.is-task .ed-mission-kicker { background: var(--sun-soft); color: var(--sun-ink); border-color: var(--line); }
+.ed-mission-main { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18.5px; line-height: 1.3; color: var(--ink); word-break: keep-all; }
+.ed-mission-en { margin-top: 4px; font-size: 15px; font-weight: 900; color: var(--teal-ink, var(--mint-ink)); word-break: break-word; }
+.ed-mission-note { margin: 4px 0 0; font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-celebrate, .sp-celebrate-confetti span { animation: none; }
+  .sp-celebrate-confetti { display: none; }
+  .ed-bar-fill { transition: none; }
+}
+
+/* ---------- 단원평가 10칸 도장판 (수학·국어 100점) ---------- */
+:root { --warm: #E59A2F; --warm-soft: #FFF0D2; --warm-ink: #8A4A00; }
+@media (prefers-color-scheme: dark) {
+  :root { --warm: #F0B25A; --warm-soft: rgba(240, 178, 90, .16); --warm-ink: #F7C57A; }
+}
+.un-board-card { border-color: var(--navy); }
+.un-board-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.un-board-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.25; margin: 0; color: var(--ink); word-break: keep-all; }
+.un-board-count { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.un-board-count b { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 25px; line-height: 1; color: var(--ink); }
+.un-board-count.is-perfect b { color: var(--good); }
+.un-goal {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 8px 10px; margin-bottom: 8px; border-radius: 14px;
+  border: 2px solid var(--warm); background: var(--warm-soft); color: var(--warm-ink);
+  font-size: 13.5px; font-weight: 900; line-height: 1.4; word-break: keep-all;
+}
+.un-goal.is-complete { border-color: var(--teal); background: linear-gradient(135deg, var(--gold-soft) 0%, var(--teal-soft) 100%); color: var(--teal-ink); }
+.un-gift-btn {
+  width: 100%; min-height: 52px; margin-bottom: 8px; padding: 8px 12px;
+  border-radius: 14px; border: 2px solid var(--navy);
+  background: var(--sun-soft); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px;
+  box-shadow: var(--shadow);
+}
+.un-gift-btn:active { transform: scale(.98); }
+.un-gift-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.un-gift-done {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 10px; border-radius: 14px; border: 2px solid var(--teal);
+  background: var(--teal-soft); color: var(--good);
+  font-size: 14.5px; font-weight: 900; text-align: center; word-break: keep-all;
+}
+.un-gift-go {
+  min-height: 46px; border-radius: 12px; border: 2px solid var(--line);
+  background: var(--sheet); color: var(--ink);
+  font-size: 14px; font-weight: 800; box-shadow: var(--shadow);
+}
+.un-gift-go:active { transform: scale(.97); }
+.un-board-bar { height: 12px; border-radius: 999px; background: var(--paper2); border: 1.5px solid var(--line); overflow: hidden; }
+.un-board-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--teal) 0%, var(--sun-soft) 100%); transition: width .35s ease; }
+.un-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin: 15px 0 6px; }
+.un-slot {
+  position: relative; min-width: 0; min-height: 92px; padding: 16px 2px 5px;
+  border-radius: 16px; border: 2.5px dashed var(--line);
+  background: var(--paper); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  transition: transform .12s ease;
+}
+.un-slot:active { transform: scale(.95); }
+.un-slot-no {
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 12px; line-height: 1;
+  padding: 3px 8px; border-radius: 999px;
+  background: var(--paper2); border: 1.5px solid var(--line); color: var(--muted); white-space: nowrap;
+}
+.un-slot-hint { font-size: 10px; font-weight: 800; line-height: 1.3; color: var(--muted); text-align: center; word-break: keep-all; }
+.un-slot-subject { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 12.5px; line-height: 1.1; white-space: nowrap; }
+.un-slot-score { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; line-height: 1.05; white-space: nowrap; }
+.un-slot-perfect { font-size: 19px; line-height: 1; }
+.un-slot-pt { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 12.5px; line-height: 1.05; color: var(--good); white-space: nowrap; }
+.un-slot-date { font-size: 9.5px; font-weight: 800; line-height: 1.1; color: var(--muted); white-space: nowrap; }
+.un-slot.is-low { border: 2.5px solid var(--warm); background: var(--warm-soft); color: var(--warm-ink); }
+.un-slot.is-low .un-slot-no { background: var(--sheet); border-color: var(--warm); color: var(--warm-ink); }
+.un-slot.is-low .un-slot-date { color: var(--warm-ink); }
+.un-slot.is-perfect {
+  border: 3px solid var(--teal);
+  background: linear-gradient(150deg, var(--gold-soft) 0%, var(--teal-soft) 100%);
+  color: var(--good); transform: rotate(-2.5deg);
+  box-shadow: inset 0 0 0 2px var(--sheet);
+}
+.un-slot.is-perfect .un-slot-no { background: var(--sheet); border-color: var(--teal); color: var(--teal-ink); }
+.un-slot.is-perfect .un-slot-date { color: var(--good); }
+.un-slot-memo { position: absolute; right: 4px; bottom: 2px; font-size: 10px; line-height: 1; pointer-events: none; }
+.un-slot.is-perfect::after {
+  content: '✨'; position: absolute; top: -8px; right: -2px; font-size: 13px; line-height: 1; pointer-events: none;
+}
+.un-slot.just-stamped { animation: unStamp .5s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes unStamp {
+  0% { transform: scale(2.1) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(.9) rotate(-4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-2.5deg); opacity: 1; }
+}
+.un-admin-row { display: flex; justify-content: center; margin-top: 4px; }
+
+/* 단원평가 기록 시트 */
+.un-field-label { display: block; font-size: 13.5px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+.un-subject-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.un-subject-btn {
+  min-height: 48px; padding: 4px 2px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--sheet); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16px; white-space: nowrap;
+}
+.un-subject-btn[aria-pressed="true"] { background: var(--navy-soft); border-color: var(--navy); }
+.un-subject-btn:active { transform: scale(.96); }
+.un-subject-input { margin-top: 6px; }
+.un-point-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.un-chip {
+  min-height: 48px; padding: 4px 2px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--sheet); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15.5px; white-space: nowrap;
+}
+.un-chip[aria-pressed="true"] { background: var(--sun-soft); border-color: var(--navy); }
+.un-chip.is-100[aria-pressed="true"] { background: var(--sun-soft); border-color: var(--ink); }
+.un-chip:active { transform: scale(.95); }
+.un-score-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.un-score-input-wrap { position: relative; }
+.un-score-input-wrap input { padding-right: 30px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 22px; }
+.un-score-input-wrap span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--muted); pointer-events: none; }
+
+/* 단원평가 100점 축하 팝업 */
+.un-pop-backdrop { align-items: center; padding: 18px; z-index: 110; }
+.un-pop {
+  position: relative; overflow: hidden; width: 100%; max-width: 360px;
+  background: var(--paper); border: 3px solid var(--navy); border-radius: 26px;
+  padding: 22px 16px calc(18px + env(safe-area-inset-bottom));
+  text-align: center; box-shadow: 0 12px 34px rgba(0, 0, 0, .35);
+  animation: unPopIn .34s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+@keyframes unPopIn { 0% { transform: scale(.86); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.un-pop.is-special { border-color: #C41E12; background: linear-gradient(180deg, #FFF6D8 0%, var(--paper) 58%); }
+@media (prefers-color-scheme: dark) {
+  .un-pop.is-special { border-color: #FF6B5A; background: linear-gradient(180deg, rgba(255, 200, 90, .12) 0%, var(--paper) 58%); }
+}
+.un-pop-x {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--line); background: var(--sheet); color: var(--ink);
+  font-size: 17px; font-weight: 900;
+}
+.un-pop-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.un-pop-confetti span {
+  position: absolute; top: -16px; left: var(--x);
+  width: var(--w, 8px); height: var(--h, 12px); border-radius: 2px; background: var(--c, #FFC93C);
+  opacity: 0; animation: unConfettiFall var(--t) linear var(--d) infinite;
+}
+.un-pop-confetti span.star { width: auto; height: auto; background: transparent; font-size: var(--s, 14px); line-height: 1; }
+@keyframes unConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateY(430px) rotate(var(--r)); opacity: 0; }
+}
+.un-pop-body { position: relative; z-index: 1; }
+.un-pop-emoji { font-size: 42px; line-height: 1; margin-bottom: 4px; }
+.un-pop-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 23px; line-height: 1.3; margin: 0 0 6px; color: var(--ink); word-break: keep-all; }
+.un-pop-sub { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.un-pop-stamp {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 118px; height: 118px; margin: 2px auto 10px;
+  border-radius: 50%; border: 4px solid var(--teal);
+  background: linear-gradient(150deg, var(--gold-soft), var(--teal-soft));
+  box-shadow: inset 0 0 0 3px var(--sheet);
+  transform: rotate(-6deg);
+  animation: unPopStamp .55s cubic-bezier(.2, 1.7, .4, 1) both;
+}
+.un-pop-stamp b { font-size: 30px; line-height: 1; }
+.un-pop-stamp em { font-style: normal; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16px; line-height: 1.25; color: var(--teal-ink); }
+.un-pop-stamp span { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13.5px; line-height: 1.2; color: var(--good); }
+@keyframes unPopStamp {
+  0% { transform: scale(2.2) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(.92) rotate(-5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+.un-pop-remain {
+  margin: 0 0 12px; padding: 7px 10px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--sun-soft); color: var(--sun-ink);
+  font-size: 13.5px; font-weight: 800; line-height: 1.45; word-break: keep-all;
+}
+.un-pop-actions { display: flex; flex-direction: column; gap: 8px; }
+.un-pop-actions .btn-primary, .un-pop-actions .btn-ghost, .un-pop-actions .un-gift-claim { width: 100%; }
+.un-rbx-icon {
+  width: 116px; height: 116px; margin: 0 auto 8px;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .18));
+  animation: unRbxBounce .7s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.un-rbx-icon svg { display: block; width: 100%; height: 100%; }
+@keyframes unRbxBounce {
+  0% { transform: scale(.4) rotate(-16deg); opacity: 0; }
+  70% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.un-pop-gift { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 21px; line-height: 1.3; margin: 0 0 12px; color: #B81A0E; word-break: keep-all; }
+@media (prefers-color-scheme: dark) { .un-pop-gift { color: #FF8F7F; } }
+.un-gift-claim {
+  min-height: 56px; border-radius: 16px; border: 2px solid var(--navy);
+  background: var(--sun-soft); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 20px;
+  box-shadow: var(--shadow);
+}
+.un-gift-claim:active { transform: scale(.98); }
+.un-claimed {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 0 0 10px; padding: 10px 12px; border-radius: 14px;
+  border: 2px solid var(--teal); background: var(--teal-soft); color: var(--good);
+  font-size: 15px; font-weight: 900; text-align: center; word-break: keep-all;
+}
+.src-badge.unit { background: #6B2E8A; color: #FFF6E0; }
+@media (prefers-reduced-motion: reduce) {
+  .un-pop, .un-pop-emoji, .un-pop-stamp, .un-rbx-icon, .un-slot.just-stamped { animation: none; }
+  .un-pop-confetti { display: none; }
+  .un-board-fill { transition: none; }
+}
+
 </style>
 </head>
 <body>
 <div class="app">
+  <nav class="tabs" role="tablist" aria-label="S 신문 메뉴">
+    <div class="tab-main">
+      <button type="button" class="tab-btn" role="tab" data-tab="news" id="tabbtn-news" aria-label="오늘 신문" title="오늘 신문" aria-selected="true">신문</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="words" id="tabbtn-words" aria-label="어휘장" title="어휘장" aria-selected="false">어휘장</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="unit" id="tabbtn-unit" aria-label="단원평가" title="단원평가" aria-selected="false">단원평가</button>
+    </div>
+    <div class="tab-icons">
+      <button type="button" class="tab-btn tab-icon" role="tab" data-tab="roulette" id="tabbtn-roulette" aria-label="룰렛·보관함" title="룰렛·보관함" aria-selected="false"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12.9 L12 4.65 A8.25 8.25 0 0 1 17.83 7.07 Z" fill="currentColor"/><path d="M12 12.9 L17.83 7.07 A8.25 8.25 0 0 1 20.25 12.9 Z" fill="currentColor" opacity=".32"/><path d="M12 12.9 L20.25 12.9 A8.25 8.25 0 0 1 17.83 18.73 Z" fill="currentColor"/><path d="M12 12.9 L17.83 18.73 A8.25 8.25 0 0 1 12 21.15 Z" fill="currentColor" opacity=".32"/><path d="M12 12.9 L12 21.15 A8.25 8.25 0 0 1 6.17 18.73 Z" fill="currentColor"/><path d="M12 12.9 L6.17 18.73 A8.25 8.25 0 0 1 3.75 12.9 Z" fill="currentColor" opacity=".32"/><path d="M12 12.9 L3.75 12.9 A8.25 8.25 0 0 1 6.17 7.07 Z" fill="currentColor"/><path d="M12 12.9 L6.17 7.07 A8.25 8.25 0 0 1 12 4.65 Z" fill="currentColor" opacity=".32"/><circle cx="12" cy="12.9" r="9.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 5.8 L14.9 1.5 L9.1 1.5 Z" fill="currentColor"/><circle class="ico-hub" cx="12" cy="12.9" r="2.5" fill="var(--sheet)" stroke="currentColor" stroke-width="1.6"/></svg><span class="tab-count" id="tabBoxCount" hidden></span></button>
+      <button type="button" class="tab-btn tab-icon" role="tab" data-tab="lunch" id="tabbtn-lunch" aria-label="급식" title="급식" aria-selected="false"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="5.4" width="18.8" height="13.2" rx="2.9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 5.4 V18.6 M9.3 12 H21.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4.7 16.4 C5.0 13.3 8.0 13.3 8.3 16.4 Z" fill="currentColor" opacity=".8"/><circle cx="15.35" cy="8.7" r="1.55" fill="currentColor" opacity=".5"/><rect x="11.7" y="14.5" width="7.3" height="1.9" rx=".95" fill="currentColor" opacity=".5"/></svg></button>
+    </div>
+  </nav>
+
   <header class="mast">
     <div class="mast-top">
       <button type="button" class="kid-tag" id="kidTag" title="별명 바꾸기">S</button>
@@ -919,18 +1613,13 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="S 신문 메뉴">
-    <button type="button" class="tab-btn" role="tab" data-tab="news" id="tabbtn-news" aria-selected="true">오늘 신문</button>
-    <button type="button" class="tab-btn" role="tab" data-tab="words" id="tabbtn-words" aria-selected="false">어휘장</button>
-    <button type="button" class="tab-btn" role="tab" data-tab="roulette" id="tabbtn-roulette" aria-selected="false">룰렛·보관함<span class="tab-count" id="tabBoxCount" hidden></span></button>
-    <button type="button" class="tab-btn" role="tab" data-tab="lunch" id="tabbtn-lunch" aria-selected="false">급식</button>
-  </nav>
-
   <!-- ================= 오늘 신문 ================= -->
   <section class="panel" data-panel="news" id="panel-news">
     <div class="study-bar" id="studyBar"></div>
     <div class="issue-head">
-      <div class="issue-date" id="newsIssueDate"></div>
+      <div class="issue-date-row">
+        <div class="issue-date" id="newsIssueDate"></div>
+      </div>
       <div class="progress-strip">
         <div class="ps-top"><span id="psText">필수 문제 0/0 정답</span><span id="psLeft"></span></div>
         <div class="ps-bar"><div class="ps-fill" id="psFill"></div></div>
@@ -950,7 +1639,10 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       <button type="button" class="chip" data-kind="vocab">예비중등 어휘</button>
       <button type="button" class="chip" data-kind="core">핵심 낱말</button>
     </div>
-    <div class="filter-row" id="issueFilter" role="group" aria-label="호수 필터"></div>
+    <div class="date-select-row">
+      <label for="wordIssueSelect" class="sr-only">어휘장 날짜·호수 선택</label>
+      <select id="wordIssueSelect" class="date-select"></select>
+    </div>
     <label for="wordSearch" class="sr-only">어휘 검색</label>
     <input type="search" id="wordSearch" class="search-input" placeholder="낱말이나 뜻으로 찾기 (예: 관측, 궤도)" autocomplete="off">
     <button type="button" class="btn-review" id="reviewBtn">🎲 복습 퀴즈 풀기 (랜덤 8문제)</button>
@@ -1002,12 +1694,28 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     </div>
   </section>
 
+  <!-- ================= 단원평가 ================= -->
+  <section class="panel" data-panel="unit" id="panel-unit" hidden>
+    <div class="back-row"><button type="button" class="back-btn" id="backUnitBtn">← 오늘 신문</button></div>
+    <h2 class="panel-title">🏆 단원평가</h2>
+    <p class="panel-sub">수학·국어 단원평가에서 100점을 받으면 도장이 찍혀요. 10칸을 모두 100점으로 채우면 로블록스 1만원권 선물!</p>
+    <div class="card un-board-card" id="unitBoardCard">
+      <div id="unitBoard"></div>
+      <div class="un-admin-row"><button type="button" class="admin-link" id="unitExamResetBtn">도장판 전체 초기화 (엄마 확인)</button></div>
+    </div>
+    <p class="foot-note">도장 칸을 누르면 과목(수학·국어)·시험 본 날·점수·단원을 적을 수 있어요. 100점이면 도장이 저절로 찍혀요!</p>
+  </section>
+
   <!-- ================= 급식 ================= -->
   <section class="panel" data-panel="lunch" id="panel-lunch" hidden>
     <div class="back-row"><button type="button" class="back-btn" id="backLunchBtn">← 오늘 신문</button></div>
     <h2 class="panel-title">🍱 급식</h2>
     <p class="panel-sub">오늘의 점심 메뉴와 이번 달 급식표를 한눈에 봐요.</p>
     <div class="lunch-wrap" id="lunchWrap">
+      <div class="date-select-row">
+        <label for="lunchDateSelect" class="sr-only">급식 날짜 선택</label>
+        <select id="lunchDateSelect" class="date-select"></select>
+      </div>
       <div class="lunch-hero" id="lunchHero"></div>
       <div class="lunch-next" id="lunchNext"></div>
       <h3 class="sec-title" id="lunchMonthTitle">12월 전체 급식표</h3>
@@ -1112,6 +1820,67 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   </div>
 </div>
 
+<!-- 단원평가 도장 기록 시트 -->
+<div class="sheet-backdrop" id="unitScoreBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="unitScoreTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="unitScoreTitle">#1 도장 기록</h2>
+      <button type="button" class="sheet-close" id="unitScoreX" aria-label="닫기">✕</button>
+    </div>
+    <p class="sheet-text" id="unitScoreText">수학·국어 단원평가에서 받은 점수를 넣어 주세요. 100점이면 도장이 저절로 찍혀요!</p>
+    <div class="field">
+      <span class="un-field-label">과목</span>
+      <div class="un-subject-row" id="unitSubjectRow" role="group" aria-label="과목 선택">
+        <button type="button" class="un-subject-btn" data-usubject="수학" aria-pressed="true">📐 수학</button>
+        <button type="button" class="un-subject-btn" data-usubject="국어" aria-pressed="false">📖 국어</button>
+        <button type="button" class="un-subject-btn" data-usubject="__custom__" aria-pressed="false">✏️ 직접 입력</button>
+      </div>
+      <input type="text" id="unitSubjectInput" class="un-subject-input" maxlength="12" autocomplete="off" placeholder="과목 직접 입력 (예: 과학)" hidden>
+    </div>
+    <div class="field">
+      <span class="un-field-label">빠른 점수</span>
+      <div class="un-point-chips" id="unitScoreChips" role="group" aria-label="빠른 점수 선택">
+        <button type="button" class="un-chip is-100" data-uscore="100" aria-pressed="false">100점</button>
+        <button type="button" class="un-chip" data-uscore="90" aria-pressed="false">90점</button>
+        <button type="button" class="un-chip" data-uscore="80" aria-pressed="false">80점</button>
+        <button type="button" class="un-chip" data-uscore="70" aria-pressed="false">70점</button>
+      </div>
+    </div>
+    <div class="un-score-fields">
+      <div class="field">
+        <label for="unitScoreInput">점수 (0~100)</label>
+        <div class="un-score-input-wrap">
+          <input type="text" id="unitScoreInput" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="0">
+          <span aria-hidden="true">점</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="unitScoreDate">시험 본 날</label>
+        <input type="date" id="unitScoreDate">
+      </div>
+    </div>
+    <div class="field">
+      <label for="unitScoreNote">단원·메모 (선택)</label>
+      <input type="text" id="unitScoreNote" maxlength="40" autocomplete="off" placeholder="예: 3단원 분수">
+    </div>
+    <div class="form-error" id="unitScoreError" role="alert"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-primary" id="unitScoreSave">저장</button>
+      <button type="button" class="btn-ghost" id="unitScoreCancel">취소</button>
+    </div>
+    <div class="un-admin-row" id="unitScoreDelRow" hidden><button type="button" class="admin-link" id="unitScoreDelBtn">이 칸 기록 지우기 (엄마 확인)</button></div>
+  </div>
+</div>
+
+<!-- 단원평가 100점 축하 팝업 -->
+<div class="sheet-backdrop un-pop-backdrop" id="unitPopBackdrop" hidden>
+  <div class="un-pop" id="unitPop" role="dialog" aria-modal="true" aria-labelledby="unitPopTitle">
+    <button type="button" class="un-pop-x" id="unitPopX" aria-label="닫기">✕</button>
+    <div class="un-pop-confetti" id="unitPopConfetti" aria-hidden="true"></div>
+    <div class="un-pop-body" id="unitPopBody"></div>
+  </div>
+</div>
+
 <!-- 로컬 별명 시트 (이 기기에만 저장 · 시트/서버로 보내지 않음) -->
 <div class="sheet-backdrop" id="nickBackdrop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="nickTitle">
@@ -1143,7 +1912,6 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
    sentword:<호수id>:<1|2>    ③ 내 문장에 고른 어휘
    sent:<호수id>:<1|2>        ③ 내 문장
    cw:<호수id>:<r>-<c>        낱말 퍼즐 칸 글자 (칸별 키)
-   print:<호수id>             인쇄 체크
    paper:<호수id>             종이로 풀어 룰렛 해금
    spin:<호수id>              룰렛 당첨 기록 JSON {tier,label,short,idx,at}
    use:<상품id>               보관함 사용 완료 "1" (상품id = roulette-<호수id> 또는 rb-…)
@@ -1151,6 +1919,14 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
    study:<호수id>            공부 시간 기록 JSON {start, end, pausedAt, pausedMs}
    box:<상품id>               엄마가 추가한 뽑기판 상품 JSON
    parent_pin                 엄마 비밀번호 해시 (SHA-256 + 고정 솔트 · 평문 저장 안 함)
+   sp_board                    이번 주 도장판 시작 월요일 YYYY-MM-DD
+   sp_stamp:<주차>:<1~5>        칸별 도장 날짜 MM/DD (1=월 ~ 5=금 칸의 날짜, 칸마다 개별 키)
+   sp_reward:<주차>             전화영어 보상 룰렛 결과 JSON {tier,label,short,idx,at}
+   sp_hist:<주차>               지난 완료 기록 JSON {weekStart,stamps,reward,archivedAt}
+   sp_reserve                  예약 위젯 선택 JSON {day,time,message,at}
+   sp_wish:<id>                보상 건의 JSON {id,text,at} (건의마다 개별 키)
+   unit_exam:<1~10>           단원평가 도장 JSON {subject,score,date,note,updatedAt} (칸마다 개별 키)
+   unit_exam_reward           단원평가 10칸 올백점 보상 수령 기록 JSON {claimed,claimedAt,date,boxId,label}
    sessionStorage(접두사 + ui:*) : 선택한 탭·호수·보관함 필터 (기기 전용 UI) */
 (function () {
   "use strict";
@@ -1382,6 +2158,45 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     }
     return qs;
   }
+  /* 캣츠잉글리쉬 딕테이션: {{정답}} 표시가 있는 문단을 빈칸 목록으로 나눈다. */
+  function parseCatsParagraphs(paragraphs) {
+    var blanks = [];
+    var paras = (paragraphs || []).map(function (p) {
+      var parts = [], last = 0, m;
+      var re = /\{\{([\s\S]+?)\}\}/g;
+      while ((m = re.exec(p)) !== null) {
+        if (m.index > last) parts.push({ type: "text", text: p.slice(last, m.index) });
+        var ans = String(m[1]).trim();
+        parts.push({ type: "blank", idx: blanks.length, answer: ans });
+        blanks.push({ idx: blanks.length, answer: ans });
+        last = re.lastIndex;
+      }
+      if (last < p.length) parts.push({ type: "text", text: p.slice(last) });
+      return parts;
+    });
+    return { paras: paras, blanks: blanks };
+  }
+  function normCats(v) {
+    return String(v == null ? "" : v)
+      .replace(/[\u2018\u2019\u02BC]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+  function catsIsCorrect(input, answer) {
+    var v = normCats(input);
+    return v !== "" && v === normCats(answer);
+  }
+  function gradeCatsAnswers(answers, blankList) {
+    var results = [], correct = 0;
+    for (var i = 0; i < blankList.length; i++) {
+      var ok = catsIsCorrect(answers[i], blankList[i].answer);
+      results.push(ok ? "ok" : "ng");
+      if (ok) correct++;
+    }
+    return { results: results, correct: correct, total: blankList.length };
+  }
   // ==== PURE LOGIC END ====
 
   function lsGet(k) { try { return localStorage.getItem(NS + k); } catch (e) { return null; } }
@@ -1403,9 +2218,10 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     });
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  // 기기 시간대와 상관없이 한국 시간(UTC+9) 기준 오늘 날짜 YYYY-MM-DD
   function todayISO() {
-    var d = new Date();
-    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
   }
   function dotDate(iso) { return String(iso || "").replace(/-/g, "."); }
 
@@ -1427,13 +2243,20 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     for (var i = 0; i < (list || []).length; i++) if (list[i].id === id) return list[i];
     return null;
   }
+  /* 오늘(KST) 신문이 있으면 그 호수를, 아직 없으면 가장 최신 호수를 기본으로 연다.
+     (예전에는 sessionStorage에 남은 어제 선택 호수를 그대로 복원해서 날짜가 바뀌어도 어제 신문이 열렸다.) */
+  function defaultIssueId() {
+    var today = todayISO();
+    if (findIssue(today)) return today;
+    var latest = latestIssue();
+    return latest ? latest.id : "";
+  }
   var state = {
-    issueId: (function () {
-      var saved = ssGet("issue");
-      if (saved && findIssue(saved)) return saved;
-      return latestIssue() ? latestIssue().id : "";
-    })(),
-    tab: ssGet("tab") || "news"
+    issueId: defaultIssueId(),
+    issueManual: false,
+    tab: "news", /* 앱을 열면 원래 첫 화면인 오늘 신문 탭부터 깔끔하게 연다 */
+    catsDate: ssGet("catsDate") || "",
+    catsShowAns: ssGet("catsShowAns") === "1"
   };
   function currentIssue() { return findIssue(state.issueId) || latestIssue(); }
 
@@ -2107,7 +2930,6 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       if (unused > 0) { countEl.textContent = String(unused); countEl.hidden = false; }
       else { countEl.hidden = true; }
     }
-
     if (!spinning) renderRouletteInfo();
   }
 
@@ -2927,18 +3749,20 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   }
   function kindLabel(kind) { return kind === "vocab" ? "예비중등 어휘" : "핵심 낱말"; }
   function renderWordIssueChips() {
-    var wrap = document.getElementById("issueFilter");
-    if (!wrap) return;
-    var nos = [];
-    ISSUES.forEach(function (issue) {
-      if ((issue.wordBank || []).length && nos.indexOf(issue.no) === -1) nos.push(issue.no);
+    var sel = document.getElementById("wordIssueSelect");
+    if (!sel) return;
+    var list = ISSUES.slice().sort(function (a, b) { return b.no - a.no; });
+    var found = wordState.issue === "all";
+    var h = '<option value="all">전체 호수 · 모든 날짜</option>';
+    list.forEach(function (issue) {
+      if (!(issue.wordBank || []).length) return;
+      var on = String(wordState.issue) === String(issue.no);
+      if (on) found = true;
+      h += '<option value="' + issue.no + '"' + (on ? " selected" : "") + '>제' + issue.no + '호 · ' + esc(issue.id) + ' (' + esc(issue.weekday) + ')</option>';
     });
-    nos.sort(function (a, b) { return b - a; });
-    var h = '<button type="button" class="chip' + (wordState.issue === "all" ? " active" : "") + '" data-wissue="all">전체 호수</button>';
-    nos.forEach(function (n) {
-      h += '<button type="button" class="chip' + (String(wordState.issue) === String(n) ? " active" : "") + '" data-wissue="' + n + '">제' + n + '호</button>';
-    });
-    wrap.innerHTML = h;
+    if (!found) wordState.issue = "all";
+    sel.innerHTML = h;
+    sel.value = String(wordState.issue);
   }
   function renderWordList() {
     var list = groupedWords();
@@ -2982,10 +3806,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("active", chips[i] === c);
     renderWordList();
   });
-  document.getElementById("issueFilter").addEventListener("click", function (e) {
-    var c = e.target.closest(".chip");
-    if (!c) return;
-    wordState.issue = c.getAttribute("data-wissue");
+  document.getElementById("wordIssueSelect").addEventListener("change", function () {
+    wordState.issue = this.value || "all";
     renderWordIssueChips();
     renderWordList();
   });
@@ -3143,13 +3965,14 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       try {
         var o = JSON.parse(raw);
         if (o && o.id && o.label && o.date && o.tier) {
+          var srcKind = (o.source === "unit") ? "unit" : "board";
           items.push({
             id: o.id,
-            source: "board",
+            source: srcKind,
             date: o.date,
             tier: Number(o.tier),
             label: o.label,
-            title: "뽑기판 추가 기록",
+            title: srcKind === "unit" ? "단원평가 10칸 올백점 보상" : "뽑기판 추가 기록",
             sortKey: o.date + "|" + (o.createdAt || o.id)
           });
         }
@@ -3195,8 +4018,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       var stateTxt = it.used ? ("사용 완료" + (it.usedAt ? " · " + dotDate(it.usedAt) + " 사용" : "")) : "미사용";
       return '<div class="box-item' + (it.used ? " is-used" : "") + '">' +
         '<div class="bi-top">' +
-          '<span class="src-badge ' + it.source + '">' + (it.source === "roulette" ? "룰렛" : "뽑기판") + '</span>' +
-          '<span class="tier-badge t' + it.tier + '">' + it.tier + '등</span>' +
+          '<span class="src-badge ' + it.source + '">' + (it.source === "roulette" ? "룰렛" : (it.source === "unit" ? "단원평가" : "뽑기판")) + '</span>' +
+          (it.source === "unit" ? "" : '<span class="tier-badge t' + it.tier + '">' + it.tier + '등</span>') +
           '<span class="bi-label">' + esc(it.label) + '</span>' +
         '</div>' +
         '<div class="bi-meta">' + dotDate(it.date) + ' · ' + esc(it.title) + '</div>' +
@@ -3313,6 +4136,25 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     return Object.keys(d).sort();
   })();
   var LUNCH_NOTES = LUNCH_MENU.notes || {};
+  var lunchDate = ssGet("lunchDate") || "";
+  function lunchDefaultISO() {
+    var today = lunchTodayISO();
+    if (LUNCH_DAYS.indexOf(today) >= 0) return today;
+    var next = lunchNextMenu(today);
+    if (next) return next;
+    return LUNCH_DAYS.length ? LUNCH_DAYS[LUNCH_DAYS.length - 1] : today;
+  }
+  function renderLunchSelect(selISO) {
+    var sel = document.getElementById("lunchDateSelect");
+    if (!sel) return;
+    var list = LUNCH_DAYS.slice().sort().reverse();
+    var today = lunchTodayISO();
+    sel.innerHTML = list.map(function (iso) {
+      var tag = iso === today ? " · 오늘" : (!lunchHasMenu(iso) ? " · 급식 없음" : "");
+      return '<option value="' + esc(iso) + '"' + (iso === selISO ? " selected" : "") + '>' + esc(lunchPretty(iso) + tag) + '</option>';
+    }).join("");
+    if (LUNCH_DAYS.indexOf(selISO) >= 0) sel.value = selISO;
+  }
 
   // 기기 시간대와 상관없이 한국 시간(UTC+9)의 오늘 날짜 YYYY-MM-DD
   function lunchTodayISO() {
@@ -3363,36 +4205,44 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     if (!hero || !next || !month) return;
 
     var today = lunchTodayISO();
-    var todayDishes = lunchDishes(today);
-    var nextISO = lunchNextMenu(today);
-    var isTomorrow = nextISO !== "" && nextISO === lunchShift(today, 1);
+    var selISO = lunchDate;
+    if (LUNCH_DAYS.indexOf(selISO) < 0) {
+      selISO = lunchDefaultISO();
+      lunchDate = selISO;
+    }
+    renderLunchSelect(selISO);
+    var todayDishes = lunchDishes(selISO);
+    var nextISO = lunchNextMenu(selISO);
+    var selIsToday = selISO === today;
+    var isTomorrow = selIsToday && nextISO !== "" && nextISO === lunchShift(today, 1);
+    var isNextDay = selISO === lunchShift(today, 1);
     var h;
 
-    /* 1) 오늘의 급식 히어로 (오늘 급식이 없으면 다음 급식 날을 안내) */
+    /* 1) 선택한 날의 급식 히어로 (기본: 오늘, 오늘 급식이 없으면 다음 급식 날을 안내) */
     if (todayDishes.length) {
       h = '<div class="lunch-hero-top">' +
             '<span class="lunch-hero-icon" aria-hidden="true">🍱</span>' +
             '<div class="lunch-hero-titles">' +
-              '<div class="lunch-hero-kicker">오늘의 급식</div>' +
-              '<div class="lunch-hero-date">' + esc(lunchLong(today)) + '</div>' +
+              '<div class="lunch-hero-kicker">' + (selIsToday ? '오늘의 급식' : '선택한 날의 급식') + '</div>' +
+              '<div class="lunch-hero-date">' + esc(lunchLong(selISO)) + '</div>' +
             '</div>' +
-            '<span class="lunch-flag">오늘</span>' +
+            '<span class="lunch-flag">' + (selIsToday ? '오늘' : (isNextDay ? '내일' : esc(LUNCH_DOW[lunchDow(selISO)]))) + '</span>' +
           '</div>' +
           '<div class="lunch-chips">' + lunchChips(todayDishes) + '</div>';
       hero.className = "lunch-hero has-menu";
     } else {
-      var offMsg = "오늘은 급식이 없어요";
+      var offMsg = selIsToday ? "오늘은 급식이 없어요" : "이 날은 급식이 없어요";
       if (nextISO) offMsg += " · 다음 급식은 " + lunchPretty(nextISO);
       h = '<div class="lunch-hero-top">' +
             '<span class="lunch-hero-icon" aria-hidden="true">🍱</span>' +
             '<div class="lunch-hero-titles">' +
-              '<div class="lunch-hero-kicker">오늘의 급식</div>' +
-              '<div class="lunch-hero-date">' + esc(lunchLong(today)) + '</div>' +
+              '<div class="lunch-hero-kicker">' + (selIsToday ? '오늘의 급식' : '선택한 날의 급식') + '</div>' +
+              '<div class="lunch-hero-date">' + esc(lunchLong(selISO)) + '</div>' +
             '</div>' +
-            '<span class="lunch-flag">오늘</span>' +
+            '<span class="lunch-flag">' + (selIsToday ? '오늘' : (isNextDay ? '내일' : esc(LUNCH_DOW[lunchDow(selISO)]))) + '</span>' +
           '</div>' +
           '<p class="lunch-off-note">' + esc(offMsg) + '</p>';
-      if (lunchNote(today)) h += '<p class="lunch-hero-sub">' + esc(lunchNote(today)) + '</p>';
+      if (lunchNote(selISO)) h += '<p class="lunch-hero-sub">' + esc(lunchNote(selISO)) + '</p>';
       if (nextISO) {
         h += '<div class="lunch-next-label">다음 급식 · ' + esc(lunchPretty(nextISO)) + '</div>' +
              '<div class="lunch-chips">' + lunchChips(lunchDishes(nextISO)) + '</div>';
@@ -3429,6 +4279,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       var p = lunchParts(iso);
       var cls = "lunch-day";
       if (iso === today) cls += " is-today";
+      if (iso === selISO) cls += " is-picked";
       if (!dishes.length) cls += " is-holiday";
       var tags = "";
       if (!dishes.length && lunchNote(iso)) tags += '<span class="lunch-tag holiday">' + esc(lunchNote(iso)) + '</span>';
@@ -3446,6 +4297,375 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       mh += '</article>';
     }
     month.innerHTML = mh;
+  }
+  document.getElementById("lunchDateSelect").addEventListener("change", function () {
+    if (LUNCH_DAYS.indexOf(this.value) < 0) return;
+    lunchDate = this.value;
+    ssSet("lunchDate", lunchDate);
+    renderLunch();
+  });
+  document.getElementById("lunchMonth").addEventListener("click", function (e) {
+    var day = e.target.closest(".lunch-day");
+    if (!day) return;
+    var d = day.getAttribute("data-date");
+    if (!d || LUNCH_DAYS.indexOf(d) < 0) return;
+    lunchDate = d;
+    ssSet("lunchDate", lunchDate);
+    renderLunch();
+  });
+
+
+  /* ================= 단원평가 10칸 도장판 (unit_exam:<1~10> · unit_exam_reward) ================= */
+  var UNIT_MAX = 10;
+  var UNIT_REWARD_ID = "unit-exam-reward";
+  var UNIT_REWARD_LABEL = "로블록스 1만원권 (단원평가 10칸 올백점 보상)";
+  var UNIT_KID = "S";
+  var UNIT_SUBJECTS = ["수학", "국어"];
+  var unitJustSlot = 0;
+  var unitJustTimer = null;
+  var unitScoreSheetSlot = 0;
+  var unitSheetSubject = "수학";
+
+  function unitExamGet(slot) {
+    var raw = lsGet("unit_exam:" + slot);
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (!o) return null;
+      var sc = Number(o.score);
+      if (!isFinite(sc)) return null;
+      sc = Math.round(sc);
+      if (sc < 0) sc = 0;
+      if (sc > 100) sc = 100;
+      var date = /^\d{4}-\d{2}-\d{2}$/.test(String(o.date || "")) ? String(o.date) : "";
+      var subject = String(o.subject || "").trim().slice(0, 12) || "기타";
+      return { subject: subject, score: sc, date: date, note: String(o.note || "").slice(0, 40), updatedAt: String(o.updatedAt || "") };
+    } catch (e) { return null; }
+  }
+  function unitExamAll() {
+    var map = {};
+    for (var s = 1; s <= UNIT_MAX; s++) {
+      var r = unitExamGet(s);
+      if (r) map[s] = r;
+    }
+    return map;
+  }
+  function unitExamStats() {
+    var map = unitExamAll();
+    var done = 0, remaining = [];
+    for (var s = 1; s <= UNIT_MAX; s++) {
+      if (map[s] && map[s].score === 100) done++;
+      else remaining.push(s);
+    }
+    return { map: map, done100: done, remaining: remaining, all100: done === UNIT_MAX };
+  }
+  function unitRewardRecord() {
+    var raw = lsGet("unit_exam_reward");
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (o && o.claimed) return o;
+    } catch (e) {}
+    return null;
+  }
+  function unitRewardInBox() { return !!lsGet("box:" + UNIT_REWARD_ID); }
+  function unitRewardClaimedOrInBox() { return !!(unitRewardRecord() || unitRewardInBox()); }
+  function unitDateShort(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return "";
+    return (+m[2]) + "/" + (+m[3]);
+  }
+  function unitRemainText(remaining) {
+    if (!remaining || !remaining.length) return "";
+    return remaining.map(function (s) { return "#" + s; }).join(", ");
+  }
+
+  function unitBoardHtml() {
+    var st = unitExamStats();
+    var claimed = unitRewardClaimedOrInBox();
+    var h = "";
+    h += '<div class="un-board-head">' +
+         '<h3 class="un-board-title">🏆 단원평가 100점 도장판</h3>' +
+         '<div class="un-board-count' + (st.all100 ? " is-perfect" : "") + '" id="unitBoardCount"><b>' + st.done100 + '</b> / 10칸 100점</div>' +
+         '</div>';
+    h += '<div class="un-goal' + (st.all100 ? " is-complete" : "") + '" id="unitGoalBanner">🎮 10칸 모두 100점 → 로블록스 1만원권 선물!</div>';
+    if (st.all100) {
+      if (claimed) {
+        h += '<div class="un-gift-row">' +
+             '<div class="un-gift-done" id="unitGiftDone">✅ 보관함에 보관됨</div>' +
+             '<button type="button" class="un-gift-go" id="unitGiftGoBtn">보관함 보러가기 →</button>' +
+             '</div>';
+      } else {
+        h += '<button type="button" class="un-gift-btn" id="unitGiftOpenBtn">🎁 로블록스 1만원권 선물 받기</button>';
+      }
+    }
+    h += '<div class="un-board-bar" role="progressbar" aria-label="단원평가 100점 진행률" aria-valuemin="0" aria-valuemax="10" aria-valuenow="' + st.done100 + '"><div class="un-board-fill" id="unitBoardFill" style="width:' + (st.done100 * 10) + '%"></div></div>';
+    h += '<div class="un-slots" id="unitBoardSlots" role="group" aria-label="1번부터 10번까지 단원평가 100점 도장판">';
+    for (var s = 1; s <= UNIT_MAX; s++) {
+      var r = st.map[s];
+      var cls = "un-slot";
+      var inner = "";
+      if (!r) {
+        cls += " is-empty";
+        inner = '<span class="un-slot-hint">눌러서<br>기록</span>';
+      } else if (r.score === 100) {
+        cls += " is-perfect";
+        if (unitJustSlot === s) cls += " just-stamped";
+        inner = '<span class="un-slot-subject">' + esc(r.subject) + '</span>' +
+                '<span class="un-slot-perfect" aria-hidden="true">💯</span>' +
+                '<span class="un-slot-pt">100점</span>' +
+                (unitDateShort(r.date) ? '<span class="un-slot-date">' + esc(unitDateShort(r.date)) + '</span>' : "");
+      } else {
+        cls += " is-low";
+        inner = '<span class="un-slot-subject">' + esc(r.subject) + '</span>' +
+                '<span class="un-slot-score">' + r.score + '점</span>' +
+                (unitDateShort(r.date) ? '<span class="un-slot-date">' + esc(unitDateShort(r.date)) + '</span>' : "");
+      }
+      if (r && r.note) inner += '<span class="un-slot-memo" aria-hidden="true">📝</span>';
+      var aria = "#" + s + "번 " + (!r ? "기록 없음 · 눌러서 기록" : ((r.subject ? r.subject + " " : "") + (r.score === 100 ? "100점" : r.score + "점") + (r.date ? " · " + r.date : "") + " · 눌러서 수정")) +
+                 (r && r.note ? " · " + r.note : "");
+      var tip = r && r.note ? ' title="' + esc(r.note) + '"' : "";
+      h += '<button type="button" class="' + cls + '" data-exam-slot="' + s + '" aria-label="' + esc(aria) + '"' + tip + '>' +
+           '<span class="un-slot-no">#' + s + '</span>' + inner + '</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function renderUnitBoard() {
+    var el = document.getElementById("unitBoard");
+    if (!el) return;
+    el.innerHTML = unitBoardHtml();
+  }
+  function unitMarkJustStamped(s) {
+    unitJustSlot = s;
+    if (unitJustTimer) clearTimeout(unitJustTimer);
+    unitJustTimer = setTimeout(function () {
+      unitJustSlot = 0;
+      unitJustTimer = null;
+      renderUnitBoard();
+    }, 900);
+  }
+
+  /* ---------- 단원평가 기록 시트 ---------- */
+  function unitSubjectSync() {
+    var btns = document.querySelectorAll("#unitSubjectRow .un-subject-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-usubject") === unitSheetSubject ? "true" : "false");
+    }
+    var inp = document.getElementById("unitSubjectInput");
+    if (inp) inp.hidden = unitSheetSubject !== "__custom__";
+  }
+  function unitChipSync() {
+    var inp = document.getElementById("unitScoreInput");
+    var v = String(inp && inp.value || "").replace(/[^0-9]/g, "");
+    var chips = document.querySelectorAll("#unitScoreChips .un-chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-uscore") === v ? "true" : "false");
+    }
+  }
+  function openUnitScoreSheet(slot) {
+    unitScoreSheetSlot = slot;
+    var r = unitExamGet(slot);
+    document.getElementById("unitScoreTitle").textContent = "#" + slot + " 도장 " + (r ? "고치기" : "기록");
+    document.getElementById("unitScoreText").textContent = r
+      ? "#" + slot + "번에 " + r.subject + " " + r.score + "점이 기록돼 있어요. 다시 본 점수로 고칠 수 있어요. 100점이면 도장이 저절로 찍혀요!"
+      : "수학·국어 단원평가에서 받은 점수를 넣어 주세요. 100점이면 도장이 저절로 찍혀요!";
+    var subjInp = document.getElementById("unitSubjectInput");
+    if (r && UNIT_SUBJECTS.indexOf(r.subject) === -1) {
+      unitSheetSubject = "__custom__";
+      subjInp.value = r.subject;
+    } else {
+      unitSheetSubject = (r && UNIT_SUBJECTS.indexOf(r.subject) !== -1) ? r.subject : "수학";
+      subjInp.value = "";
+    }
+    document.getElementById("unitScoreInput").value = r ? String(r.score) : "";
+    document.getElementById("unitScoreDate").value = (r && r.date) ? r.date : todayISO();
+    document.getElementById("unitScoreNote").value = r ? (r.note || "") : "";
+    document.getElementById("unitScoreError").textContent = "";
+    document.getElementById("unitScoreDelRow").hidden = !r;
+    unitSubjectSync();
+    unitChipSync();
+    document.getElementById("unitScoreBackdrop").hidden = false;
+    document.body.classList.add("no-scroll");
+  }
+  function closeUnitScoreSheet() {
+    var b = document.getElementById("unitScoreBackdrop");
+    if (b) b.hidden = true;
+    unitScoreSheetSlot = 0;
+    if (document.getElementById("unitPopBackdrop").hidden &&
+        document.getElementById("pinBackdrop").hidden) {
+      document.body.classList.remove("no-scroll");
+    }
+  }
+  function saveUnitScore() {
+    var slot = unitScoreSheetSlot;
+    if (!slot) return;
+    var err = document.getElementById("unitScoreError");
+    var subject = "";
+    if (unitSheetSubject === "__custom__") {
+      subject = String(document.getElementById("unitSubjectInput").value || "").trim().slice(0, 12);
+      if (!subject) { err.textContent = "과목을 적어 주세요. (예: 과학, 사회)"; return; }
+    } else {
+      subject = unitSheetSubject;
+    }
+    var raw = String(document.getElementById("unitScoreInput").value || "").replace(/[^0-9]/g, "");
+    if (raw === "") { err.textContent = "점수를 넣어 주세요. (0~100)"; return; }
+    var score = parseInt(raw, 10);
+    if (!isFinite(score) || score < 0 || score > 100) { err.textContent = "점수는 0점에서 100점 사이로 넣어 주세요."; return; }
+    var date = String(document.getElementById("unitScoreDate").value || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { err.textContent = "시험 본 날짜를 골라 주세요."; return; }
+    var note = String(document.getElementById("unitScoreNote").value || "").trim().slice(0, 40);
+    var rec = { subject: subject, score: score, date: date, updatedAt: new Date().toISOString() };
+    if (note) rec.note = note;
+    lsSet("unit_exam:" + slot, JSON.stringify(rec));
+    closeUnitScoreSheet();
+    if (score === 100) unitMarkJustStamped(slot);
+    else { unitJustSlot = 0; }
+    renderUnitBoard();
+    var st = unitExamStats();
+    if (score === 100) {
+      openUnitPop({ slot: slot, subject: subject, date: date, note: note, stats: st, special: st.all100 });
+    } else {
+      showToast("#" + slot + " " + subject + " " + score + "점 기록 완료! 다음엔 100점 도전!");
+    }
+  }
+  function unitDeleteScoreWithPin(slot) {
+    var r = unitExamGet(slot);
+    closeUnitScoreSheet();
+    requireParent(function () {
+      lsDel("unit_exam:" + slot);
+      unitJustSlot = 0;
+      renderUnitBoard();
+      showToast("#" + slot + "번 도장 기록을 지웠어요");
+    }, "#" + slot + "번 기록" + (r ? "(" + r.subject + " " + r.score + "점)" : "") + "을 지울까요? 지운 기록은 되돌릴 수 없어요. 지우려면 엄마 비밀번호가 필요해요.");
+  }
+  function unitResetExamWithPin() {
+    requireParent(function () {
+      for (var s = 1; s <= UNIT_MAX; s++) lsDel("unit_exam:" + s);
+      unitJustSlot = 0;
+      renderUnitBoard();
+      showToast("단원평가 도장판을 모두 지웠어요");
+    }, "단원평가 10칸 도장판을 모두 지울까요? 1번부터 10번까지 적어 둔 기록이 지워져요. 보관함에 넣은 선물은 그대로 남아요. 지우려면 엄마 비밀번호가 필요해요.");
+  }
+
+  /* ---------- 100점 축하 팝업 ---------- */
+  function unitConfettiHtml() {
+    var colors = ["#FF5A4E", "#FFC93C", "#2E9E82", "#2F86C8", "#FF8FB1", "#9B6BFF"];
+    var stars = ["⭐", "✨", "🎉", "🎊"];
+    var h = "";
+    for (var i = 0; i < 24; i++) {
+      var x = (i * 37 + 5) % 94;
+      var d = ((i * 13) % 20) / 10;
+      var t = 2.2 + (i % 5) * 0.35;
+      var r = ((i * 67) % 240) - 120;
+      if (i % 4 === 0) {
+        h += '<span class="star" style="--x:' + x + '%;--d:' + d.toFixed(1) + 's;--t:' + t.toFixed(2) + 's;--r:' + r + 'deg;--s:' + (12 + (i % 3) * 4) + 'px">' + stars[(i / 4) % stars.length] + '</span>';
+      } else {
+        h += '<span style="--x:' + x + '%;--d:' + d.toFixed(1) + 's;--t:' + t.toFixed(2) + 's;--r:' + r + 'deg;--w:' + (6 + (i % 3) * 2) + 'px;--h:' + (10 + (i % 2) * 4) + 'px;--c:' + colors[i % colors.length] + '"></span>';
+      }
+    }
+    return h;
+  }
+  function unitRobloxIconHtml() {
+    return '<div class="un-rbx-icon" id="unitRbxIcon" aria-hidden="true">' +
+      '<svg viewBox="0 0 96 96" focusable="false">' +
+        '<defs><linearGradient id="unitRbxGrad" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#FF6A5C"/><stop offset="1" stop-color="#D81E12"/>' +
+        '</linearGradient></defs>' +
+        '<rect x="5" y="5" width="86" height="86" rx="22" fill="url(#unitRbxGrad)"/>' +
+        '<rect x="5" y="5" width="86" height="86" rx="22" fill="none" stroke="#A81207" stroke-width="3"/>' +
+        '<rect x="13" y="13" width="70" height="70" rx="15" fill="none" stroke="#FF9388" stroke-width="1.5" opacity=".55"/>' +
+        '<g transform="rotate(-14 48 48)">' +
+          '<rect x="27" y="27" width="42" height="42" rx="7" fill="#FFF6E0" stroke="#B81A0E" stroke-width="3"/>' +
+        '</g>' +
+        '<path d="M76 14 l2.4 5 5.5.8 -4 3.9 .9 5.5 -4.8 -2.6 -4.8 2.6 .9 -5.5 -4 -3.9 5.5 -.8 z" fill="#FFE27A"/>' +
+      '</svg></div>';
+  }
+  function openUnitPop(opts) {
+    opts = opts || {};
+    var slot = opts.slot || 0;
+    var st = opts.stats || unitExamStats();
+    var special = !!opts.special;
+    var pop = document.getElementById("unitPop");
+    var body = document.getElementById("unitPopBody");
+    var claimed = unitRewardClaimedOrInBox();
+    var h = "";
+    if (special) {
+      pop.classList.add("is-special");
+      h += unitRobloxIconHtml();
+      h += '<h2 class="un-pop-title" id="unitPopTitle">대단해요! 단원평가 10칸 모두 100점!</h2>';
+      h += '<p class="un-pop-gift">로블록스 1만원권 선물</p>';
+      if (claimed) {
+        h += '<div class="un-claimed" id="unitPopClaimed">✅ 보관함에 보관됨</div>';
+        h += '<div class="un-pop-actions">' +
+             '<button type="button" class="btn-primary" id="unitPopGoBox">보관함 보러가기</button>' +
+             '<button type="button" class="btn-ghost" id="unitPopClose">닫기</button>' +
+             '</div>';
+      } else {
+        h += '<div class="un-pop-actions">' +
+             '<button type="button" class="un-gift-claim" id="unitGiftClaimBtn">🎁 선물 받기</button>' +
+             '<button type="button" class="btn-ghost" id="unitPopClose">나중에 받을게요</button>' +
+             '</div>';
+      }
+    } else {
+      pop.classList.remove("is-special");
+      var remain = unitRemainText(st.remaining);
+      var subj = opts.subject || "";
+      var dShort = unitDateShort(opts.date);
+      h += '<div class="un-pop-emoji" aria-hidden="true">🎊</div>';
+      h += '<h2 class="un-pop-title" id="unitPopTitle">🎉 ' + esc(subj) + ' 100점 축하해요, ' + UNIT_KID + '!</h2>';
+      h += '<p class="un-pop-sub">도장이 쾅! 찍혔어요. 다음 단원도 화이팅!</p>';
+      h += '<div class="un-pop-stamp" aria-hidden="true"><b>💯</b><em>' + esc(subj) + ' 100점</em>' + (dShort ? '<span>' + esc(dShort) + '</span>' : '') + '</div>';
+      h += '<p class="un-pop-remain" id="unitPopRemain">남은 칸: ' + esc(remain) + '</p>';
+      h += '<div class="un-pop-actions"><button type="button" class="btn-primary" id="unitPopClose">좋아!</button></div>';
+    }
+    body.innerHTML = h;
+    document.getElementById("unitPopConfetti").innerHTML = unitConfettiHtml();
+    document.getElementById("unitPopBackdrop").hidden = false;
+    document.body.classList.add("no-scroll");
+  }
+  function closeUnitPop() {
+    var b = document.getElementById("unitPopBackdrop");
+    if (b) b.hidden = true;
+    var cf = document.getElementById("unitPopConfetti");
+    if (cf) cf.innerHTML = "";
+    if (document.getElementById("unitScoreBackdrop").hidden &&
+        document.getElementById("pinBackdrop").hidden) {
+      document.body.classList.remove("no-scroll");
+    }
+  }
+  function unitGoBox() {
+    closeUnitPop();
+    closeUnitScoreSheet();
+    setTab("roulette");
+    var sec = document.getElementById("boxSection");
+    if (sec) {
+      try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { try { sec.scrollIntoView(); } catch (e2) {} }
+    }
+  }
+  function unitClaimReward() {
+    var st = unitExamStats();
+    if (!st.all100) return false;
+    if (unitRewardClaimedOrInBox()) {
+      renderUnitBoard();
+      return false;
+    }
+    var now = new Date();
+    var boxRec = {
+      id: UNIT_REWARD_ID, date: todayISO(), tier: 1,
+      label: UNIT_REWARD_LABEL, source: "unit", createdAt: now.toISOString()
+    };
+    lsSet("box:" + UNIT_REWARD_ID, JSON.stringify(boxRec));
+    lsSet("unit_exam_reward", JSON.stringify({
+      claimed: true, claimedAt: now.toISOString(), date: todayISO(),
+      boxId: UNIT_REWARD_ID, label: UNIT_REWARD_LABEL
+    }));
+    renderBox();
+    updateTabBoxCount();
+    renderUnitBoard();
+    showToast("🎁 로블록스 1만원권 선물을 보관함에 넣었어요!");
+    return true;
   }
 
   /* ================= 로컬 별명 + 시트 동기화 ================= */
@@ -3512,6 +4732,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     setTab(state.tab);
     updateSummary();
     renderStudyBar();
+    if (typeof renderDictation === "function") renderDictation();
+    if (typeof renderUnitBoard === "function") renderUnitBoard();
   }
   function startSync() {
     if (!window.StudyPlaySync) { updateSyncPill("local"); return; }
@@ -3531,10 +4753,11 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       return '<option value="' + esc(issue.id) + '"' + (issue.id === state.issueId ? " selected" : "") + '>제' + issue.no + '호 · ' + esc(issue.id) + ' (' + esc(issue.weekday) + ')</option>';
     }).join("");
   }
-  function selectIssue(id) {
+  function selectIssue(id, manual) {
     var issue = findIssue(id);
     if (!issue) return;
     state.issueId = issue.id;
+    if (manual) state.issueManual = true;
     ssSet("issue", issue.id);
     document.getElementById("issueSelect").value = issue.id;
     renderNewsTab();
@@ -3548,29 +4771,47 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       this.value = state.issueId;
       return;
     }
-    selectIssue(this.value);
+    selectIssue(this.value, true);
   });
+  /* 앱을 다시 열었거나 자정이 지나 화면으로 돌아오면, 직접 고른 적이 없을 때만 오늘(KST) 호수로 맞춘다 */
+  function syncIssueToToday() {
+    if (state.issueManual) return;
+    var want = defaultIssueId();
+    if (!want || want === state.issueId) return;
+    selectIssue(want, false);
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) syncIssueToToday(); });
+  window.addEventListener("focus", syncIssueToToday);
 
-  function setTab(tab) {
-    var tabs = ["news", "words", "roulette", "lunch"];
-    if (tabs.indexOf(tab) === -1) tab = "news";
-    state.tab = tab;
-    ssSet("tab", tab);
+  function activateView(view) {
+    state.tab = view;
+    // 인쇄용은 '오늘 신문' 안의 하위 화면이라 저장 탭은 news로 둔다 (예전 tab="print" 값도 다음에 news로 열려요)
+    ssSet("tab", view === "print" ? "news" : view);
+    var activeTab = view === "print" ? "news" : view;
     var btns = document.querySelectorAll(".tab-btn");
     for (var i = 0; i < btns.length; i++) {
-      var on = btns[i].getAttribute("data-tab") === tab;
+      var on = btns[i].getAttribute("data-tab") === activeTab;
       btns[i].classList.toggle("active", on);
       btns[i].setAttribute("aria-selected", on ? "true" : "false");
     }
     var panels = document.querySelectorAll(".panel");
     for (var j = 0; j < panels.length; j++) {
-      panels[j].hidden = panels[j].getAttribute("data-panel") !== tab;
+      panels[j].hidden = panels[j].getAttribute("data-panel") !== view;
     }
-    if (tab === "words") { renderWordIssueChips(); renderWordList(); }
-    if (tab === "roulette") { renderRouletteIssueTitle(); renderRouletteInfo(); renderBox(); }
-    if (tab === "lunch") { renderLunch(); }
-    if (tab === "news") { updateSummary(); renderStudyBar(); }
+    /* 쏙쏙 신문 헤더 카드는 '오늘 신문' 화면에서만 보여요 (다른 탭·인쇄 화면에서는 탭 바만 깔끔하게) */
+    var mastEl = document.querySelector(".mast");
+    if (mastEl) mastEl.hidden = view !== "news";
+    if (view === "words") { renderWordIssueChips(); renderWordList(); }
+    if (view === "roulette") { renderRouletteIssueTitle(); renderRouletteInfo(); renderBox(); }
+    if (view === "lunch") { renderLunch(); }
+    if (view === "unit") { renderUnitBoard(); }
+    if (view === "news") { updateSummary(); renderStudyBar(); }
     else { stopStudyTick(); }
+  }
+  function setTab(tab) {
+    var tabs = ["news", "words", "roulette", "lunch", "unit"];
+    if (tabs.indexOf(tab) === -1) tab = "news";
+    activateView(tab);
   }
   document.querySelector(".tabs").addEventListener("click", function (e) {
     var b = e.target.closest(".tab-btn");
@@ -3579,6 +4820,70 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   document.getElementById("backWordsBtn").addEventListener("click", function () { setTab("news"); });
   document.getElementById("backRouletteBtn").addEventListener("click", function () { setTab("news"); });
   document.getElementById("backLunchBtn").addEventListener("click", function () { setTab("news"); });
+  document.getElementById("backUnitBtn").addEventListener("click", function () { setTab("news"); });
+
+  /* 단원평가 도장판 · 기록 시트 · 축하 팝업 */
+  document.getElementById("unitBoardCard").addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var slot = t.closest("[data-exam-slot]");
+    if (slot) { openUnitScoreSheet(parseInt(slot.getAttribute("data-exam-slot"), 10)); return; }
+    if (t.closest("#unitGiftOpenBtn")) {
+      var st = unitExamStats();
+      if (st.all100) openUnitPop({ slot: 10, stats: st, special: true });
+      return;
+    }
+    if (t.closest("#unitGiftGoBtn")) { unitGoBox(); return; }
+  });
+  document.getElementById("unitExamResetBtn").addEventListener("click", unitResetExamWithPin);
+  document.getElementById("unitSubjectRow").addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(".un-subject-btn") : null;
+    if (!b) return;
+    unitSheetSubject = b.getAttribute("data-usubject");
+    document.getElementById("unitScoreError").textContent = "";
+    unitSubjectSync();
+    if (unitSheetSubject === "__custom__") {
+      var inp = document.getElementById("unitSubjectInput");
+      try { inp.focus(); } catch (err) {}
+    }
+  });
+  document.getElementById("unitScoreChips").addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target.closest(".un-chip") : null;
+    if (!c) return;
+    document.getElementById("unitScoreInput").value = c.getAttribute("data-uscore");
+    document.getElementById("unitScoreError").textContent = "";
+    unitChipSync();
+  });
+  document.getElementById("unitScoreInput").addEventListener("input", function () {
+    this.value = String(this.value || "").replace(/[^0-9]/g, "").slice(0, 3);
+    document.getElementById("unitScoreError").textContent = "";
+    unitChipSync();
+  });
+  document.getElementById("unitScoreInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); saveUnitScore(); }
+  });
+  document.getElementById("unitScoreSave").addEventListener("click", saveUnitScore);
+  document.getElementById("unitScoreCancel").addEventListener("click", closeUnitScoreSheet);
+  document.getElementById("unitScoreX").addEventListener("click", closeUnitScoreSheet);
+  document.getElementById("unitScoreBackdrop").addEventListener("click", function (e) { if (e.target === this) closeUnitScoreSheet(); });
+  document.getElementById("unitScoreDelBtn").addEventListener("click", function () {
+    var slot = unitScoreSheetSlot;
+    if (slot) unitDeleteScoreWithPin(slot);
+  });
+  document.getElementById("unitPopX").addEventListener("click", closeUnitPop);
+  document.getElementById("unitPopBackdrop").addEventListener("click", function (e) { if (e.target === this) closeUnitPop(); });
+  document.getElementById("unitPopBody").addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#unitPopClose")) { closeUnitPop(); return; }
+    if (t.closest("#unitGiftClaimBtn")) {
+      unitClaimReward();
+      openUnitPop({ slot: 10, stats: unitExamStats(), special: true });
+      return;
+    }
+    if (t.closest("#unitPopGoBox")) { unitGoBox(); return; }
+  });
+
 
   /* 엄마 비밀번호 시트 버튼 */
   document.getElementById("pinOk").addEventListener("click", submitPinSheet);
@@ -3611,6 +4916,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (review) { closeReview(); return; }
+    if (!document.getElementById("unitPopBackdrop").hidden) { closeUnitPop(); return; }
+    if (!document.getElementById("unitScoreBackdrop").hidden) { closeUnitScoreSheet(); return; }
     if (!document.getElementById("nickBackdrop").hidden) { closeNickSheet(); return; }
     if (!document.getElementById("studyResetBackdrop").hidden) { closeStudyResetSheet(); return; }
     if (!document.getElementById("addBackdrop").hidden) { closeAddSheet(); return; }
@@ -3628,6 +4935,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   renderBox();
   renderRouletteIssueTitle();
   syncWheelToIssue();
+  renderUnitBoard();
   setTab(state.tab);
   updateSummary();
   renderNick();

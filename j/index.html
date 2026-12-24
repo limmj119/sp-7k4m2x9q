@@ -145,39 +145,43 @@ button.kid-tag {
 .score-badge b { color: var(--ink); font-size: 16px; }
 .score-badge .sb-sep { color: var(--line); }
 
-/* ---------- Tabs (3×2 grid so all 6 tabs stay readable on a 390px phone) ---------- */
+/* ---------- Tabs (메인 텍스트 탭 + 오른쪽 끝 컴팩트 아이콘 버튼 2개: 룰렛·급식) ---------- */
 .tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  min-width: 0;
-  max-width: 100%;
+  display: flex; align-items: stretch; gap: 3px;
+  min-width: 0; max-width: 100%;
   position: sticky; top: 0; z-index: 20;
   background: var(--paper);
   padding: 7px 3px 8px;
   margin-bottom: 4px;
 }
+.tab-main { display: flex; align-items: stretch; gap: 3px; flex: 1 1 auto; min-width: 0; }
+.tab-icons { display: flex; align-items: stretch; gap: 4px; flex: 0 0 auto; }
 .tab-btn {
   position: relative;
   min-height: 46px;
-  min-width: 0;
   border-radius: 14px;
   border: 2px solid var(--line);
   background: var(--sheet);
   color: var(--ink);
   font-family: 'Jua', 'Pretendard', sans-serif;
-  font-size: clamp(12px, 3.4vw, 15px);
+  font-size: clamp(11.5px, 3.3vw, 15px);
   letter-spacing: -0.02em;
   line-height: 1.15;
-  padding: 4px 4px;
+  padding: 4px 2px;
   display: flex; align-items: center; justify-content: center;
   white-space: nowrap;
+  transition: transform .08s ease;
 }
-.tab-btn.active {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+.tab-btn:active { transform: scale(.96); }
+.tab-main .tab-btn { flex: 1 1 0; min-width: 0; }
+.tab-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.tab-btn.tab-icon {
+  flex: 0 0 44px; width: 44px; padding: 0;
+  border-radius: 14px;
 }
+.tab-ico { display: block; width: 25px; height: 25px; }
+.tab-icon.active .ico-hub { fill: var(--ink); }
 .tab-count {
   position: absolute; top: -6px; right: -4px;
   min-width: 20px; height: 20px; padding: 0 5px;
@@ -187,8 +191,8 @@ button.kid-tag {
   font-size: 11.5px; font-weight: 800;
   display: inline-flex; align-items: center; justify-content: center;
   border: 2px solid var(--paper);
+  line-height: 1;
 }
-
 /* ---------- Panels / common ---------- */
 .panel { display: block; min-width: 0; }
 .sec-title {
@@ -224,6 +228,18 @@ button.kid-tag {
   border-radius: 999px; padding: 2px 10px; margin-right: 6px;
   font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15px;
 }
+.issue-date-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.issue-date-row .issue-date { margin-bottom: 0; min-width: 0; }
+.print-mini-btn {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--sheet); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; line-height: 1;
+  white-space: nowrap;
+}
+.print-mini-btn:active { transform: scale(0.96); }
 .progress-strip {
   background: var(--sheet);
   border: 2px solid var(--line);
@@ -601,6 +617,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 .src-badge { font-size: 11.5px; font-weight: 900; border-radius: 8px; padding: 2px 8px; white-space: nowrap; }
 .src-badge.roulette { background: #146A54; color: #FFFFFF; }
 .src-badge.board { background: #7A5410; color: #FFF8E1; }
+.src-badge.dictation { background: #B81A0E; color: #FFF8E1; }
 .add-btn {
   width: 100%; min-height: 50px;
   border-radius: 14px; border: 2px dashed var(--ink);
@@ -809,6 +826,388 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   border: 2px dashed var(--line); border-radius: 16px; background: var(--sheet);
 }
 
+/* 날짜별 세부 탭 (가로 스크롤 pill) */
+.eng-dates {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 2px 8px;
+  margin: 0 -2px 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+.eng-dates::-webkit-scrollbar { display: none; }
+.eng-date-pill {
+  flex: 0 0 auto;
+  min-height: 46px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+  touch-action: manipulation;
+  transition: transform .12s ease-out;
+}
+.eng-date-pill:active { transform: scale(.96); }
+.eng-date-pill[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.eng-date-pill .p-state {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--good);
+}
+.eng-date-pill .p-state.upcoming { color: var(--sun-ink); }
+.eng-date-pill[aria-selected="true"] .p-state { color: var(--butter); }
+.eng-view { min-width: 0; }
+.eng-view .eng-date { margin-top: 6px; }
+
+/* 날짜 선택 드롭다운 (상단 호수 선택기와 같은 모양) */
+.date-select-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.date-select {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--sheet);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 8px 36px 8px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 21px) calc(50% - 3px), calc(100% - 15px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.date-select:disabled { opacity: .6; }
+.lunch-day { cursor: pointer; }
+.lunch-day.is-picked { border-color: var(--lunch-accent-ink); box-shadow: 0 0 0 2px var(--lunch-accent-soft); }
+.lunch-day.is-picked.is-today { border-color: var(--lunch-accent); }
+
+/* ---------- 영어수업: 오늘의 단어 메모리 게임 ---------- */
+.eng-game { margin-bottom: 12px; min-width: 0; }
+.eng-game-head { margin-bottom: 8px; }
+.eng-game-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 20px; line-height: 1.25; margin: 0 0 2px;
+}
+.eng-game-sub { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.eng-game-hud {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px; margin-bottom: 8px;
+}
+.eng-game-stat {
+  background: var(--paper); border: 1.5px solid var(--line);
+  border-radius: 12px; padding: 5px 4px 4px; text-align: center; min-width: 0;
+}
+.eng-game-stat span { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.eng-game-stat b {
+  display: block; font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400;
+  font-size: 19px; line-height: 1.15; font-variant-numeric: tabular-nums;
+}
+.eng-game-controls {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px 8px; margin-bottom: 8px; min-width: 0;
+}
+.eng-seg {
+  display: inline-flex; padding: 3px; border-radius: 999px;
+  background: var(--paper); border: 1.5px solid var(--line); min-width: 0;
+}
+.eng-seg-btn {
+  appearance: none; -webkit-appearance: none;
+  border: 0; background: transparent; color: var(--muted);
+  min-height: 44px; padding: 0 13px; border-radius: 999px;
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15px; line-height: 1;
+  white-space: nowrap; touch-action: manipulation;
+  transition: transform .12s ease-out;
+}
+.eng-seg-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.eng-seg-btn:active { transform: scale(.96); }
+.eng-sound-btn {
+  appearance: none; -webkit-appearance: none;
+  flex: 0 0 auto; min-height: 44px; padding: 0 13px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--paper); color: var(--ink);
+  font-size: 13.5px; font-weight: 800; white-space: nowrap; touch-action: manipulation;
+}
+.eng-sound-btn:active { transform: scale(.96); }
+.eng-game-note {
+  margin: 0 0 8px; padding: 7px 10px; border-radius: 10px;
+  background: var(--sun-soft); color: var(--sun-ink);
+  font-size: 12.5px; font-weight: 700; text-align: center; word-break: keep-all;
+}
+.eng-game-cheer {
+  margin: 0 0 8px; padding: 8px 10px; border-radius: 12px;
+  background: var(--good-soft); border: 1.5px solid var(--good); color: var(--good);
+  font-size: 15px; font-weight: 900; text-align: center; word-break: keep-all;
+  animation: engCheerPop .3s cubic-bezier(.2, 1.4, .4, 1);
+}
+@keyframes engCheerPop {
+  0% { transform: scale(.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.eng-game-tray {
+  position: relative;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--sun-soft);
+  border: 2px solid var(--line);
+  min-width: 0;
+}
+.eng-game-board {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.eng-game-board[data-pairs="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.eng-game-board[data-pairs="8"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+
+.eng-gcard {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 4.4;
+  padding: 0;
+  border: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border-radius: 14px;
+  perspective: 800px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  transition: transform .12s ease-out;
+}
+.eng-game-board[data-pairs="8"] .eng-gcard { aspect-ratio: 1 / 1.12; border-radius: 11px; }
+.eng-gcard:active:not(.matched) { transform: scale(.96); }
+.eng-gcard:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.eng-gcard-inner {
+  position: absolute; inset: 0; display: block;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform .45s cubic-bezier(.25, .75, .3, 1);
+}
+.eng-gcard.flipped .eng-gcard-inner { transform: rotateY(180deg); }
+.eng-gcard-face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: inherit; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.eng-gcard-back {
+  background-color: var(--sun-ink);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M17 6l2.5 5.4 5.9.7-4.3 4 1.1 5.8L17 19l-5.2 2.9 1.1-5.8-4.3-4 5.9-.7z' fill='rgba(255,255,255,0.22)'/%3E%3C/svg%3E"),
+    linear-gradient(150deg, var(--sun-ink) 0%, var(--sun-ink) 100%);
+  background-size: 34px 34px, cover;
+  color: var(--paper);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18), inset 0 2px 0 rgba(255, 255, 255, .30);
+  transform: rotateY(0deg) translateZ(0);
+}
+.eng-gcard-back .q {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(28px, 9vw, 44px);
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .18);
+  transform: rotate(-4deg);
+}
+.eng-game-board[data-pairs="8"] .eng-gcard-back .q { font-size: clamp(20px, 6.4vw, 30px); }
+.eng-gcard-front {
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--line), inset 0 2px 0 rgba(255, 255, 255, .55);
+  padding: 3px;
+  gap: 1px;
+  transform: rotateY(180deg) translateZ(0);
+}
+.eng-gcard-word {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: clamp(17px, 5.6vw, 30px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  max-width: 100%;
+}
+.eng-game-board[data-pairs="8"] .eng-gcard-word { font-size: clamp(12px, 3.9vw, 20px); }
+.eng-gcard-emoji { font-size: clamp(26px, 8.4vw, 44px); line-height: 1.05; }
+.eng-game-board[data-pairs="8"] .eng-gcard-emoji { font-size: clamp(18px, 5.8vw, 30px); }
+.eng-gcard-ko {
+  font-weight: 800;
+  font-size: clamp(12px, 3.8vw, 17px);
+  line-height: 1.1;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.eng-game-board[data-pairs="8"] .eng-gcard-ko { font-size: clamp(9.5px, 2.8vw, 13px); }
+
+/* 짝 맞음: 초록 테두리로 빛나며 남는다 */
+.eng-gcard.matched .eng-gcard-front {
+  background: var(--good-soft);
+  box-shadow: inset 0 0 0 3px var(--good), inset 0 0 14px rgba(110, 214, 183, .35);
+}
+.eng-gcard.matched .eng-gcard-front::after {
+  content: '✓';
+  position: absolute; top: 4px; right: 5px;
+  width: 19px; height: 19px; border-radius: 50%;
+  background: var(--good); color: var(--paper);
+  font-size: 12px; font-weight: 800; line-height: 19px; text-align: center;
+}
+.eng-game-board[data-pairs="8"] .eng-gcard.matched .eng-gcard-front::after {
+  width: 16px; height: 16px; line-height: 16px; font-size: 10px; top: 3px; right: 3px;
+}
+.eng-gcard.matched { animation: engMatchPop .45s ease-out; }
+@keyframes engMatchPop {
+  0% { transform: scale(.95); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+/* 짝 틀림: 살짝 빨갛게 흔들렸다가 뒤집힌다 */
+.eng-gcard.wrong .eng-gcard-front { box-shadow: inset 0 0 0 3px var(--bad); }
+.eng-gcard.wrong { animation: engWrongShake .42s ease-in-out; }
+@keyframes engWrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+
+/* 짝 맞춤 별 축하 */
+.eng-star-fly {
+  position: absolute; left: 0; top: 0; z-index: 3;
+  font-size: 28px; line-height: 1; pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25));
+  animation: engStarFly 1.05s ease-out forwards;
+}
+@keyframes engStarFly {
+  0% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -50%) scale(.5); }
+  18% { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px)), -110%) scale(1.25); }
+  60% { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px)), -185%) scale(1.05); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -265%) scale(.9); }
+}
+
+/* 완료 축하 (카드판 위에 겹쳐 뜬다) */
+.eng-game-confetti {
+  position: absolute; inset: 0; overflow: hidden;
+  border-radius: inherit; pointer-events: none; z-index: 4;
+}
+.eng-game-confetti span {
+  position: absolute; top: -30px; left: var(--x);
+  font-size: var(--s); line-height: 1; color: var(--c);
+  animation: engConfettiFall var(--t) linear var(--d) forwards;
+}
+@keyframes engConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(520px) rotate(var(--r)); opacity: 0; }
+}
+.eng-game-win {
+  position: absolute; inset: 0; z-index: 6;
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(20, 15, 8, .52);
+}
+.eng-game-win-card {
+  width: min(100%, 280px);
+  padding: 14px 12px 12px;
+  border-radius: 18px;
+  background: var(--sheet);
+  border: 2px solid var(--line);
+  text-align: center;
+  box-shadow: 0 5px 0 var(--line), 0 12px 24px rgba(0, 0, 0, .28);
+  animation: engWinPop .35s cubic-bezier(.2, 1.35, .45, 1);
+}
+@keyframes engWinPop {
+  0% { transform: scale(.82); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.eng-game-win-stars { display: flex; justify-content: center; gap: 5px; margin-bottom: 4px; }
+.eng-game-win-stars .star { font-size: 34px; line-height: 1; color: var(--line); }
+.eng-game-win-stars .star.on {
+  color: var(--sun-ink);
+  text-shadow: 0 2px 0 rgba(120, 80, 0, .22);
+  animation: engStarPop .5s cubic-bezier(.2, 1.6, .4, 1) backwards;
+}
+.eng-game-win-stars .star.on:nth-child(2) { animation-delay: .12s; }
+.eng-game-win-stars .star.on:nth-child(3) { animation-delay: .24s; }
+@keyframes engStarPop {
+  0% { transform: scale(0) rotate(-30deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.eng-game-win-title {
+  margin: 0 0 2px;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-weight: 400; font-size: 21px; line-height: 1.2;
+}
+.eng-game-win-stats { margin: 0 0 2px; font-size: 14.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.eng-game-win-stats b { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 18px; }
+.eng-game-win-best { margin: 0 0 10px; min-height: 18px; font-size: 12.5px; font-weight: 800; color: var(--good); }
+.eng-game-win-actions { display: flex; flex-direction: column; gap: 7px; }
+.eng-game-win-actions .btn-primary { min-height: 46px; font-size: 16px; border-radius: 14px; }
+.eng-game-win-actions .btn-ghost { min-height: 44px; }
+
+.eng-game-foot {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  margin-top: 9px;
+}
+.eng-game-btn {
+  appearance: none; -webkit-appearance: none;
+  min-height: 46px; padding: 0 18px; border-radius: 999px;
+  border: 2px solid var(--line); background: var(--paper); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15.5px; line-height: 1.1;
+  box-shadow: var(--shadow); touch-action: manipulation;
+}
+.eng-game-btn:active { transform: scale(.96); }
+.eng-game-best {
+  margin: 0; font-size: 12.5px; font-weight: 800; color: var(--muted);
+  text-align: center; font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eng-gcard.matched, .eng-gcard.wrong, .eng-game-win-stars .star.on, .eng-game-win-card { animation: none; }
+  .eng-game-confetti, .eng-star-fly { display: none; }
+  .eng-gcard-inner { transition-duration: .2s; }
+}
+
 /* ---------- 급식 탭 ---------- */
 .lunch-wrap { --lunch-accent: var(--mint); --lunch-accent-ink: var(--mint-ink); --lunch-accent-soft: var(--mint-soft); --lunch-radius: 18px; min-width: 0; }
 .lunch-hero {
@@ -927,10 +1326,695 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   .tabs, .wheel-card, .toast, .sheet-backdrop { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* ---------- 전화영어: 5칸 도장판 · 풀센텐스 미션 · 보상 건의 (sp-*) ---------- */
+.sp-card { background: var(--sheet); border: 2px solid var(--line); border-radius: 18px; padding: 14px; margin: 0 0 12px; box-shadow: var(--shadow); min-width: 0; }
+.sp-card-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 20px; line-height: 1.25; margin: 0 0 2px; color: var(--ink); }
+.sp-card-sub { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+
+/* 5칸 도장판 */
+.sp-board-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.sp-board-titlewrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.sp-board-kicker { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; line-height: 1.2; color: var(--ink); }
+.sp-week-pill { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--paper2); color: var(--muted); border: 1.5px solid var(--line); white-space: nowrap; }
+.sp-count { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.sp-count b { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 25px; line-height: 1; color: var(--ink); }
+.sp-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; max-width: 430px; margin: 0 auto 15px; padding: 4px 0 0; }
+.sp-slot {
+  position: relative; aspect-ratio: 1 / 1; min-width: 0; min-height: 44px; padding: 0;
+  border-radius: 50%; border: 2.5px dashed var(--line); background: var(--paper); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  transition: transform .12s ease;
+}
+.sp-slot:active { transform: scale(.94); }
+.sp-slot-day {
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 11px; line-height: 1;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--paper2); border: 1.5px solid var(--line); color: var(--muted); white-space: nowrap;
+}
+.sp-slot-date, .sp-slot-mark { font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(12px, 3.5vw, 17px); line-height: 1.05; white-space: nowrap; letter-spacing: -.02em; }
+.sp-slot-empty, .sp-slot-sub { font-size: 10px; font-weight: 900; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+.sp-slot-empty { font-family: 'Pretendard', sans-serif; color: var(--muted); }
+.sp-slot.is-stamped {
+  border: 3px solid var(--teal, var(--mint));
+  background: var(--teal-soft, var(--mint-soft));
+  color: var(--teal-ink, var(--mint-ink));
+  transform: rotate(-5deg);
+  box-shadow: inset 0 0 0 2px var(--sheet);
+}
+.sp-slot.is-stamped .sp-slot-day { background: var(--sheet); border-color: var(--teal, var(--mint)); color: var(--teal-ink, var(--mint-ink)); }
+.sp-slot.is-today:not(.is-stamped) {
+  border-style: solid; border-color: var(--sun-ink, #7A4E00);
+  background: var(--sun-soft, #FFF1C2); color: var(--ink);
+  box-shadow: 0 0 0 3px var(--butter, var(--gold-soft));
+}
+.sp-slot.is-today .sp-slot-day { background: var(--sun-soft, #FFF1C2); border-color: var(--sun-ink, #7A4E00); color: var(--sun-ink, #7A4E00); }
+.sp-slot.is-stamped.is-today .sp-slot-day { background: var(--sheet); border-color: var(--teal, var(--mint)); color: var(--teal-ink, var(--mint-ink)); }
+.sp-slot.is-today:not(.is-stamped) .sp-slot-date { color: var(--ink); font-weight: 700; }
+.sp-today-tag {
+  position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 10px; line-height: 1;
+  padding: 2px 6px; border-radius: 999px;
+  background: var(--sun-ink, #7A4E00); border: 1.5px solid var(--sun-ink, #7A4E00); color: var(--paper); white-space: nowrap;
+}
+.sp-slot.just-stamped { animation: spStamp .42s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes spStamp {
+  0% { transform: scale(2.1) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(.9) rotate(-4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-5deg); opacity: 1; }
+}
+.sp-bar { height: 12px; border-radius: 999px; background: var(--paper2); border: 1.5px solid var(--line); overflow: hidden; }
+.sp-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--teal, var(--mint)); transition: width .35s ease; }
+.sp-status { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 2px 10px; font-size: 13px; font-weight: 800; color: var(--muted); }
+.sp-status b { color: var(--ink); font-size: 15px; }
+.sp-roulette-btn {
+  width: 100%; min-height: 56px; padding: 8px 12px;
+  border-radius: 16px; border: 2px solid var(--ink);
+  background: var(--butter, var(--gold-soft)); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; box-shadow: var(--shadow);
+}
+.sp-roulette-btn:active { transform: scale(.98); }
+.sp-roulette-btn:disabled {
+  opacity: .72; border-style: dashed; background: var(--paper); color: var(--muted);
+  font-family: 'Pretendard', sans-serif; font-size: 14.5px; font-weight: 800; box-shadow: none; cursor: default;
+}
+.sp-roulette-btn:disabled:active { transform: none; }
+.sp-reward-box { border: 2px solid var(--teal, var(--mint)); background: var(--teal-soft, var(--mint-soft)); border-radius: 16px; padding: 10px 12px; }
+.sp-reward-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sp-reward-tier { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13.5px; padding: 2px 9px; border-radius: 999px; background: var(--teal-ink, var(--mint-ink)); color: var(--paper); }
+.sp-reward-label { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.25; color: var(--ink); }
+.sp-btn {
+  width: 100%; min-height: 50px; padding: 8px 12px;
+  border-radius: 14px; border: 2px solid var(--ink);
+  background: var(--ink); color: var(--paper);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16.5px; box-shadow: var(--shadow);
+}
+.sp-btn:active { transform: scale(.98); }
+.sp-btn:disabled { opacity: .72; cursor: default; }
+.sp-btn:disabled:active { transform: none; }
+.sp-btn.sp-btn-gold { background: var(--butter, var(--gold-soft)); color: var(--ink); }
+.sp-btn.sp-btn-primary { background: var(--teal-ink, var(--mint-ink)); border-color: var(--teal-ink, var(--mint-ink)); color: var(--paper); }
+.sp-btn.sp-btn-ghost { background: var(--sheet); color: var(--ink); border-color: var(--line); font-family: 'Pretendard', sans-serif; font-weight: 800; font-size: 15px; box-shadow: none; }
+.sp-reward-actions { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 8px; }
+.sp-admin-link {
+  min-height: 44px; border: none; background: transparent; color: var(--muted);
+  font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; padding: 6px 10px;
+}
+.sp-lock-note { margin: 8px 0 0; font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.sp-hist { margin-top: 10px; padding-top: 4px; border-top: 1.5px dashed var(--line); }
+.sp-hist summary { min-height: 44px; display: flex; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
+.sp-hist-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--ink); }
+.sp-hist-week { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sp-hist-badge { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--paper2); color: var(--muted); border: 1px solid var(--line); }
+
+/* 시작 · 예약 */
+.sp-quick { margin-top: 4px; padding-top: 12px; border-top: 1.5px dashed var(--line); }
+.sp-start-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 58px; padding: 8px 12px;
+  border-radius: 16px; border: 2px solid var(--ink);
+  background: var(--teal-ink, var(--mint-ink)); color: var(--paper);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; text-align: center; text-decoration: none;
+  box-shadow: var(--shadow);
+}
+.sp-start-link:active { transform: scale(.98); }
+.sp-hint { margin: 6px 0 0; font-size: 12.5px; font-weight: 700; color: var(--muted); text-align: center; word-break: keep-all; }
+.sp-book { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed var(--line); }
+.sp-book-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; line-height: 1.25; margin: 0 0 8px; color: var(--ink); }
+.sp-book-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sp-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sp-field > span { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.sp-select {
+  width: 100%; min-width: 0; min-height: 48px;
+  border: 2px solid var(--line); border-radius: 12px;
+  background-color: var(--sheet); color: var(--ink);
+  font-size: 15px; font-weight: 800; padding: 8px 32px 8px 10px;
+  appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% - 3px), calc(100% - 12px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+.sp-book-msg {
+  margin: 10px 0 8px; padding: 10px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--paper); border: 1.5px solid var(--line);
+  font-size: 14.5px; font-weight: 800; color: var(--ink); word-break: keep-all;
+  user-select: text; -webkit-user-select: text;
+}
+.sp-book-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.sp-res-links { display: block; }
+.sp-send-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 50px; padding: 8px 12px;
+  border-radius: 14px; border: 2px solid var(--teal-ink, var(--mint-ink));
+  background: var(--teal-soft, var(--mint-soft)); color: var(--teal-ink, var(--mint-ink));
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16.5px; text-align: center; text-decoration: none;
+}
+.sp-send-link:active { transform: scale(.98); }
+
+/* 풀센텐스 미션 */
+.sp-mission-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sp-mission { border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); padding: 10px 12px; min-width: 0; }
+.sp-mission-q {
+  display: inline-block; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13.5px; line-height: 1.3;
+  padding: 2px 10px; border-radius: 999px; background: var(--sun-soft); color: var(--sun-ink);
+  border: 1.5px solid var(--line); margin-bottom: 5px;
+}
+.sp-mission-a { font-size: 17px; font-weight: 900; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+.sp-mission-a .sp-blank { color: var(--teal-ink, var(--mint-ink)); }
+.sp-mission-ex { margin-top: 3px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.sp-mission-foot { display: flex; align-items: center; justify-content: flex-end; margin-top: 4px; }
+.sp-speak {
+  min-height: 44px; padding: 4px 14px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--sheet); color: var(--ink);
+  font-size: 13px; font-weight: 800;
+}
+.sp-speak:active { transform: scale(.97); }
+
+/* 원하는 보상 건의 */
+.sp-wish-form { display: flex; gap: 8px; margin-bottom: 8px; }
+.sp-wish-input {
+  flex: 1 1 auto; min-width: 0; min-height: 48px;
+  border: 2px solid var(--line); border-radius: 12px;
+  background: var(--paper); padding: 8px 12px; font-size: 15px; font-weight: 700;
+}
+.sp-wish-form .sp-btn { flex: 0 0 auto; width: auto; min-height: 48px; padding: 8px 14px; font-size: 15px; white-space: nowrap; }
+.sp-wish-card .sp-send-link { margin-bottom: 6px; }
+.sp-wish-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 2px 6px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.sp-wish-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sp-wish-item { display: flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); padding: 4px 6px 4px 12px; }
+.sp-wish-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+.sp-wish-text { font-size: 14.5px; font-weight: 800; color: var(--ink); word-break: break-word; }
+.sp-wish-date { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.sp-wish-del {
+  flex: 0 0 auto; min-height: 44px; min-width: 44px; padding: 4px 10px;
+  border-radius: 10px; border: 1.5px solid var(--line); background: var(--sheet); color: var(--muted);
+  font-size: 12.5px; font-weight: 800;
+}
+.sp-wish-empty { font-size: 13.5px; font-weight: 700; color: var(--muted); text-align: center; padding: 12px 6px; border: 1.5px dashed var(--line); border-radius: 12px; }
+
+/* 보상 룰렛 시트 */
+.sp-roulette-sheet { max-width: 520px; text-align: center; }
+.sp-roulette-sheet .sheet-head { text-align: left; }
+.sp-rwheel-card { margin: 2px 0 6px; }
+.sp-rwheel-wrap { position: relative; width: min(56vw, 220px); aspect-ratio: 1 / 1; margin: 2px auto 4px; }
+.sp-rwheel-pointer {
+  position: absolute; left: 50%; top: -8px; transform: translateX(-50%);
+  width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 24px solid var(--ink);
+  z-index: 4; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .25));
+}
+.sp-rwheel-rotor { position: absolute; inset: 0; will-change: transform; }
+.sp-rwheel-rotor svg { width: 100%; height: 100%; display: block; }
+.sp-rwheel-hub {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--paper2); border: 3px solid var(--ink);
+  display: flex; align-items: center; justify-content: center; font-size: 20px; z-index: 2;
+}
+.sp-rwheel-card.is-spinning .sp-rwheel-hub { animation: spPulse .5s ease-in-out infinite alternate; }
+@keyframes spPulse { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -50%) scale(1.08); } }
+.sp-rwheel-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; font-weight: 800; color: var(--muted); }
+.sp-rwheel-legend span { display: inline-flex; align-items: center; }
+.sp-rwheel-legend i { width: 11px; height: 11px; border-radius: 4px; display: inline-block; border: 1px solid rgba(0, 0, 0, .25); margin-right: 4px; }
+.sp-lt1 { background: #FFE08A; } .sp-lt2 { background: #FFD3C4; } .sp-lt3 { background: #C9F1E3; } .sp-lt4 { background: #D5EAF9; }
+.sp-rresult { min-height: 28px; margin: 2px 0 0; }
+.sp-roulette-sheet .sheet-text { margin: 2px 0 4px; font-size: 14px; }
+.sp-res-tier { display: inline-block; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; padding: 2px 10px; border-radius: 999px; background: var(--teal-ink, var(--mint-ink)); color: var(--paper); margin-bottom: 4px; }
+.sp-res-label { display: block; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 21px; line-height: 1.25; color: var(--ink); }
+.sp-res-note { margin: 4px 0 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.sp-roulette-sheet .sheet-actions { gap: 6px; }
+
+/* ---------- 영어 전용 대시보드 (ed-*) ---------- */
+.ed-hero {
+  background: linear-gradient(180deg, var(--teal-soft, var(--mint-soft)) 0%, var(--sheet) 72%);
+  border: 2px solid var(--teal, var(--mint));
+  border-radius: 20px; padding: 14px; margin: 0 0 12px;
+  box-shadow: var(--shadow); min-width: 0;
+}
+.ed-hero.is-complete { border-color: var(--sun-ink); }
+.ed-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.ed-hero-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 21px; line-height: 1.2; margin: 0; color: var(--ink); }
+.ed-hero-tag {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px; border-radius: 999px;
+  background: var(--teal-ink, var(--mint-ink)); color: var(--paper);
+  font-size: 12px; font-weight: 800; white-space: nowrap;
+}
+.ed-hero.is-complete .ed-hero-tag { background: var(--sun-ink); color: var(--paper); }
+.ed-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ed-stat {
+  background: var(--sheet); border: 2px solid var(--line); border-radius: 16px;
+  padding: 9px 4px 8px; text-align: center; min-width: 0;
+}
+.ed-stat-label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); line-height: 1.25; margin-bottom: 2px; white-space: nowrap; }
+.ed-stat-num {
+  display: block; font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400;
+  font-size: clamp(27px, 8.6vw, 35px); line-height: 1.05; color: var(--ink);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.ed-stat-num small { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; color: var(--muted); margin-left: 1px; }
+.ed-stat.is-goal { border-color: var(--teal, var(--mint)); background: var(--teal-soft, var(--mint-soft)); }
+.ed-stat.is-goal .ed-stat-num { color: var(--teal-ink, var(--mint-ink)); }
+.ed-stat.is-goal .ed-stat-num small { color: var(--teal-ink, var(--mint-ink)); }
+.ed-progress { margin-top: 10px; }
+.ed-progress-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.ed-progress-row b { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 15px; color: var(--teal-ink, var(--mint-ink)); font-variant-numeric: tabular-nums; }
+.ed-bar { height: 14px; border-radius: 999px; background: var(--paper2); border: 1.5px solid var(--line); overflow: hidden; }
+.ed-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--teal, var(--mint)) 0%, var(--teal-ink, var(--mint-ink)) 100%); transition: width .4s ease; }
+
+/* 5회 목표 완성 축하 */
+.sp-board-card.is-complete { border-color: var(--teal, var(--mint)); }
+.sp-celebrate {
+  position: relative; overflow: hidden; margin: 0 0 12px; padding: 12px 10px 11px;
+  border-radius: 16px; text-align: center;
+  background: linear-gradient(135deg, var(--sun-soft) 0%, var(--teal-soft, var(--mint-soft)) 100%);
+  border: 2px solid var(--teal, var(--mint));
+  animation: spCelebratePop .5s cubic-bezier(.2, 1.5, .4, 1);
+}
+.sp-celebrate-title { position: relative; z-index: 1; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 20px; line-height: 1.25; margin: 0 0 2px; color: var(--ink); }
+.sp-celebrate-sub { position: relative; z-index: 1; margin: 0; font-size: 13px; font-weight: 800; color: var(--teal-ink, var(--mint-ink)); word-break: keep-all; }
+.sp-celebrate-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sp-celebrate-confetti span {
+  position: absolute; top: -22px; left: var(--x); font-size: var(--s); line-height: 1;
+  animation: spConfettiFall var(--t) linear var(--d) infinite;
+}
+@keyframes spConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(160px) rotate(var(--r)); opacity: 0; }
+}
+@keyframes spCelebratePop { 0% { transform: scale(.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.sp-board-card.is-complete .sp-slot.is-stamped { box-shadow: inset 0 0 0 2px var(--sheet), 0 0 0 3px var(--butter, var(--gold-soft)); }
+.sp-board-card.is-complete .sp-slot.is-stamped::after {
+  content: '✨'; position: absolute; top: -7px; right: -3px; font-size: 13px; line-height: 1; pointer-events: none;
+}
+
+/* 회차별 피드백 카드 */
+.fb-card { position: relative; }
+.eng-group.is-selected .fb-card { border-color: var(--teal, var(--mint)); box-shadow: 0 0 0 2px var(--teal-soft, var(--mint-soft)), var(--shadow); }
+.fb-head { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.fb-round {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px; border-radius: 999px;
+  background: var(--teal-ink, var(--mint-ink)); color: var(--paper);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; line-height: 1.1; white-space: nowrap;
+}
+.fb-date { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16.5px; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+.fb-meta { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-left: auto; white-space: nowrap; }
+.fb-block { margin-top: 8px; padding: 9px 11px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); min-width: 0; }
+.fb-block-title { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; margin: 0 0 6px; letter-spacing: 0; }
+.fb-good .fb-block-title { color: var(--good); }
+.fb-refine .fb-block-title { color: var(--sun-ink); }
+.fb-good-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.fb-good-item { display: flex; flex-wrap: wrap; gap: 1px 8px; align-items: baseline; }
+.fb-good-en { font-weight: 900; font-size: 15.5px; color: var(--teal-ink, var(--mint-ink)); word-break: break-word; }
+.fb-good-ko { font-size: 13px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.fb-refine-item { margin-top: 7px; padding-top: 7px; border-top: 1.5px dashed var(--line); }
+.fb-refine-item:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.fb-refine-row { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; }
+.fb-said { font-weight: 700; color: var(--bad); text-decoration: line-through; word-break: keep-all; }
+.fb-arrow { font-weight: 800; color: var(--muted); }
+.fb-better { font-weight: 900; color: var(--good); word-break: keep-all; }
+.fb-example { margin-top: 3px; font-size: 13.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.fb-example-label { color: var(--muted); font-weight: 800; }
+.fb-refine-note { margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.fb-memo { margin: 8px 0 0; padding: 9px 11px; border-radius: 14px; background: var(--teal-soft, var(--mint-soft)); border: 1.5px solid var(--teal, var(--mint)); font-size: 14px; font-weight: 800; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+.fb-memo-label { display: block; font-size: 12.5px; font-weight: 800; color: var(--teal-ink, var(--mint-ink)); margin-bottom: 2px; }
+.fb-details { margin-top: 10px; padding-top: 2px; border-top: 1.5px dashed var(--line); }
+.fb-details > summary { min-height: 44px; display: flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 800; color: var(--muted); cursor: pointer; list-style-position: inside; }
+.fb-details[open] > summary { color: var(--ink); }
+.fb-empty { margin: 2px 0 0; padding: 22px 14px 20px; text-align: center; border: 2px dashed var(--line); border-radius: 16px; background: var(--paper); }
+.fb-empty-icon { font-size: 34px; line-height: 1; margin-bottom: 6px; }
+.fb-empty-title { margin: 0 0 4px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.25; color: var(--ink); }
+.fb-empty-note { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+
+/* 다음 통화 추천 주제 · 오늘의 미션 */
+.ed-mission-box { margin-top: 8px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); min-width: 0; }
+.ed-mission-box.is-topic { background: var(--teal-soft, var(--mint-soft)); border-color: var(--teal, var(--mint)); }
+.ed-mission-kicker { display: inline-flex; align-items: center; min-height: 24px; padding: 1px 9px; border-radius: 999px; background: var(--sheet); border: 1.5px solid var(--line); font-size: 11.5px; font-weight: 800; color: var(--teal-ink, var(--mint-ink)); margin-bottom: 5px; }
+.ed-mission-box.is-task .ed-mission-kicker { background: var(--sun-soft); color: var(--sun-ink); border-color: var(--line); }
+.ed-mission-main { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18.5px; line-height: 1.3; color: var(--ink); word-break: keep-all; }
+.ed-mission-en { margin-top: 4px; font-size: 15px; font-weight: 900; color: var(--teal-ink, var(--mint-ink)); word-break: break-word; }
+.ed-mission-note { margin: 4px 0 0; font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-celebrate, .sp-celebrate-confetti span { animation: none; }
+  .sp-celebrate-confetti { display: none; }
+  .ed-bar-fill { transition: none; }
+}
+
+/* ---------- 받아쓰기 탭 ---------- */
+.dict-top { margin-bottom: 12px; }
+.dict-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.dict-tool-btn {
+  flex: 1 1 120px; min-width: 0; min-height: 46px; padding: 8px 10px;
+  border-radius: 14px; border: 2px solid var(--line);
+  background: var(--sheet); color: var(--ink);
+  font-size: 14px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  box-shadow: var(--shadow); white-space: nowrap;
+}
+.dict-tool-btn.primary { border-color: var(--ink); background: var(--sun-soft); }
+.dict-tool-btn.danger { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
+.dict-tool-btn:active { transform: scale(.97); }
+
+.dict-practice { min-width: 0; }
+.dict-practice-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.dict-set-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.25; word-break: keep-all; min-width: 0; }
+.dict-progress { font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.dict-toggles { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.dict-toggle {
+  flex: 1 1 auto; min-height: 46px; padding: 6px 12px;
+  border-radius: 999px; border: 2px solid var(--line);
+  background: var(--sheet); color: var(--ink);
+  font-size: 13.5px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  white-space: nowrap;
+}
+.dict-toggle[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.dict-toggle:active { transform: scale(.97); }
+
+.dict-stage {
+  border: 2px dashed var(--line); border-radius: 18px; background: var(--paper);
+  padding: 14px 12px; text-align: center; min-height: 142px; margin-bottom: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0;
+}
+.dict-num { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14.5px; line-height: 1.1; color: var(--sun-ink); background: var(--sun-soft); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 13px; }
+.dict-num-big { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 56px; line-height: 1; color: var(--ink); }
+.dict-sentence { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 23px; line-height: 1.45; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.dict-masked { font-size: 13.5px; font-weight: 800; color: var(--muted); word-break: keep-all; line-height: 1.5; }
+
+.dict-read-row { display: flex; gap: 8px; align-items: stretch; margin-bottom: 10px; min-width: 0; }
+.dict-read-btn {
+  flex: 1 1 auto; min-width: 0; min-height: 56px; border-radius: 16px;
+  border: 2px solid var(--ink); background: var(--butter); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  box-shadow: var(--shadow);
+}
+.dict-read-btn:active { transform: scale(.98); }
+.dict-repeat-btn {
+  flex: 0 0 auto; min-height: 56px; padding: 6px 12px;
+  border-radius: 16px; border: 2px solid var(--line);
+  background: var(--sheet); color: var(--ink);
+  font-size: 13px; font-weight: 800; white-space: nowrap;
+}
+.dict-repeat-btn[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); color: var(--good); }
+.dict-repeat-btn:active { transform: scale(.97); }
+
+.dict-nav { display: flex; gap: 8px; margin-bottom: 10px; min-width: 0; }
+.dict-nav-btn {
+  flex: 1 1 0; min-width: 0; min-height: 52px;
+  border-radius: 16px; border: 2px solid var(--ink);
+  background: var(--sheet); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px;
+  box-shadow: var(--shadow); padding: 6px 4px; white-space: nowrap;
+}
+.dict-nav-btn.next { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.dict-nav-btn:disabled { opacity: .4; box-shadow: none; }
+.dict-nav-btn:active:not(:disabled) { transform: scale(.98); }
+
+.dict-call-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 56px; padding: 8px 12px;
+  border-radius: 16px; border: 2px solid var(--ink);
+  background: var(--mint-ink); color: var(--paper);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; text-align: center; text-decoration: none;
+  box-shadow: var(--shadow);
+}
+.dict-call-link:active { transform: scale(.98); }
+
+.dict-grade-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.dict-grade-score { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; color: var(--ink); }
+.dict-grade-score b { font-size: 23px; color: var(--good); }
+.dict-grade-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.dict-grade-item {
+  display: flex; align-items: center; gap: 8px;
+  border: 2px solid var(--line); border-radius: 14px;
+  background: var(--paper); padding: 8px 10px; min-width: 0;
+}
+.dict-grade-item.is-ok { border-color: var(--good); background: var(--good-soft); }
+.dict-grade-item.is-no { border-color: var(--bad); background: var(--bad-soft); }
+.dict-grade-no { flex: 0 0 24px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; color: var(--muted); text-align: center; }
+.dict-grade-text { flex: 1 1 auto; min-width: 0; font-size: 15.5px; font-weight: 800; line-height: 1.42; word-break: keep-all; overflow-wrap: anywhere; }
+.dict-grade-text.masked { color: var(--muted); letter-spacing: 1px; }
+.dict-mark-row { display: flex; gap: 6px; flex: 0 0 auto; }
+.dict-mark {
+  width: 46px; height: 46px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--sheet); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; font-weight: 900; line-height: 1;
+}
+.dict-mark.ok[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: var(--paper); }
+.dict-mark.no[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: var(--paper); }
+.dict-mark:active { transform: scale(.94); }
+
+.dict-log-empty { font-size: 14px; font-weight: 700; color: var(--muted); padding: 8px 2px; line-height: 1.5; word-break: keep-all; }
+.dict-log-meta { font-size: 14px; font-weight: 800; color: var(--muted); margin: 2px 0 6px; word-break: keep-all; }
+.dict-log-meta b { color: var(--ink); font-size: 16px; }
+.dict-log-wrong-title { font-size: 13.5px; font-weight: 800; color: var(--bad); margin: 6px 0 2px; }
+.dict-log-wrong { margin: 0; padding-left: 20px; font-size: 15.5px; font-weight: 800; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.dict-log-wrong li { margin: 2px 0; }
+.dict-log-allok { font-size: 15px; font-weight: 800; color: var(--good); margin: 4px 0; }
+.dict-retry-btn {
+  width: 100%; min-height: 52px; margin-top: 10px; padding: 8px 12px;
+  border-radius: 16px; border: 2px solid var(--ink);
+  background: var(--butter); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px;
+  box-shadow: var(--shadow);
+}
+.dict-retry-btn:active { transform: scale(.98); }
+.dict-admin-row { display: flex; justify-content: center; margin-top: 4px; }
+
+/* ---------- 10급 받아쓰기 현황 도장판 ---------- */
+:root { --warm: #E59A2F; --warm-soft: #FFF0D2; --warm-ink: #8A4A00; }
+@media (prefers-color-scheme: dark) {
+  :root { --warm: #F0B25A; --warm-soft: rgba(240, 178, 90, .16); --warm-ink: #F7C57A; }
+}
+.dict-board-card { border-color: var(--ink); }
+.dict-board-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.dict-board-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.25; margin: 0; color: var(--ink); word-break: keep-all; }
+.dict-board-count { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+.dict-board-count b { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 25px; line-height: 1; color: var(--ink); }
+.dict-board-count.is-perfect b { color: var(--good); }
+.dict-goal {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 8px 10px; margin-bottom: 8px; border-radius: 14px;
+  border: 2px solid var(--warm); background: var(--warm-soft); color: var(--warm-ink);
+  font-size: 13.5px; font-weight: 900; line-height: 1.4; word-break: keep-all;
+}
+.dict-goal.is-complete { border-color: var(--mint); background: linear-gradient(135deg, var(--gold-soft) 0%, var(--mint-soft) 100%); color: var(--mint-ink); }
+.dict-gift-btn {
+  width: 100%; min-height: 52px; margin-bottom: 8px; padding: 8px 12px;
+  border-radius: 14px; border: 2px solid var(--ink);
+  background: var(--butter); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px;
+  box-shadow: var(--shadow);
+}
+.dict-gift-btn:active { transform: scale(.98); }
+.dict-gift-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.dict-gift-done {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 10px; border-radius: 14px; border: 2px solid var(--mint);
+  background: var(--mint-soft); color: var(--good);
+  font-size: 14.5px; font-weight: 900; text-align: center; word-break: keep-all;
+}
+.dict-gift-go {
+  min-height: 46px; border-radius: 12px; border: 2px solid var(--line);
+  background: var(--sheet); color: var(--ink);
+  font-size: 14px; font-weight: 800; box-shadow: var(--shadow);
+}
+.dict-gift-go:active { transform: scale(.97); }
+.dict-board-bar { height: 12px; border-radius: 999px; background: var(--paper2); border: 1.5px solid var(--line); overflow: hidden; }
+.dict-board-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--mint) 0%, var(--butter) 100%); transition: width .35s ease; }
+.dict-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin: 14px 0 6px; }
+.dict-slot {
+  position: relative; min-width: 0; min-height: 82px; padding: 17px 2px 5px;
+  border-radius: 16px; border: 2.5px dashed var(--line);
+  background: var(--paper); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  transition: transform .12s ease;
+}
+.dict-slot:active { transform: scale(.95); }
+.dict-slot-grade {
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 12px; line-height: 1;
+  padding: 3px 8px; border-radius: 999px;
+  background: var(--paper2); border: 1.5px solid var(--line); color: var(--muted); white-space: nowrap;
+}
+.dict-slot-hint { font-size: 10px; font-weight: 800; line-height: 1.3; color: var(--muted); text-align: center; word-break: keep-all; }
+.dict-slot-score { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 20px; line-height: 1.05; white-space: nowrap; }
+.dict-slot-date { font-size: 9.5px; font-weight: 800; line-height: 1.1; color: var(--muted); white-space: nowrap; }
+.dict-slot.is-low { border: 2.5px solid var(--warm); background: var(--warm-soft); color: var(--warm-ink); }
+.dict-slot.is-low .dict-slot-grade { background: var(--sheet); border-color: var(--warm); color: var(--warm-ink); }
+.dict-slot.is-low .dict-slot-date { color: var(--warm-ink); }
+.dict-slot.is-perfect {
+  border: 3px solid var(--mint);
+  background: linear-gradient(150deg, var(--gold-soft) 0%, var(--mint-soft) 100%);
+  color: var(--good); transform: rotate(-2.5deg);
+  box-shadow: inset 0 0 0 2px var(--sheet);
+}
+.dict-slot.is-perfect .dict-slot-grade { background: var(--sheet); border-color: var(--mint); color: var(--mint-ink); }
+.dict-slot-perfect { font-size: 22px; line-height: 1; }
+.dict-slot-pt { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13px; line-height: 1.05; color: var(--good); white-space: nowrap; }
+.dict-slot.is-perfect .dict-slot-date { color: var(--good); }
+.dict-slot-memo { position: absolute; right: 4px; bottom: 2px; font-size: 10px; line-height: 1; pointer-events: none; }
+.dict-slot.is-perfect::after {
+  content: '✨'; position: absolute; top: -8px; right: -2px; font-size: 13px; line-height: 1; pointer-events: none;
+}
+.dict-slot.just-stamped { animation: dictStamp .5s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes dictStamp {
+  0% { transform: scale(2.1) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(.9) rotate(-4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-2.5deg); opacity: 1; }
+}
+
+/* 받아쓰기 빈 상태 */
+.dict-empty { text-align: center; padding: 22px 14px 20px; border: 2px dashed var(--line); background: var(--paper); }
+.dict-empty-ico { font-size: 34px; line-height: 1; margin-bottom: 6px; }
+.dict-empty-title { margin: 0 0 4px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.25; color: var(--ink); }
+.dict-empty-note { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+.dict-empty-note b { color: var(--ink); }
+
+/* 급수 점수 입력 시트 */
+.dict-score-grade {
+  margin: 0 0 4px; padding: 7px 10px; border-radius: 12px; text-align: center;
+  border: 1.5px solid var(--line); background: var(--sun-soft); color: var(--sun-ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16px; line-height: 1.3; word-break: keep-all;
+}
+.dict-score-memo {
+  margin: 0 0 8px; padding: 7px 10px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--paper2); color: var(--ink);
+  font-size: 13px; font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all;
+}
+.dict-field-label { display: block; font-size: 13.5px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+.dict-point-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.dict-chip {
+  min-height: 48px; padding: 4px 2px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--sheet); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15.5px; white-space: nowrap;
+}
+.dict-chip[aria-pressed="true"] { background: var(--sun-soft); border-color: var(--ink); }
+.dict-chip.is-100[aria-pressed="true"] { background: var(--butter); border-color: var(--ink); }
+.dict-chip:active { transform: scale(.95); }
+.dict-score-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dict-score-input-wrap { position: relative; }
+.dict-score-input-wrap input { padding-right: 30px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 22px; }
+.dict-score-input-wrap span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--muted); pointer-events: none; }
+
+/* 100점 축하 팝업 */
+.dict-pop-backdrop { align-items: center; padding: 18px; z-index: 110; }
+.dict-pop {
+  position: relative; overflow: hidden; width: 100%; max-width: 360px;
+  background: var(--paper); border: 3px solid var(--ink); border-radius: 26px;
+  padding: 22px 16px calc(18px + env(safe-area-inset-bottom));
+  text-align: center; box-shadow: 0 12px 34px rgba(0, 0, 0, .35);
+  animation: dictPopIn .34s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+@keyframes dictPopIn { 0% { transform: scale(.86); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.dict-pop.is-special { border-color: #C41E12; background: linear-gradient(180deg, #FFF6D8 0%, var(--paper) 58%); }
+@media (prefers-color-scheme: dark) {
+  .dict-pop.is-special { border-color: #FF6B5A; background: linear-gradient(180deg, rgba(255, 200, 90, .12) 0%, var(--paper) 58%); }
+}
+.dict-pop-x {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--line); background: var(--sheet); color: var(--ink);
+  font-size: 17px; font-weight: 900;
+}
+.dict-pop-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dict-pop-confetti span {
+  position: absolute; top: -16px; left: var(--x);
+  width: var(--w, 8px); height: var(--h, 12px); border-radius: 2px; background: var(--c, #FFC93C);
+  opacity: 0; animation: dictConfettiFall var(--t) linear var(--d) infinite;
+}
+.dict-pop-confetti span.star { width: auto; height: auto; background: transparent; font-size: var(--s, 14px); line-height: 1; }
+@keyframes dictConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateY(430px) rotate(var(--r)); opacity: 0; }
+}
+.dict-pop-body { position: relative; z-index: 1; }
+.dict-pop-emoji { font-size: 42px; line-height: 1; margin-bottom: 4px; }
+.dict-pop-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 23px; line-height: 1.3; margin: 0 0 6px; color: var(--ink); word-break: keep-all; }
+.dict-pop-sub { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.dict-pop-stamp {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 114px; height: 114px; margin: 2px auto 10px;
+  border-radius: 50%; border: 4px solid var(--mint);
+  background: linear-gradient(150deg, var(--gold-soft), var(--mint-soft));
+  box-shadow: inset 0 0 0 3px var(--sheet);
+  transform: rotate(-6deg);
+  animation: dictPopStamp .55s cubic-bezier(.2, 1.7, .4, 1) both;
+}
+.dict-pop-stamp b { font-size: 34px; line-height: 1; }
+.dict-pop-stamp span { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15px; line-height: 1.2; color: var(--good); }
+@keyframes dictPopStamp {
+  0% { transform: scale(2.2) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(.92) rotate(-5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+.dict-pop-remain {
+  margin: 0 0 12px; padding: 7px 10px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--sun-soft); color: var(--sun-ink);
+  font-size: 13.5px; font-weight: 800; line-height: 1.45; word-break: keep-all;
+}
+.dict-pop-actions { display: flex; flex-direction: column; gap: 8px; }
+.dict-pop-actions .btn-primary, .dict-pop-actions .btn-ghost, .dict-pop-actions .dict-gift-claim { width: 100%; }
+.dict-rbx-icon {
+  width: 116px; height: 116px; margin: 0 auto 8px;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .18));
+  animation: dictRbxBounce .7s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.dict-rbx-icon svg { display: block; width: 100%; height: 100%; }
+@keyframes dictRbxBounce {
+  0% { transform: scale(.4) rotate(-16deg); opacity: 0; }
+  70% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.dict-pop-gift { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 21px; line-height: 1.3; margin: 0 0 12px; color: #B81A0E; word-break: keep-all; }
+@media (prefers-color-scheme: dark) { .dict-pop-gift { color: #FF8F7F; } }
+.dict-gift-claim {
+  min-height: 56px; border-radius: 16px; border: 2px solid var(--ink);
+  background: var(--butter); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 20px;
+  box-shadow: var(--shadow);
+}
+.dict-gift-claim:active { transform: scale(.98); }
+.dict-claimed {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 0 0 10px; padding: 10px 12px; border-radius: 14px;
+  border: 2px solid var(--mint); background: var(--mint-soft); color: var(--good);
+  font-size: 15px; font-weight: 900; text-align: center; word-break: keep-all;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dict-pop, .dict-pop-emoji, .dict-pop-stamp, .dict-rbx-icon, .dict-slot.just-stamped { animation: none; }
+  .dict-pop-confetti { display: none; }
+  .dict-board-fill { transition: none; }
+}
+
+.field textarea {
+  width: 100%; min-height: 160px;
+  border: 2px solid var(--line); border-radius: 12px;
+  background: var(--sheet); padding: 10px 12px;
+  font-size: 15.5px; font-weight: 700; line-height: 1.55; resize: vertical;
+}
+
 </style>
 </head>
 <body>
 <div class="app">
+  <nav class="tabs" role="tablist" aria-label="J 신문 메뉴">
+    <div class="tab-main">
+      <button type="button" class="tab-btn" role="tab" data-tab="news" id="tabbtn-news" aria-label="오늘 신문" title="오늘 신문" aria-selected="true">신문</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="words" id="tabbtn-words" aria-selected="false">단어장</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="dictation" id="tabbtn-dictation" aria-selected="false">받아쓰기</button>
+    </div>
+    <div class="tab-icons">
+      <button type="button" class="tab-btn tab-icon" role="tab" data-tab="roulette" id="tabbtn-roulette" aria-label="룰렛·보관함" title="룰렛·보관함" aria-selected="false"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12.9 L12 4.65 A8.25 8.25 0 0 1 17.83 7.07 Z" fill="currentColor"/><path d="M12 12.9 L17.83 7.07 A8.25 8.25 0 0 1 20.25 12.9 Z" fill="currentColor" opacity=".32"/><path d="M12 12.9 L20.25 12.9 A8.25 8.25 0 0 1 17.83 18.73 Z" fill="currentColor"/><path d="M12 12.9 L17.83 18.73 A8.25 8.25 0 0 1 12 21.15 Z" fill="currentColor" opacity=".32"/><path d="M12 12.9 L12 21.15 A8.25 8.25 0 0 1 6.17 18.73 Z" fill="currentColor"/><path d="M12 12.9 L6.17 18.73 A8.25 8.25 0 0 1 3.75 12.9 Z" fill="currentColor" opacity=".32"/><path d="M12 12.9 L3.75 12.9 A8.25 8.25 0 0 1 6.17 7.07 Z" fill="currentColor"/><path d="M12 12.9 L6.17 7.07 A8.25 8.25 0 0 1 12 4.65 Z" fill="currentColor" opacity=".32"/><circle cx="12" cy="12.9" r="9.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 5.8 L14.9 1.5 L9.1 1.5 Z" fill="currentColor"/><circle class="ico-hub" cx="12" cy="12.9" r="2.5" fill="var(--sheet)" stroke="currentColor" stroke-width="1.6"/></svg><span class="tab-count" id="tabBoxCount" hidden></span></button>
+      <button type="button" class="tab-btn tab-icon" role="tab" data-tab="lunch" id="tabbtn-lunch" aria-label="급식" title="급식" aria-selected="false"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="5.4" width="18.8" height="13.2" rx="2.9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 5.4 V18.6 M9.3 12 H21.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4.7 16.4 C5.0 13.3 8.0 13.3 8.3 16.4 Z" fill="currentColor" opacity=".8"/><circle cx="15.35" cy="8.7" r="1.55" fill="currentColor" opacity=".5"/><rect x="11.7" y="14.5" width="7.3" height="1.9" rx=".95" fill="currentColor" opacity=".5"/></svg></button>
+    </div>
+  </nav>
+
   <header class="mast">
     <div class="mast-top">
       <button type="button" class="kid-tag" id="kidTag" title="별명 바꾸기">J</button>
@@ -948,18 +2032,13 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="J 신문 메뉴">
-    <button type="button" class="tab-btn" role="tab" data-tab="news" id="tabbtn-news" aria-selected="true">오늘 신문</button>
-    <button type="button" class="tab-btn" role="tab" data-tab="words" id="tabbtn-words" aria-selected="false">단어장</button>
-    <button type="button" class="tab-btn" role="tab" data-tab="roulette" id="tabbtn-roulette" aria-selected="false">룰렛·보관함<span class="tab-count" id="tabBoxCount" hidden></span></button>
-    <button type="button" class="tab-btn" role="tab" data-tab="lunch" id="tabbtn-lunch" aria-selected="false">급식</button>
-  </nav>
-
   <!-- ================= 오늘 신문 ================= -->
   <section class="panel" data-panel="news" id="panel-news">
     <div class="study-bar" id="studyBar"></div>
     <div class="issue-head">
-      <div class="issue-date" id="newsIssueDate"></div>
+      <div class="issue-date-row">
+        <div class="issue-date" id="newsIssueDate"></div>
+      </div>
       <div class="progress-strip">
         <div class="ps-top"><span id="psText">필수 문제 0/0 정답</span><span id="psLeft"></span></div>
         <div class="ps-bar"><div class="ps-fill" id="psFill"></div></div>
@@ -979,7 +2058,10 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       <button type="button" class="chip" data-kind="phonics">파닉스</button>
       <button type="button" class="chip" data-kind="sight">사이트워드</button>
     </div>
-    <div class="filter-row" id="issueFilter" role="group" aria-label="호수 필터"></div>
+    <div class="date-select-row">
+      <label for="wordIssueSelect" class="sr-only">단어장 날짜·호수 선택</label>
+      <select id="wordIssueSelect" class="date-select"></select>
+    </div>
     <label for="wordSearch" class="sr-only">단어 검색</label>
     <input type="search" id="wordSearch" class="search-input" placeholder="단어나 뜻으로 찾기 (예: moon, 달)" autocomplete="off">
     <button type="button" class="btn-review" id="reviewBtn">🎲 복습 퀴즈 풀기 (랜덤 8문제)</button>
@@ -1031,12 +2113,93 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     </div>
   </section>
 
+  <!-- ================= 받아쓰기 ================= -->
+  <section class="panel" data-panel="dictation" id="panel-dictation" hidden>
+    <div class="back-row"><button type="button" class="back-btn" id="backDictationBtn">← 오늘 신문</button></div>
+    <h2 class="panel-title">✏️ 받아쓰기</h2>
+    <p class="panel-sub">학교 받아쓰기 시험 점수는 맨 위 도장판에 넣고, 급수표 문장으로 연습·채점은 아래에서 해요.</p>
+
+    <!-- 10급 받아쓰기 현황 도장판 -->
+    <div class="card dict-board-card" id="dictBoardCard">
+      <div id="dictBoard"></div>
+      <div class="dict-admin-row"><button type="button" class="admin-link" id="dictExamResetBtn">도장판 전체 초기화 (엄마 확인)</button></div>
+    </div>
+
+    <div class="card dict-top">
+      <div class="date-select-row" id="dictSetRow">
+        <label for="dictSetSelect" class="sr-only">받아쓰기 급수 선택</label>
+        <select id="dictSetSelect" class="date-select"></select>
+      </div>
+      <div class="dict-tools">
+        <button type="button" class="dict-tool-btn primary" id="dictAddSetBtn">＋ 새 급수 추가</button>
+        <button type="button" class="dict-tool-btn" id="dictEditSetBtn" hidden>✏️ 이 급수 수정</button>
+        <button type="button" class="dict-tool-btn danger" id="dictDelSetBtn" hidden>🗑 이 급수 삭제</button>
+      </div>
+    </div>
+
+    <div class="card dict-empty" id="dictEmptyCard" hidden>
+      <div class="dict-empty-ico" aria-hidden="true">📝</div>
+      <p class="dict-empty-title">아직 등록된 급수표가 없어요</p>
+      <p class="dict-empty-note">학교에서 받아온 급수표 문장을 <b>＋ 새 급수 추가</b>로 넣어 주세요.</p>
+    </div>
+
+    <div class="card dict-practice" id="dictPracticeCard">
+      <div class="dict-practice-head">
+        <div class="dict-set-name" id="dictSetName"></div>
+        <div class="dict-progress" id="dictProgress"></div>
+      </div>
+      <div class="dict-toggles">
+        <button type="button" class="dict-toggle" id="dictHideBtn" aria-pressed="true">🙈 문장 가리기</button>
+        <button type="button" class="dict-toggle" id="dictShuffleBtn" aria-pressed="false">🎲 섞어서 출제</button>
+      </div>
+      <div class="dict-stage" id="dictStage" aria-live="polite"></div>
+      <div class="dict-read-row">
+        <button type="button" class="dict-read-btn" id="dictReadBtn">🔊 읽어주기</button>
+        <button type="button" class="dict-repeat-btn" id="dictRepeatBtn" aria-pressed="false">1번 읽기</button>
+      </div>
+      <div class="dict-nav">
+        <button type="button" class="dict-nav-btn" id="dictPrevBtn">◀ 이전</button>
+        <button type="button" class="dict-nav-btn next" id="dictNextBtn">다음 ▶</button>
+      </div>
+    </div>
+
+    <div class="card dict-grade-card" id="dictGradeCard">
+      <h3 class="sec-title" style="margin-top:0;">✅ 채점하기</h3>
+      <p class="panel-sub">정답을 보여 주고, 맞은 문장은 O, 틀린 문장은 X를 눌러요.</p>
+      <div class="dict-toggles">
+        <button type="button" class="dict-toggle" id="dictShowAllBtn" aria-pressed="false">👀 정답 가리기 해제</button>
+      </div>
+      <div class="dict-grade-head">
+        <div class="dict-grade-score" id="dictScore" aria-live="polite"></div>
+        <div class="dict-progress" id="dictMarked"></div>
+      </div>
+      <div class="dict-grade-list" id="dictGradeList"></div>
+      <button type="button" class="btn-primary" id="dictSaveBtn" disabled>📒 기록 저장</button>
+    </div>
+
+    <div class="card dict-log-card" id="dictLogCard">
+      <h3 class="sec-title" style="margin-top:0;">📒 받아쓰기 기록</h3>
+      <div class="date-select-row">
+        <label for="dictLogSelect" class="sr-only">받아쓰기 기록 날짜 선택</label>
+        <select id="dictLogSelect" class="date-select"></select>
+      </div>
+      <div id="dictLogDetail"></div>
+      <button type="button" class="dict-retry-btn" id="dictRetryBtn" hidden>❌ 틀린 문장만 다시 연습</button>
+      <div class="dict-admin-row"><button type="button" class="admin-link" id="dictResetLogsBtn">기록 초기화 (엄마 확인)</button></div>
+    </div>
+  </section>
+
+
   <!-- ================= 급식 ================= -->
   <section class="panel" data-panel="lunch" id="panel-lunch" hidden>
     <div class="back-row"><button type="button" class="back-btn" id="backLunchBtn">← 오늘 신문</button></div>
     <h2 class="panel-title">🍱 급식</h2>
     <p class="panel-sub">오늘의 점심 메뉴와 이번 달 급식표를 한눈에 봐요.</p>
     <div class="lunch-wrap" id="lunchWrap">
+      <div class="date-select-row">
+        <label for="lunchDateSelect" class="sr-only">급식 날짜 선택</label>
+        <select id="lunchDateSelect" class="date-select"></select>
+      </div>
       <div class="lunch-hero" id="lunchHero"></div>
       <div class="lunch-next" id="lunchNext"></div>
       <h3 class="sec-title" id="lunchMonthTitle">12월 전체 급식표</h3>
@@ -1141,6 +2304,85 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   </div>
 </div>
 
+<!-- 받아쓰기 급수 추가·편집 시트 -->
+<div class="sheet-backdrop" id="dictSetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dictSheetTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="dictSheetTitle">새 급수 추가</h2>
+      <button type="button" class="sheet-close" id="dictSheetX" aria-label="닫기">✕</button>
+    </div>
+    <p class="sheet-text" id="dictSheetText">급수 이름과 받아쓰기 문장을 적어 주세요. 한 줄에 한 문장씩이면 돼요.</p>
+    <div class="field">
+      <label for="dictSetNameInput">급수 이름</label>
+      <input type="text" id="dictSetNameInput" maxlength="24" placeholder="예: 받아쓰기 11급" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="dictSetSentences">받아쓰기 문장 (한 줄에 한 문장)</label>
+      <textarea id="dictSetSentences" rows="9" placeholder="예: 신나요.&#10;예: 뿌듯해요."></textarea>
+    </div>
+    <div class="form-error" id="dictSheetError" role="alert"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-primary" id="dictSheetSave">저장</button>
+      <button type="button" class="btn-ghost" id="dictSheetCancel">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- 받아쓰기 급수 점수 입력 시트 -->
+<div class="sheet-backdrop" id="dictScoreBackdrop" hidden>
+  <div class="sheet dict-score-sheet" role="dialog" aria-modal="true" aria-labelledby="dictScoreTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="dictScoreTitle">1급 점수 입력</h2>
+      <button type="button" class="sheet-close" id="dictScoreX" aria-label="닫기">✕</button>
+    </div>
+    <p class="dict-score-grade" id="dictScoreGrade"></p>
+    <p class="dict-score-memo" id="dictScoreMemo" hidden></p>
+    <p class="sheet-text" id="dictScoreText">학교에서 본 받아쓰기 점수를 넣어 주세요. 100점이면 도장이 저절로 찍혀요!</p>
+    <div class="field">
+      <span class="dict-field-label">빠른 선택</span>
+      <div class="dict-point-chips" id="dictScoreChips" role="group" aria-label="빠른 점수 선택">
+        <button type="button" class="dict-chip is-100" data-dscore="100" aria-pressed="false">100점</button>
+        <button type="button" class="dict-chip" data-dscore="90" aria-pressed="false">90점</button>
+        <button type="button" class="dict-chip" data-dscore="80" aria-pressed="false">80점</button>
+        <button type="button" class="dict-chip" data-dscore="70" aria-pressed="false">70점</button>
+      </div>
+    </div>
+    <div class="dict-score-fields">
+      <div class="field">
+        <label for="dictScoreInput">점수 (0~100)</label>
+        <div class="dict-score-input-wrap">
+          <input type="text" id="dictScoreInput" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="0">
+          <span aria-hidden="true">점</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="dictScoreDate">시험 본 날</label>
+        <input type="date" id="dictScoreDate">
+      </div>
+    </div>
+    <div class="field">
+      <label for="dictScoreNote">메모 (선택)</label>
+      <input type="text" id="dictScoreNote" maxlength="60" autocomplete="off" placeholder="예: 3단원 낱말 (선택)">
+    </div>
+    <div class="form-error" id="dictScoreError" role="alert"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-primary" id="dictScoreSave">저장</button>
+      <button type="button" class="btn-ghost" id="dictScorePractice">✏️ 이 급수 문장으로 연습하기</button>
+      <button type="button" class="btn-ghost" id="dictScoreCancel">취소</button>
+    </div>
+    <div class="dict-admin-row" id="dictScoreDelRow" hidden><button type="button" class="admin-link" id="dictScoreDelBtn">이 급수 점수 지우기 (엄마 확인)</button></div>
+  </div>
+</div>
+
+<!-- 받아쓰기 100점 축하 팝업 -->
+<div class="sheet-backdrop dict-pop-backdrop" id="dictPopBackdrop" hidden>
+  <div class="dict-pop" id="dictPop" role="dialog" aria-modal="true" aria-labelledby="dictPopTitle">
+    <button type="button" class="dict-pop-x" id="dictPopX" aria-label="닫기">✕</button>
+    <div class="dict-pop-confetti" id="dictPopConfetti" aria-hidden="true"></div>
+    <div class="dict-pop-body" id="dictPopBody"></div>
+  </div>
+</div>
+
 <!-- 로컬 별명 시트 (이 기기에만 저장 · 시트/서버로 보내지 않음) -->
 <div class="sheet-backdrop" id="nickBackdrop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="nickTitle">
@@ -1168,13 +2410,18 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
    note:<호수id>:<기사번호>   생각 메모
    pick:<호수id>:<문제id>     선택한 답 (p1-0…p4-4, sw-0…sw-4)
    read:<호수id>:<단어>       사이트워드 3회 읽기 체크 수(1~3)
-   print:<호수id>             인쇄 체크
    paper:<호수id>             종이로 풀어 룰렛 해금
    spin:<호수id>              룰렛 당첨 기록 JSON {tier,label,short,idx,at}
    use:<상품id>               보관함 사용 완료 "1" (상품id = roulette-<호수id> 또는 rb-…)
    usedat:<상품id>            사용 완료 날짜 YYYY-MM-DD
    box:<상품id>               엄마가 추가한 뽑기판 상품 JSON
    parent_pin                 엄마 비밀번호 해시 (SHA-256 + 고정 솔트 · 평문 저장 안 함)
+   sp_board                    이번 주 도장판 시작 월요일 YYYY-MM-DD
+   sp_stamp:<주차>:<1~5>        칸별 도장 날짜 MM/DD (1=월 ~ 5=금 칸의 날짜, 칸마다 개별 키)
+   sp_reward:<주차>             전화영어 보상 룰렛 결과 JSON {tier,label,short,idx,at}
+   sp_hist:<주차>               지난 완료 기록 JSON {weekStart,stamps,reward,archivedAt}
+   sp_reserve                  예약 위젯 선택 JSON {day,time,message,at}
+   sp_wish:<id>                보상 건의 JSON {id,text,at} (건의마다 개별 키)
    sessionStorage(접두사 + ui:*) : 선택한 탭·호수·보관함 필터 (기기 전용 UI) */
 (function () {
   "use strict";
@@ -1382,9 +2629,10 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     });
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  // 기기 시간대와 상관없이 한국 시간(UTC+9) 기준 오늘 날짜 YYYY-MM-DD
   function todayISO() {
-    var d = new Date();
-    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
   }
   function dotDate(iso) {
     return String(iso || "").replace(/-/g, ".");
@@ -1404,13 +2652,18 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     for (var i = 0; i < ISSUES.length; i++) if (ISSUES[i].id === id) return ISSUES[i];
     return null;
   }
+  /* 오늘(KST) 신문이 있으면 그 호수를, 아직 없으면 가장 최신 호수를 기본으로 연다.
+     (예전에는 sessionStorage에 남은 어제 선택 호수를 그대로 복원해서 날짜가 바뀌어도 어제 신문이 열렸다.) */
+  function defaultIssueId() {
+    var today = todayISO();
+    if (findIssue(today)) return today;
+    var latest = latestIssue();
+    return latest ? latest.id : "";
+  }
   var state = {
-    issueId: (function () {
-      var saved = ssGet("issue");
-      if (saved && findIssue(saved)) return saved;
-      return latestIssue() ? latestIssue().id : "";
-    })(),
-    tab: ssGet("tab") || "news"
+    issueId: defaultIssueId(),
+    issueManual: false,
+    tab: "news" /* 앱을 열면 원래 첫 화면인 오늘 신문 탭부터 깔끔하게 연다 */
   };
   function currentIssue() { return findIssue(state.issueId) || latestIssue(); }
 
@@ -2058,7 +3311,6 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       if (unused > 0) { countEl.textContent = String(unused); countEl.hidden = false; }
       else { countEl.hidden = true; }
     }
-
     if (!spinning) renderRouletteInfo();
   }
 
@@ -2528,18 +3780,20 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     return "파닉스·사이트워드";
   }
   function renderWordIssueChips() {
-    var wrap = document.getElementById("issueFilter");
-    if (!wrap) return;
-    var nos = [];
-    ISSUES.forEach(function (issue) {
-      if ((issue.wordBank || []).length && nos.indexOf(issue.no) === -1) nos.push(issue.no);
+    var sel = document.getElementById("wordIssueSelect");
+    if (!sel) return;
+    var list = ISSUES.slice().sort(function (a, b) { return b.no - a.no; });
+    var found = wordState.issue === "all";
+    var h = '<option value="all">전체 호수 · 모든 날짜</option>';
+    list.forEach(function (issue) {
+      if (!(issue.wordBank || []).length) return;
+      var on = String(wordState.issue) === String(issue.no);
+      if (on) found = true;
+      h += '<option value="' + issue.no + '"' + (on ? " selected" : "") + '>제' + issue.no + '호 · ' + esc(issue.id) + ' (' + esc(issue.weekday) + ')</option>';
     });
-    nos.sort(function (a, b) { return b - a; });
-    var h = '<button type="button" class="chip' + (wordState.issue === "all" ? " active" : "") + '" data-wissue="all">전체 호수</button>';
-    nos.forEach(function (n) {
-      h += '<button type="button" class="chip' + (String(wordState.issue) === String(n) ? " active" : "") + '" data-wissue="' + n + '">제' + n + '호</button>';
-    });
-    wrap.innerHTML = h;
+    if (!found) wordState.issue = "all";
+    sel.innerHTML = h;
+    sel.value = String(wordState.issue);
   }
   function renderWordList() {
     var list = groupedWords();
@@ -2577,10 +3831,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("active", chips[i] === c);
     renderWordList();
   });
-  document.getElementById("issueFilter").addEventListener("click", function (e) {
-    var c = e.target.closest(".chip");
-    if (!c) return;
-    wordState.issue = c.getAttribute("data-wissue");
+  document.getElementById("wordIssueSelect").addEventListener("change", function () {
+    wordState.issue = this.value || "all";
     renderWordIssueChips();
     renderWordList();
   });
@@ -2738,13 +3990,14 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       try {
         var o = JSON.parse(raw);
         if (o && o.id && o.label && o.date && o.tier) {
+          var srcKind = (o.source === "dictation") ? "dictation" : "board";
           items.push({
             id: o.id,
-            source: "board",
+            source: srcKind,
             date: o.date,
             tier: Number(o.tier),
             label: o.label,
-            title: "뽑기판 추가 기록",
+            title: srcKind === "dictation" ? "받아쓰기 10급 올백점 보상" : "뽑기판 추가 기록",
             sortKey: o.date + "|" + (o.createdAt || o.id)
           });
         }
@@ -2790,8 +4043,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       var stateTxt = it.used ? ("사용 완료" + (it.usedAt ? " · " + dotDate(it.usedAt) + " 사용" : "")) : "미사용";
       return '<div class="box-item' + (it.used ? " is-used" : "") + '">' +
         '<div class="bi-top">' +
-          '<span class="src-badge ' + it.source + '">' + (it.source === "roulette" ? "룰렛" : "뽑기판") + '</span>' +
-          '<span class="tier-badge t' + it.tier + '">' + it.tier + '등</span>' +
+          '<span class="src-badge ' + it.source + '">' + (it.source === "roulette" ? "룰렛" : (it.source === "dictation" ? "받아쓰기" : "뽑기판")) + '</span>' +
+          (it.source === "dictation" ? "" : '<span class="tier-badge t' + it.tier + '">' + it.tier + '등</span>') +
           '<span class="bi-label">' + esc(it.label) + '</span>' +
         '</div>' +
         '<div class="bi-meta">' + dotDate(it.date) + ' · ' + esc(it.title) + '</div>' +
@@ -2910,6 +4163,25 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     return Object.keys(d).sort();
   })();
   var LUNCH_NOTES = LUNCH_MENU.notes || {};
+  var lunchDate = ssGet("lunchDate") || "";
+  function lunchDefaultISO() {
+    var today = lunchTodayISO();
+    if (LUNCH_DAYS.indexOf(today) >= 0) return today;
+    var next = lunchNextMenu(today);
+    if (next) return next;
+    return LUNCH_DAYS.length ? LUNCH_DAYS[LUNCH_DAYS.length - 1] : today;
+  }
+  function renderLunchSelect(selISO) {
+    var sel = document.getElementById("lunchDateSelect");
+    if (!sel) return;
+    var list = LUNCH_DAYS.slice().sort().reverse();
+    var today = lunchTodayISO();
+    sel.innerHTML = list.map(function (iso) {
+      var tag = iso === today ? " · 오늘" : (!lunchHasMenu(iso) ? " · 급식 없음" : "");
+      return '<option value="' + esc(iso) + '"' + (iso === selISO ? " selected" : "") + '>' + esc(lunchPretty(iso) + tag) + '</option>';
+    }).join("");
+    if (LUNCH_DAYS.indexOf(selISO) >= 0) sel.value = selISO;
+  }
 
   // 기기 시간대와 상관없이 한국 시간(UTC+9)의 오늘 날짜 YYYY-MM-DD
   function lunchTodayISO() {
@@ -2960,36 +4232,44 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     if (!hero || !next || !month) return;
 
     var today = lunchTodayISO();
-    var todayDishes = lunchDishes(today);
-    var nextISO = lunchNextMenu(today);
-    var isTomorrow = nextISO !== "" && nextISO === lunchShift(today, 1);
+    var selISO = lunchDate;
+    if (LUNCH_DAYS.indexOf(selISO) < 0) {
+      selISO = lunchDefaultISO();
+      lunchDate = selISO;
+    }
+    renderLunchSelect(selISO);
+    var todayDishes = lunchDishes(selISO);
+    var nextISO = lunchNextMenu(selISO);
+    var selIsToday = selISO === today;
+    var isTomorrow = selIsToday && nextISO !== "" && nextISO === lunchShift(today, 1);
+    var isNextDay = selISO === lunchShift(today, 1);
     var h;
 
-    /* 1) 오늘의 급식 히어로 (오늘 급식이 없으면 다음 급식 날을 안내) */
+    /* 1) 선택한 날의 급식 히어로 (기본: 오늘, 오늘 급식이 없으면 다음 급식 날을 안내) */
     if (todayDishes.length) {
       h = '<div class="lunch-hero-top">' +
             '<span class="lunch-hero-icon" aria-hidden="true">🍱</span>' +
             '<div class="lunch-hero-titles">' +
-              '<div class="lunch-hero-kicker">오늘의 급식</div>' +
-              '<div class="lunch-hero-date">' + esc(lunchLong(today)) + '</div>' +
+              '<div class="lunch-hero-kicker">' + (selIsToday ? '오늘의 급식' : '선택한 날의 급식') + '</div>' +
+              '<div class="lunch-hero-date">' + esc(lunchLong(selISO)) + '</div>' +
             '</div>' +
-            '<span class="lunch-flag">오늘</span>' +
+            '<span class="lunch-flag">' + (selIsToday ? '오늘' : (isNextDay ? '내일' : esc(LUNCH_DOW[lunchDow(selISO)]))) + '</span>' +
           '</div>' +
           '<div class="lunch-chips">' + lunchChips(todayDishes) + '</div>';
       hero.className = "lunch-hero has-menu";
     } else {
-      var offMsg = "오늘은 급식이 없어요";
+      var offMsg = selIsToday ? "오늘은 급식이 없어요" : "이 날은 급식이 없어요";
       if (nextISO) offMsg += " · 다음 급식은 " + lunchPretty(nextISO);
       h = '<div class="lunch-hero-top">' +
             '<span class="lunch-hero-icon" aria-hidden="true">🍱</span>' +
             '<div class="lunch-hero-titles">' +
-              '<div class="lunch-hero-kicker">오늘의 급식</div>' +
-              '<div class="lunch-hero-date">' + esc(lunchLong(today)) + '</div>' +
+              '<div class="lunch-hero-kicker">' + (selIsToday ? '오늘의 급식' : '선택한 날의 급식') + '</div>' +
+              '<div class="lunch-hero-date">' + esc(lunchLong(selISO)) + '</div>' +
             '</div>' +
-            '<span class="lunch-flag">오늘</span>' +
+            '<span class="lunch-flag">' + (selIsToday ? '오늘' : (isNextDay ? '내일' : esc(LUNCH_DOW[lunchDow(selISO)]))) + '</span>' +
           '</div>' +
           '<p class="lunch-off-note">' + esc(offMsg) + '</p>';
-      if (lunchNote(today)) h += '<p class="lunch-hero-sub">' + esc(lunchNote(today)) + '</p>';
+      if (lunchNote(selISO)) h += '<p class="lunch-hero-sub">' + esc(lunchNote(selISO)) + '</p>';
       if (nextISO) {
         h += '<div class="lunch-next-label">다음 급식 · ' + esc(lunchPretty(nextISO)) + '</div>' +
              '<div class="lunch-chips">' + lunchChips(lunchDishes(nextISO)) + '</div>';
@@ -3026,6 +4306,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       var p = lunchParts(iso);
       var cls = "lunch-day";
       if (iso === today) cls += " is-today";
+      if (iso === selISO) cls += " is-picked";
       if (!dishes.length) cls += " is-holiday";
       var tags = "";
       if (!dishes.length && lunchNote(iso)) tags += '<span class="lunch-tag holiday">' + esc(lunchNote(iso)) + '</span>';
@@ -3044,6 +4325,1064 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     }
     month.innerHTML = mh;
   }
+  document.getElementById("lunchDateSelect").addEventListener("change", function () {
+    if (LUNCH_DAYS.indexOf(this.value) < 0) return;
+    lunchDate = this.value;
+    ssSet("lunchDate", lunchDate);
+    renderLunch();
+  });
+  document.getElementById("lunchMonth").addEventListener("click", function (e) {
+    var day = e.target.closest(".lunch-day");
+    if (!day) return;
+    var d = day.getAttribute("data-date");
+    if (!d || LUNCH_DAYS.indexOf(d) < 0) return;
+    lunchDate = d;
+    ssSet("lunchDate", lunchDate);
+    renderLunch();
+  });
+
+
+  /* ================= 받아쓰기 ================= */
+  /* 학교 받아쓰기 실제 급수표 1~10급 (급수 제목과 문장만 · 이름·학년·반·번호 없음) */
+  var DICT_GRADES = [
+    { grade: 1, name: "1급 · 기분을 말해요", sentences: [
+      "신나요.", "뿌듯해요.", "둥실둥실", "활짝 피었습니다.", "얼음처럼 꽁꽁!",
+      "내 마음이 반짝반짝", "곰이 그림책을 봅니다.", "계곡에서 첨벙첨벙", "보고 싶어요.", "친구에게 미안했어요."
+    ] },
+    { grade: 2, name: "2급 · 낱말을 정확하게 읽어요", sentences: [
+      "팔꿈치", "가위바위보", "들판이 넓다.", "연필심이 닳았다.", "탈출을 했네요!",
+      "할아버지는 누구세요?", "그렇다면 알려 주지.", "제자리에 둡시다.", "바람이 씽씽", "꼭 안아 주는 날"
+    ] },
+    { grade: 3, name: "3급 · 그림일기를 써요", sentences: [
+      "발표해 볼 거예요.", "알맞은 크기의 목소리로", "된장찌개를 먹었다.", "친구를 만났다.", "빨갛게 익은",
+      "자세히 쓴다.", "또박또박 말한다.", "귀 기울여 듣는다.", "책을 읽습니다.", "꿈을 꿉니다."
+    ] },
+    { grade: 4, name: "4급 · 감동을 나누어요", sentences: [
+      "미역도 맛있어.", "골고루 잘 먹는구나.", "옛날 옛적에", "저녁이 되자", "많이 얻을 수 있어.",
+      "소금이 쏟아져", "할머니 댁에 가기로", "재미있게 놀았다.", "이를 닦습니다.", "늑대가 나타났어요!"
+    ] },
+    { grade: 5, name: "5급 · 생각을 키워요", sentences: [
+      "웃음은 힘이 세다.", "책이거든.", "포기하지 않고", "잘 돌리면 좋겠다.", "동물의 먹이입니다.",
+      "다람쥐에게 도토리를", "연필 한 자루", "신발 한 켤레", "넘기면 돼.", "둥둥 떠다녀요."
+    ] },
+    { grade: 6, name: "6급 · 문장을 읽고 써요", sentences: [
+      "종이를 뒤집어서", "빛나고 싶니?", "도움이 필요한 친구", "꽃향기를 맡습니다.", "대피해야 합니다.",
+      "괜찮아 아저씨", "가르마를 탔어요.", "꼬불꼬불 말았어요.", "깃털이 있잖아.", "눈사람처럼 새하얘졌어요."
+    ] },
+    { grade: 7, name: "7급 · 무엇이 중요할까요", sentences: [
+      "밤에도 불을 밝혀", "널리 알리고 보존하는 일", "숲 속을 걷다 보면", "도꼬마리 열매에는", "잘 붙습니다.",
+      "뚫어지게 쳐다봤어.", "연필 깨끗이 깎아 오기.", "철석같이 약속을", "가방을 열어젖혔어.", "달콤하고 짭조름했다."
+    ] },
+    { grade: 8, name: "8급 · 느끼고 표현해요", sentences: [
+      "덩달아 신나.", "맛이 없어서?", "이것만 두고 갈게.", "달달 볶은 다음", "브로콜리 섞어 주고",
+      "새하얀 우유 넣고", "보글보글 끓여 주면", "항아리를 빼앗으려고", "팔지 않았단 말일세.", "깨부숴야겠어."
+    ] },
+    { grade: 9, name: "9급 · 알쏭달쏭 한글 맞춤법 (단어편)", sentences: [
+      "위층", "횟수", "며칠", "귓불", "젖소",
+      "장맛비", "돛단배", "웃어른", "아랫집", "나뭇가지"
+    ] },
+    { grade: 10, name: "10급 · 알쏭달쏭 한글 맞춤법 (문장편)", sentences: [
+      "하얗다.", "까맣다.", "아니에요.", "왠지 우울해.", "얼마큼 사랑해?",
+      "이불을 잘 덮어요.", "발을 밟았다.", "소리를 지르면 안 돼.", "희한한 꿈을 꾸었다.", "개가 시끄럽게 짖는다."
+    ] }
+  ];
+  DICT_GRADES.forEach(function (g) { g.id = "grade" + g.grade; g.builtin = true; });
+  var DICT_BUILTIN = DICT_GRADES;
+  var DICT_SPEECH_OK = (typeof window.speechSynthesis !== "undefined") &&
+    (typeof window.SpeechSynthesisUtterance === "function") &&
+    (typeof window.speechSynthesis.speak === "function");
+
+  var dictSel = ssGet("dictSel") || "";
+  var dictPos = 0;
+  var dictHidden = ssGet("dictHide") !== "0";
+  var dictShuffle = ssGet("dictShuffle") === "1";
+  var dictRepeat = ssGet("dictRepeat") === "1";
+  var dictOrder = [];
+  var dictMarks = {};
+  var dictRetry = null;
+  var dictSavedKey = null;
+  var dictPracticeSig = "";
+  var dictLogSel = "";
+  var dictSheetEditId = null;
+  var dictSpeakTimers = [];
+  var dictSpeaking = false;
+
+  function dictCustomIndex() {
+    var raw = lsGet("dict_sets_index");
+    var out = [];
+    if (raw) {
+      try {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) out = arr.filter(function (x) { return typeof x === "string" && x; });
+      } catch (e) {}
+    }
+    return out;
+  }
+  function dictCustomSet(id) {
+    var raw = lsGet("dict_set:" + id);
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (!o || !Array.isArray(o.sentences)) return null;
+      var ss = o.sentences.map(function (s) { return String(s); }).filter(function (s) { return s.length > 0; });
+      if (!ss.length) return null;
+      return { id: o.id || id, name: String(o.name || "내 급수"), builtin: false, sentences: ss, createdAt: o.createdAt || 0 };
+    } catch (e) { return null; }
+  }
+  function dictAllSets() {
+    var list = DICT_BUILTIN.slice();
+    var seen = {};
+    var idx = dictCustomIndex();
+    for (var i = 0; i < idx.length; i++) {
+      var c = dictCustomSet(idx[i]);
+      if (c && !seen[c.id]) { list.push(c); seen[c.id] = true; }
+    }
+    /* 인덱스가 없거나 어긋나도 저장된 내 급수(dict_set:*)가 있으면 빠짐없이 보여 준다 */
+    var extras = [];
+    try {
+      for (var j = 0; j < localStorage.length; j++) {
+        var full = localStorage.key(j);
+        if (!full || full.indexOf(NS + "dict_set:") !== 0) continue;
+        var id = full.slice(NS.length + "dict_set:".length);
+        if (!id || seen[id]) continue;
+        var s = dictCustomSet(id);
+        if (s) { seen[s.id] = true; extras.push(s); }
+      }
+    } catch (e) {}
+    extras.sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+    return list.concat(extras);
+  }
+  function dictFindSet(id) {
+    var all = dictAllSets();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+  function dictCurrentSet() {
+    if (dictRetry) return dictRetry;
+    var s = dictFindSet(dictSel);
+    if (!s) {
+      var all = dictAllSets();
+      if (!all.length) return null;
+      s = all[0];
+      dictSel = s.id;
+    }
+    return s;
+  }
+  function dictShuffleArr(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function dictBuildOrder(set) {
+    var a = [];
+    for (var i = 0; i < set.sentences.length; i++) a.push(i);
+    return dictShuffle ? dictShuffleArr(a) : a;
+  }
+  function dictSig(set) {
+    return (set.id || "") + "|" + (set.sentences || []).join("\u0001");
+  }
+  function dictStopSpeak() {
+    for (var i = 0; i < dictSpeakTimers.length; i++) clearTimeout(dictSpeakTimers[i]);
+    dictSpeakTimers = [];
+    dictSpeaking = false;
+    try { if (DICT_SPEECH_OK && typeof window.speechSynthesis.cancel === "function") window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function dictResetPractice(set) {
+    dictStopSpeak();
+    dictOrder = dictBuildOrder(set);
+    dictMarks = {};
+    dictSavedKey = null;
+    dictPos = 0;
+  }
+  function ensureDictPractice() {
+    var set = dictCurrentSet();
+    if (!set) { dictOrder = []; dictMarks = {}; dictPracticeSig = ""; dictPos = 0; return; }
+    var sig = dictSig(set);
+    if (sig !== dictPracticeSig) {
+      dictPracticeSig = sig;
+      dictResetPractice(set);
+    } else if (!dictOrder.length) {
+      dictOrder = dictBuildOrder(set);
+      dictPos = 0;
+    }
+    if (dictPos < 0) dictPos = 0;
+    if (dictPos >= dictOrder.length) dictPos = dictOrder.length - 1;
+  }
+
+  function dictWeekday(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return "";
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return ["일", "월", "화", "수", "목", "금", "토"][d.getUTCDay()];
+  }
+  function dictFmtDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return String(iso || "");
+    return (+m[2]) + "/" + (+m[3]) + " (" + dictWeekday(iso) + ")";
+  }
+
+  /* ---------- 급수 선택 ---------- */
+  function renderDictSetSelect() {
+    var sel = document.getElementById("dictSetSelect");
+    var all = dictAllSets();
+    var showRow = all.length > 0 || !!dictRetry;
+    var curId = dictRetry ? "retry" : (dictFindSet(dictSel) ? dictSel : (all.length ? all[0].id : ""));
+    var h = "";
+    if (dictRetry) h += '<option value="retry">❌ 틀린 문장 다시 연습 (' + dictRetry.sentences.length + '문장)</option>';
+    for (var i = 0; i < all.length; i++) {
+      var s = all[i];
+      h += '<option value="' + esc(s.id) + '">' + esc(s.name) + ' (' + s.sentences.length + '문장)</option>';
+    }
+    if (!h) h = '<option value="">등록된 급수가 없어요</option>';
+    sel.innerHTML = h;
+    sel.value = curId;
+    sel.disabled = !showRow;
+    var row = document.getElementById("dictSetRow");
+    if (row) row.hidden = !showRow;
+  }
+
+  /* ---------- 연습 화면 ---------- */
+  function renderDictStage() {
+    var set = dictCurrentSet();
+    if (!set) { document.getElementById("dictStage").innerHTML = ""; return; }
+    var n = dictOrder.length;
+    if (!n) return;
+    var idx = dictOrder[dictPos];
+    var sentence = set.sentences[idx];
+    document.getElementById("dictSetName").textContent = set.name;
+    document.getElementById("dictProgress").textContent = (dictPos + 1) + " / " + n + "번";
+    var stage = document.getElementById("dictStage");
+    if (dictHidden) {
+      stage.innerHTML = '<div class="dict-num-big">' + (dictPos + 1) + '</div>' +
+        '<div class="dict-masked">문장은 가려져 있어요.<br>🔊 읽어주기를 듣고 종이에 써 보세요.</div>';
+    } else {
+      stage.innerHTML = '<div class="dict-num">' + (dictPos + 1) + '번 문장</div>' +
+        '<div class="dict-sentence">' + esc(sentence) + '</div>';
+    }
+    var hideBtn = document.getElementById("dictHideBtn");
+    hideBtn.setAttribute("aria-pressed", dictHidden ? "true" : "false");
+    hideBtn.textContent = dictHidden ? "🙈 문장 가리기" : "👀 문장 보기";
+    var shBtn = document.getElementById("dictShuffleBtn");
+    shBtn.setAttribute("aria-pressed", dictShuffle ? "true" : "false");
+    var rpBtn = document.getElementById("dictRepeatBtn");
+    rpBtn.setAttribute("aria-pressed", dictRepeat ? "true" : "false");
+    rpBtn.textContent = dictRepeat ? "🔁 2번 반복" : "1번 읽기";
+    document.getElementById("dictPrevBtn").disabled = dictPos <= 0;
+    document.getElementById("dictNextBtn").textContent = dictPos >= n - 1 ? "채점하러 가기 ▶" : "다음 ▶";
+    var isCustom = !dictRetry && set && !set.builtin;
+    document.getElementById("dictEditSetBtn").hidden = !isCustom;
+    document.getElementById("dictDelSetBtn").hidden = !isCustom;
+  }
+
+  function dictMarkedCounts() {
+    var ok = 0, no = 0;
+    for (var p = 0; p < dictOrder.length; p++) {
+      var m = dictMarks[dictOrder[p]];
+      if (m === "ok") ok++;
+      else if (m === "no") no++;
+    }
+    return { total: dictOrder.length, ok: ok, no: no, marked: ok + no };
+  }
+
+  function renderDictGrade() {
+    var set = dictCurrentSet();
+    var list = document.getElementById("dictGradeList");
+    if (!set) {
+      list.innerHTML = "";
+      document.getElementById("dictScore").innerHTML = "";
+      document.getElementById("dictMarked").textContent = "";
+      document.getElementById("dictSaveBtn").disabled = true;
+      return;
+    }
+    var show = !dictHidden;
+    var h = "";
+    for (var p = 0; p < dictOrder.length; p++) {
+      var idx = dictOrder[p];
+      var m = dictMarks[idx] || "";
+      var cls = m === "ok" ? " is-ok" : (m === "no" ? " is-no" : "");
+      h += '<div class="dict-grade-item' + cls + '" data-didx="' + idx + '">' +
+        '<div class="dict-grade-no">' + (p + 1) + '</div>' +
+        '<div class="dict-grade-text' + (show ? "" : " masked") + '">' + (show ? esc(set.sentences[idx]) : "••••• •••• ••••") + '</div>' +
+        '<div class="dict-mark-row">' +
+        '<button type="button" class="dict-mark ok" data-mark="ok" data-sidx="' + idx + '" aria-pressed="' + (m === "ok" ? "true" : "false") + '" aria-label="' + (p + 1) + '번 맞았어요">O</button>' +
+        '<button type="button" class="dict-mark no" data-mark="no" data-sidx="' + idx + '" aria-pressed="' + (m === "no" ? "true" : "false") + '" aria-label="' + (p + 1) + '번 틀렸어요">X</button>' +
+        '</div></div>';
+    }
+    list.innerHTML = h;
+    var c = dictMarkedCounts();
+    document.getElementById("dictScore").innerHTML = c.marked
+      ? ('정답 <b>' + c.ok + '</b> / ' + c.total)
+      : ('문항 ' + c.total + '개');
+    document.getElementById("dictMarked").textContent = c.marked ? (c.marked + ' / ' + c.total + ' 채점함') : '아직 채점 전';
+    document.getElementById("dictSaveBtn").disabled = c.marked === 0;
+    var allBtn = document.getElementById("dictShowAllBtn");
+    allBtn.setAttribute("aria-pressed", show ? "true" : "false");
+    allBtn.textContent = show ? "🙈 정답 다시 가리기" : "👀 정답 가리기 해제";
+  }
+
+  /* ---------- 기록 ---------- */
+  function dictAllLogs() {
+    var out = [];
+    var pre = NS + "dict_log:";
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var full = localStorage.key(i);
+        if (!full || full.indexOf(pre) !== 0) continue;
+        var key = full.slice(NS.length);
+        var raw = null;
+        try { raw = localStorage.getItem(full); } catch (e) {}
+        var o = null;
+        try { o = JSON.parse(raw); } catch (e) {}
+        if (!o) continue;
+        out.push({ key: key, rec: o });
+      }
+    } catch (e) {}
+    out.sort(function (a, b) { return (b.rec.ts || 0) - (a.rec.ts || 0); });
+    return out;
+  }
+  function dictLogLabel(rec) {
+    var s = dictFmtDate(rec.date) + ' · ' + (rec.setName || '받아쓰기') + ' · 정답 ' + (+rec.ok || 0) + '/' + (+rec.total || 0);
+    if (rec.graded != null && rec.graded < rec.total) s += ' (' + rec.graded + '문항 채점)';
+    return s;
+  }
+  function renderDictLogDetail(rec) {
+    var detail = document.getElementById("dictLogDetail");
+    var retryBtn = document.getElementById("dictRetryBtn");
+    if (!rec) { detail.innerHTML = ""; retryBtn.hidden = true; return; }
+    var wrong = Array.isArray(rec.wrong) ? rec.wrong : [];
+    var gradedNote = (rec.graded != null && rec.graded < (+rec.total || 0)) ? (' · ' + rec.graded + '문항만 채점') : '';
+    var h = '<div class="dict-log-meta">' + esc(dictFmtDate(rec.date)) + ' · ' + esc(rec.setName || "") +
+      ' · 정답 <b>' + (+rec.ok || 0) + ' / ' + (+rec.total || 0) + '</b>' + gradedNote + '</div>';
+    if (wrong.length) {
+      h += '<div class="dict-log-wrong-title">틀린 문장 ' + wrong.length + '개</div><ul class="dict-log-wrong">';
+      for (var i = 0; i < wrong.length; i++) h += '<li>' + esc(wrong[i]) + '</li>';
+      h += '</ul>';
+      retryBtn.hidden = false;
+      retryBtn.textContent = "❌ 틀린 문장만 다시 연습 (" + wrong.length + "문장)";
+    } else {
+      h += '<div class="dict-log-allok">🎉 모두 맞았어요! 틀린 문장이 없어요.</div>';
+      retryBtn.hidden = true;
+    }
+    detail.innerHTML = h;
+  }
+  function renderDictLogs() {
+    var logs = dictAllLogs();
+    var sel = document.getElementById("dictLogSelect");
+    var detail = document.getElementById("dictLogDetail");
+    var retryBtn = document.getElementById("dictRetryBtn");
+    if (!logs.length) {
+      sel.innerHTML = '<option value="">저장된 기록이 없어요</option>';
+      sel.disabled = true;
+      detail.innerHTML = '<div class="dict-log-empty">아직 저장된 기록이 없어요. 위에서 O / X로 채점하고 [📒 기록 저장]을 눌러 보세요.</div>';
+      retryBtn.hidden = true;
+      dictLogSel = "";
+      return;
+    }
+    sel.disabled = false;
+    var found = false, cur = null;
+    for (var i = 0; i < logs.length; i++) if (logs[i].key === dictLogSel) found = true;
+    if (!found) dictLogSel = logs[0].key;
+    var h = "";
+    for (var j = 0; j < logs.length; j++) {
+      h += '<option value="' + esc(logs[j].key) + '"' + (logs[j].key === dictLogSel ? " selected" : "") + '>' + esc(dictLogLabel(logs[j].rec)) + '</option>';
+    }
+    sel.innerHTML = h;
+    sel.value = dictLogSel;
+    for (var k = 0; k < logs.length; k++) if (logs[k].key === dictLogSel) cur = logs[k];
+    renderDictLogDetail(cur ? cur.rec : logs[0].rec);
+  }
+  function saveDictLog() {
+    var set = dictCurrentSet();
+    if (!set) return;
+    var c = dictMarkedCounts();
+    if (!c.marked) return;
+    var date = todayISO();
+    var ts = Date.now();
+    var marks = [], wrong = [];
+    for (var p = 0; p < dictOrder.length; p++) {
+      var idx = dictOrder[p];
+      var m = dictMarks[idx] || "";
+      if (!m) continue;
+      var text = set.sentences[idx];
+      marks.push({ text: text, ok: m === "ok" });
+      if (m === "no") wrong.push(text);
+    }
+    var rec = {
+      ts: ts, date: date, setId: set.id, setName: set.name,
+      total: dictOrder.length, graded: c.marked, ok: c.ok, no: c.no,
+      wrong: wrong, marks: marks, savedAt: new Date(ts).toISOString()
+    };
+    var key = dictSavedKey || ("dict_log:" + date + ":" + ts);
+    lsSet(key, JSON.stringify(rec));
+    dictSavedKey = key;
+    dictLogSel = key;
+    renderDictLogs();
+    showToast("받아쓰기 기록을 저장했어요! 정답 " + c.ok + "/" + c.total);
+  }
+
+  /* ---------- 읽어주기 (ko-KR · 0.8배속 · 어절 사이 짧은 쉼) ---------- */
+  function dictSpeakSentence(text, times) {
+    dictStopSpeak();
+    if (typeof text !== "string" || !text) return;
+    if (!DICT_SPEECH_OK) {
+      showToast("이 기기에서는 소리 읽어주기가 안 돼요. 엄마·아빠가 읽어 주거나 📞 크리랑 전화 받아쓰기를 해 보세요!");
+      return;
+    }
+    var words = text.split(/\s+/).filter(function (w) { return w.length > 0; });
+    if (!words.length) return;
+    dictSpeaking = true;
+    function schedulePass(startAt) {
+      var cursor = startAt;
+      for (var i = 0; i < words.length; i++) {
+        (function (w, at) {
+          var id = setTimeout(function () {
+            if (!dictSpeaking) return;
+            try {
+              var u = new window.SpeechSynthesisUtterance(w);
+              u.lang = "ko-KR";
+              u.rate = 0.8;
+              u.pitch = 1.0;
+              var voices = (typeof window.speechSynthesis.getVoices === "function") ? window.speechSynthesis.getVoices() : [];
+              for (var v = 0; v < voices.length; v++) {
+                if (/^ko([-_]|$)/i.test(String(voices[v].lang || ""))) { u.voice = voices[v]; break; }
+              }
+              window.speechSynthesis.speak(u);
+            } catch (e) {}
+          }, at);
+          dictSpeakTimers.push(id);
+        })(words[i], cursor);
+        cursor += 160 + words[i].length * 185;
+      }
+      return cursor;
+    }
+    var pass1End = schedulePass(0);
+    var totalEnd = pass1End;
+    if ((times || 1) >= 2) totalEnd = schedulePass(pass1End + 900);
+    var resetId = setTimeout(function () { dictSpeaking = false; }, totalEnd + 400);
+    dictSpeakTimers.push(resetId);
+  }
+
+  /* ---------- 급수 추가·편집 시트 ---------- */
+  function openDictSetSheet(editId) {
+    dictSheetEditId = editId || null;
+    var set = editId ? dictCustomSet(editId) : null;
+    if (editId && !set) dictSheetEditId = null;
+    document.getElementById("dictSheetTitle").textContent = set ? "급수 수정" : "새 급수 추가";
+    document.getElementById("dictSheetText").textContent = set
+      ? "급수 이름과 문장을 고쳐서 저장해요. 한 줄에 한 문장씩 적어 주세요."
+      : "급수 이름과 받아쓰기 문장을 적어 주세요. 한 줄에 한 문장씩이면 돼요.";
+    document.getElementById("dictSetNameInput").value = set ? set.name : "";
+    document.getElementById("dictSetSentences").value = set ? set.sentences.join("\n") : "";
+    document.getElementById("dictSheetError").textContent = "";
+    document.getElementById("dictSetBackdrop").hidden = false;
+    document.body.classList.add("no-scroll");
+    try { document.getElementById("dictSetNameInput").focus(); } catch (e) {}
+  }
+  function closeDictSetSheet() {
+    document.getElementById("dictSetBackdrop").hidden = true;
+    document.body.classList.remove("no-scroll");
+    dictSheetEditId = null;
+  }
+  function saveDictSetSheet() {
+    var name = String(document.getElementById("dictSetNameInput").value || "").trim();
+    var raw = String(document.getElementById("dictSetSentences").value || "");
+    var err = document.getElementById("dictSheetError");
+    var lines = raw.split(/\r?\n/).map(function (l) {
+      return l.replace(/^\s*(?:[0-9]+[.)]\s*|[•\-*·]\s*)/, "").trim();
+    }).filter(function (l) { return l.length > 0; });
+    var seen = {}, sentences = [];
+    for (var i = 0; i < lines.length; i++) {
+      if (!seen[lines[i]]) { seen[lines[i]] = true; sentences.push(lines[i]); }
+    }
+    if (!name) { err.textContent = "급수 이름을 적어 주세요. (예: 받아쓰기 11급)"; return; }
+    if (!sentences.length) { err.textContent = "받아쓰기 문장을 한 줄에 하나씩 적어 주세요."; return; }
+    if (sentences.length > 50) { err.textContent = "문장은 한 급수에 50개까지 넣을 수 있어요."; return; }
+    var id = dictSheetEditId;
+    var existing = id ? dictCustomSet(id) : null;
+    if (id && !existing) id = null;
+    var now = Date.now();
+    if (!id) {
+      do { id = "c" + now.toString(36) + Math.floor(Math.random() * 46656).toString(36); } while (dictFindSet(id));
+    }
+    var rec = {
+      id: id, name: name, sentences: sentences,
+      createdAt: existing && existing.createdAt ? existing.createdAt : now, updatedAt: now
+    };
+    lsSet("dict_set:" + id, JSON.stringify(rec));
+    var idx = dictCustomIndex();
+    if (idx.indexOf(id) === -1) idx.push(id);
+    lsSet("dict_sets_index", JSON.stringify(idx));
+    closeDictSetSheet();
+    dictRetry = null;
+    dictSel = id;
+    ssSet("dictSel", id);
+    renderDictation();
+    showToast("'" + name + "' 급수를 " + (existing ? "고쳤어요" : "추가했어요") + " (" + sentences.length + "문장)");
+  }
+
+  /* ---------- 10급 받아쓰기 현황 도장판 (dict_exam:<grade> · dict_exam_reward) ---------- */
+  var DICT_GRADE_MAX = 10;
+  var DICT_REWARD_ID = "dict-exam-reward";
+  var DICT_REWARD_LABEL = "로블록스 1만원권 (받아쓰기 10급 올백점 보상)";
+  var dictExamJustGrade = 0;
+  var dictExamJustTimer = null;
+  var dictScoreSheetGrade = 0;
+
+  function dictExamGet(g) {
+    var raw = lsGet("dict_exam:" + g);
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (!o) return null;
+      var sc = Number(o.score);
+      if (!isFinite(sc)) return null;
+      sc = Math.round(sc);
+      if (sc < 0) sc = 0;
+      if (sc > 100) sc = 100;
+      var act = (o.actualScore != null && o.actualScore !== "" && isFinite(Number(o.actualScore))) ? Math.round(Number(o.actualScore)) : null;
+      return { score: sc, actualScore: act, date: String(o.date || ""), note: String(o.note || ""), updatedAt: String(o.updatedAt || "") };
+    } catch (e) { return null; }
+  }
+  function dictExamAll() {
+    var map = {};
+    for (var g = 1; g <= DICT_GRADE_MAX; g++) {
+      var r = dictExamGet(g);
+      if (r) map[g] = r;
+    }
+    return map;
+  }
+  function dictExamStats() {
+    var map = dictExamAll();
+    var done = 0, remaining = [];
+    for (var g = 1; g <= DICT_GRADE_MAX; g++) {
+      if (map[g] && map[g].score === 100) done++;
+      else remaining.push(g);
+    }
+    return { map: map, done100: done, remaining: remaining, all100: done === DICT_GRADE_MAX };
+  }
+  function dictRewardRecord() {
+    var raw = lsGet("dict_exam_reward");
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (o && o.claimed) return o;
+    } catch (e) {}
+    return null;
+  }
+  function dictRewardInBox() { return !!lsGet("box:" + DICT_REWARD_ID); }
+  function dictRewardClaimedOrInBox() { return !!(dictRewardRecord() || dictRewardInBox()); }
+  function dictExamDateShort(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return "";
+    return (+m[2]) + "/" + (+m[3]);
+  }
+  function dictRemainText(remaining) {
+    if (!remaining || !remaining.length) return "";
+    return remaining.map(function (g) { return g + "급"; }).join(", ");
+  }
+  function dictGradeName(g) {
+    for (var i = 0; i < DICT_GRADES.length; i++) if (DICT_GRADES[i].grade === g) return DICT_GRADES[i].name;
+    return g + "급";
+  }
+
+  function dictBoardHtml() {
+    var st = dictExamStats();
+    var claimed = dictRewardClaimedOrInBox();
+    var h = "";
+    h += '<div class="dict-board-head">' +
+         '<h3 class="dict-board-title">🏆 10급 받아쓰기 현황 도장판</h3>' +
+         '<div class="dict-board-count' + (st.all100 ? " is-perfect" : "") + '" id="dictBoardCount"><b>' + st.done100 + '</b> / 10급 100점 완료</div>' +
+         '</div>';
+    h += '<div class="dict-goal' + (st.all100 ? " is-complete" : "") + '" id="dictGoalBanner">🎮 10급 모두 100점 → 로블록스 1만원권 선물!</div>';
+    if (st.all100) {
+      if (claimed) {
+        h += '<div class="dict-gift-row">' +
+             '<div class="dict-gift-done" id="dictGiftDone">✅ 보관함에 보관됨</div>' +
+             '<button type="button" class="dict-gift-go" id="dictGiftGoBtn">보관함 보러가기 →</button>' +
+             '</div>';
+      } else {
+        h += '<button type="button" class="dict-gift-btn" id="dictGiftOpenBtn">🎁 로블록스 1만원권 선물 받기</button>';
+      }
+    }
+    h += '<div class="dict-board-bar" role="progressbar" aria-label="10급 100점 진행률" aria-valuemin="0" aria-valuemax="10" aria-valuenow="' + st.done100 + '"><div class="dict-board-fill" id="dictBoardFill" style="width:' + (st.done100 * 10) + '%"></div></div>';
+    h += '<div class="dict-slots" id="dictBoardSlots" role="group" aria-label="1급부터 10급까지 100점 도장판">';
+    for (var g = 1; g <= DICT_GRADE_MAX; g++) {
+      var r = st.map[g];
+      var cls = "dict-slot";
+      var inner = "";
+      if (!r) {
+        cls += " is-empty";
+        inner = '<span class="dict-slot-hint">눌러서<br>점수 입력</span>';
+      } else if (r.score === 100) {
+        cls += " is-perfect";
+        if (dictExamJustGrade === g) cls += " just-stamped";
+        inner = '<span class="dict-slot-perfect" aria-hidden="true">💯</span>' +
+                '<span class="dict-slot-pt">100점</span>' +
+                (dictExamDateShort(r.date) ? '<span class="dict-slot-date">' + esc(dictExamDateShort(r.date)) + '</span>' : "");
+      } else {
+        cls += " is-low";
+        inner = '<span class="dict-slot-score">' + r.score + '점</span>' +
+                (dictExamDateShort(r.date) ? '<span class="dict-slot-date">' + esc(dictExamDateShort(r.date)) + '</span>' : "");
+      }
+      if (r && r.note) inner += '<span class="dict-slot-memo" aria-hidden="true">📝</span>';
+      var aria = g + "급 " + (!r ? "점수 입력 (아직 응시 전)" : ((r.score === 100 ? "100점" : r.score + "점") + " · 눌러서 수정")) +
+                 (r && r.note ? " · " + r.note : "");
+      var tip = r && r.note ? ' title="' + esc(r.note) + '"' : "";
+      h += '<button type="button" class="' + cls + '" data-exam-grade="' + g + '" aria-label="' + esc(aria) + '"' + tip + '>' +
+           '<span class="dict-slot-grade">' + g + '급</span>' + inner + '</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function renderDictBoard() {
+    var el = document.getElementById("dictBoard");
+    if (!el) return;
+    el.innerHTML = dictBoardHtml();
+  }
+  function dictMarkJustStamped(g) {
+    dictExamJustGrade = g;
+    if (dictExamJustTimer) clearTimeout(dictExamJustTimer);
+    dictExamJustTimer = setTimeout(function () {
+      dictExamJustGrade = 0;
+      dictExamJustTimer = null;
+      renderDictBoard();
+    }, 900);
+  }
+
+  /* ---------- 점수 입력 시트 ---------- */
+  function dictChipSync() {
+    var inp = document.getElementById("dictScoreInput");
+    var v = String(inp && inp.value || "").replace(/[^0-9]/g, "");
+    var chips = document.querySelectorAll("#dictScoreChips .dict-chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-dscore") === v ? "true" : "false");
+    }
+  }
+  function openDictScoreSheet(g) {
+    dictScoreSheetGrade = g;
+    var r = dictExamGet(g);
+    document.getElementById("dictScoreTitle").textContent = g + "급 점수 " + (r ? "고치기" : "입력");
+    document.getElementById("dictScoreGrade").textContent = "📖 " + dictGradeName(g);
+    var memoEl = document.getElementById("dictScoreMemo");
+    if (memoEl) {
+      if (r && r.note) { memoEl.textContent = "📝 " + r.note; memoEl.hidden = false; }
+      else if (r && r.actualScore != null && r.actualScore !== r.score) { memoEl.textContent = "📝 실제 " + r.actualScore + "점 · 기록 " + r.score + "점"; memoEl.hidden = false; }
+      else { memoEl.textContent = ""; memoEl.hidden = true; }
+    }
+    var noteInp = document.getElementById("dictScoreNote");
+    if (noteInp) noteInp.value = r ? (r.note || "") : "";
+    document.getElementById("dictScoreText").textContent = r
+      ? g + "급에 " + r.score + "점이 기록돼 있어요. 다시 본 점수로 고칠 수 있어요. 100점이면 도장이 저절로 찍혀요!"
+      : "학교에서 본 받아쓰기 " + g + "급 점수를 넣어 주세요. 100점이면 도장이 저절로 찍혀요!";
+    var pbtn = document.getElementById("dictScorePractice");
+    if (pbtn) {
+      var hasGradeSet = !!dictFindSet("grade" + g);
+      pbtn.hidden = !hasGradeSet;
+      pbtn.textContent = "✏️ " + (hasGradeSet ? dictGradeName(g) : g + "급") + " 문장으로 연습하기";
+    }
+    document.getElementById("dictScoreInput").value = r ? String(r.score) : "";
+    document.getElementById("dictScoreDate").value = (r && /^\d{4}-\d{2}-\d{2}$/.test(r.date)) ? r.date : todayISO();
+    document.getElementById("dictScoreError").textContent = "";
+    document.getElementById("dictScoreDelRow").hidden = !r;
+    dictChipSync();
+    document.getElementById("dictScoreBackdrop").hidden = false;
+    document.body.classList.add("no-scroll");
+  }
+  function closeDictScoreSheet() {
+    var b = document.getElementById("dictScoreBackdrop");
+    if (b) b.hidden = true;
+    dictScoreSheetGrade = 0;
+    if (document.getElementById("dictPopBackdrop").hidden &&
+        document.getElementById("dictSetBackdrop").hidden &&
+        document.getElementById("pinBackdrop").hidden) {
+      document.body.classList.remove("no-scroll");
+    }
+  }
+  function saveDictScore() {
+    var g = dictScoreSheetGrade;
+    if (!g) return;
+    var err = document.getElementById("dictScoreError");
+    var raw = String(document.getElementById("dictScoreInput").value || "").replace(/[^0-9]/g, "");
+    if (raw === "") { err.textContent = "점수를 넣어 주세요. (0~100)"; return; }
+    var score = parseInt(raw, 10);
+    if (!isFinite(score) || score < 0 || score > 100) { err.textContent = "점수는 0점에서 100점 사이로 넣어 주세요."; return; }
+    var date = String(document.getElementById("dictScoreDate").value || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { err.textContent = "시험 본 날짜를 골라 주세요."; return; }
+    var prev = dictExamGet(g);
+    var noteInp = document.getElementById("dictScoreNote");
+    var note = noteInp ? String(noteInp.value || "").trim().slice(0, 60) : "";
+    var rec = { score: score, date: date, updatedAt: new Date().toISOString() };
+    if (note) rec.note = note;
+    if (prev && prev.actualScore != null) rec.actualScore = prev.actualScore;
+    lsSet("dict_exam:" + g, JSON.stringify(rec));
+    closeDictScoreSheet();
+    if (score === 100) dictMarkJustStamped(g);
+    else { dictExamJustGrade = 0; renderDictBoard(); }
+    if (score === 100) renderDictBoard();
+    var st = dictExamStats();
+    if (score === 100) {
+      openDictPop({ grade: g, stats: st, special: st.all100 });
+    } else {
+      showToast(g + "급 " + score + "점 기록 완료! 다음엔 100점 도전!");
+    }
+  }
+  function dictDeleteScoreWithPin(g) {
+    var r = dictExamGet(g);
+    closeDictScoreSheet();
+    requireParent(function () {
+      lsDel("dict_exam:" + g);
+      dictExamJustGrade = 0;
+      renderDictBoard();
+      showToast(g + "급 점수를 지웠어요");
+    }, g + "급 점수" + (r ? "(" + r.score + "점)" : "") + "를 지울까요? 지운 점수는 되돌릴 수 없어요. 지우려면 엄마 비밀번호가 필요해요.");
+  }
+  function dictResetExamWithPin() {
+    requireParent(function () {
+      for (var g = 1; g <= DICT_GRADE_MAX; g++) lsDel("dict_exam:" + g);
+      dictExamJustGrade = 0;
+      renderDictBoard();
+      showToast("10급 도장판 점수를 모두 지웠어요");
+    }, "10급 받아쓰기 도장판의 점수를 모두 지울까요? 1급부터 10급까지 적어 둔 점수가 지워져요. 보관함에 넣은 선물은 그대로 남아요. 지우려면 엄마 비밀번호가 필요해요.");
+  }
+
+  /* ---------- 축하 팝업 ---------- */
+  function dictConfettiHtml() {
+    var colors = ["#FF5A4E", "#FFC93C", "#2E9E82", "#2F86C8", "#FF8FB1", "#9B6BFF"];
+    var stars = ["⭐", "✨", "🎉", "🎊"];
+    var h = "";
+    for (var i = 0; i < 24; i++) {
+      var x = (i * 37 + 5) % 94;
+      var d = ((i * 13) % 20) / 10;
+      var t = 2.2 + (i % 5) * 0.35;
+      var r = ((i * 67) % 240) - 120;
+      if (i % 4 === 0) {
+        h += '<span class="star" style="--x:' + x + '%;--d:' + d.toFixed(1) + 's;--t:' + t.toFixed(2) + 's;--r:' + r + 'deg;--s:' + (12 + (i % 3) * 4) + 'px">' + stars[(i / 4) % stars.length] + '</span>';
+      } else {
+        h += '<span style="--x:' + x + '%;--d:' + d.toFixed(1) + 's;--t:' + t.toFixed(2) + 's;--r:' + r + 'deg;--w:' + (6 + (i % 3) * 2) + 'px;--h:' + (10 + (i % 2) * 4) + 'px;--c:' + colors[i % colors.length] + '"></span>';
+      }
+    }
+    return h;
+  }
+  function dictRobloxIconHtml() {
+    return '<div class="dict-rbx-icon" id="dictRbxIcon" aria-hidden="true">' +
+      '<svg viewBox="0 0 96 96" focusable="false">' +
+        '<defs><linearGradient id="dictRbxGrad" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#FF6A5C"/><stop offset="1" stop-color="#D81E12"/>' +
+        '</linearGradient></defs>' +
+        '<rect x="5" y="5" width="86" height="86" rx="22" fill="url(#dictRbxGrad)"/>' +
+        '<rect x="5" y="5" width="86" height="86" rx="22" fill="none" stroke="#A81207" stroke-width="3"/>' +
+        '<rect x="13" y="13" width="70" height="70" rx="15" fill="none" stroke="#FF9388" stroke-width="1.5" opacity=".55"/>' +
+        '<g transform="rotate(-14 48 48)">' +
+          '<rect x="27" y="27" width="42" height="42" rx="7" fill="#FFF6E0" stroke="#B81A0E" stroke-width="3"/>' +
+        '</g>' +
+        '<path d="M76 14 l2.4 5 5.5.8 -4 3.9 .9 5.5 -4.8 -2.6 -4.8 2.6 .9 -5.5 -4 -3.9 5.5 -.8 z" fill="#FFE27A"/>' +
+      '</svg></div>';
+  }
+  function openDictPop(opts) {
+    var g = opts.grade;
+    var st = opts.stats || dictExamStats();
+    var special = !!opts.special;
+    var pop = document.getElementById("dictPop");
+    var body = document.getElementById("dictPopBody");
+    var claimed = dictRewardClaimedOrInBox();
+    var h = "";
+    if (special) {
+      pop.classList.add("is-special");
+      h += dictRobloxIconHtml();
+      h += '<h2 class="dict-pop-title" id="dictPopTitle">대단해요! 10급 모두 100점!</h2>';
+      h += '<p class="dict-pop-gift">로블록스 1만원권 선물</p>';
+      if (claimed) {
+        h += '<div class="dict-claimed" id="dictPopClaimed">✅ 보관함에 보관됨</div>';
+        h += '<div class="dict-pop-actions">' +
+             '<button type="button" class="btn-primary" id="dictPopGoBox">보관함 보러가기</button>' +
+             '<button type="button" class="btn-ghost" id="dictPopClose">닫기</button>' +
+             '</div>';
+      } else {
+        h += '<div class="dict-pop-actions">' +
+             '<button type="button" class="dict-gift-claim" id="dictGiftClaimBtn">🎁 선물 받기</button>' +
+             '<button type="button" class="btn-ghost" id="dictPopClose">나중에 받을게요</button>' +
+             '</div>';
+      }
+    } else {
+      pop.classList.remove("is-special");
+      var remain = dictRemainText(st.remaining);
+      h += '<div class="dict-pop-emoji" aria-hidden="true">🎊</div>';
+      h += '<h2 class="dict-pop-title" id="dictPopTitle">🎉 ' + g + '급 100점 축하해요, J!</h2>';
+      h += '<p class="dict-pop-sub">도장이 쾅! 찍혔어요. 다음 급수도 화이팅!</p>';
+      h += '<div class="dict-pop-stamp" aria-hidden="true"><b>💯</b><span>' + g + '급 100점</span></div>';
+      h += '<p class="dict-pop-remain" id="dictPopRemain">남은 100점: ' + esc(remain) + '</p>';
+      h += '<div class="dict-pop-actions"><button type="button" class="btn-primary" id="dictPopClose">좋아!</button></div>';
+    }
+    body.innerHTML = h;
+    document.getElementById("dictPopConfetti").innerHTML = dictConfettiHtml();
+    document.getElementById("dictPopBackdrop").hidden = false;
+    document.body.classList.add("no-scroll");
+  }
+  function closeDictPop() {
+    var b = document.getElementById("dictPopBackdrop");
+    if (b) b.hidden = true;
+    document.getElementById("dictPopConfetti").innerHTML = "";
+    if (document.getElementById("dictScoreBackdrop").hidden &&
+        document.getElementById("dictSetBackdrop").hidden &&
+        document.getElementById("pinBackdrop").hidden) {
+      document.body.classList.remove("no-scroll");
+    }
+  }
+  function dictGoBox() {
+    closeDictPop();
+    closeDictScoreSheet();
+    setTab("roulette");
+    var sec = document.getElementById("boxSection");
+    if (sec) {
+      try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { try { sec.scrollIntoView(); } catch (e2) {} }
+    }
+  }
+  function dictClaimReward() {
+    var st = dictExamStats();
+    if (!st.all100) return false;
+    if (dictRewardClaimedOrInBox()) {
+      renderDictBoard();
+      return false;
+    }
+    var now = new Date();
+    var boxRec = {
+      id: DICT_REWARD_ID, date: todayISO(), tier: 1,
+      label: DICT_REWARD_LABEL, source: "dictation", createdAt: now.toISOString()
+    };
+    lsSet("box:" + DICT_REWARD_ID, JSON.stringify(boxRec));
+    lsSet("dict_exam_reward", JSON.stringify({
+      claimed: true, claimedAt: now.toISOString(), date: todayISO(),
+      boxId: DICT_REWARD_ID, label: DICT_REWARD_LABEL
+    }));
+    renderBox();
+    updateSummary();
+    renderDictBoard();
+    showToast("🎁 로블록스 1만원권 선물을 보관함에 넣었어요!");
+    return true;
+  }
+
+  /* ---------- 기본 렌더 ---------- */
+  function renderDictation() {
+    renderDictBoard();
+    var hasSets = dictAllSets().length > 0 || !!dictRetry;
+    var logs = dictAllLogs();
+    document.getElementById("dictEmptyCard").hidden = hasSets;
+    document.getElementById("dictPracticeCard").hidden = !hasSets;
+    document.getElementById("dictGradeCard").hidden = !hasSets;
+    document.getElementById("dictLogCard").hidden = !hasSets && !logs.length;
+    ensureDictPractice();
+    renderDictSetSelect();
+    if (hasSets) {
+      renderDictStage();
+      renderDictGrade();
+    }
+    renderDictLogs();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.getElementById("dictSetSelect").addEventListener("change", function () {
+    var v = this.value;
+    if (v === "retry") return;
+    dictRetry = null;
+    dictSel = v;
+    ssSet("dictSel", v);
+    renderDictation();
+  });
+  document.getElementById("dictHideBtn").addEventListener("click", function () {
+    dictHidden = !dictHidden;
+    ssSet("dictHide", dictHidden ? "1" : "0");
+    renderDictStage();
+    renderDictGrade();
+  });
+  document.getElementById("dictShowAllBtn").addEventListener("click", function () {
+    dictHidden = !dictHidden;
+    ssSet("dictHide", dictHidden ? "1" : "0");
+    renderDictStage();
+    renderDictGrade();
+  });
+  document.getElementById("dictShuffleBtn").addEventListener("click", function () {
+    dictShuffle = !dictShuffle;
+    ssSet("dictShuffle", dictShuffle ? "1" : "0");
+    var set = dictCurrentSet();
+    dictOrder = dictBuildOrder(set);
+    dictPos = 0;
+    dictStopSpeak();
+    renderDictStage();
+    renderDictGrade();
+    showToast(dictShuffle ? "순서를 섞었어요! 1번부터 다시 시작해요 🎲" : "원래 순서로 돌아왔어요");
+  });
+  document.getElementById("dictRepeatBtn").addEventListener("click", function () {
+    dictRepeat = !dictRepeat;
+    ssSet("dictRepeat", dictRepeat ? "1" : "0");
+    document.getElementById("dictRepeatBtn").setAttribute("aria-pressed", dictRepeat ? "true" : "false");
+    document.getElementById("dictRepeatBtn").textContent = dictRepeat ? "🔁 2번 반복" : "1번 읽기";
+  });
+  document.getElementById("dictReadBtn").addEventListener("click", function () {
+    var set = dictCurrentSet();
+    if (!dictOrder.length) return;
+    dictSpeakSentence(set.sentences[dictOrder[dictPos]], dictRepeat ? 2 : 1);
+  });
+  document.getElementById("dictPrevBtn").addEventListener("click", function () {
+    if (dictPos <= 0) return;
+    dictPos--;
+    dictStopSpeak();
+    renderDictStage();
+  });
+  document.getElementById("dictNextBtn").addEventListener("click", function () {
+    var n = dictOrder.length;
+    if (dictPos < n - 1) {
+      dictPos++;
+      dictStopSpeak();
+      renderDictStage();
+      return;
+    }
+    var card = document.getElementById("dictGradeCard");
+    try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+    showToast("다 썼으면 [👀 정답 가리기 해제]를 누르고 O / X로 채점해요!");
+  });
+  document.getElementById("dictGradeList").addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(".dict-mark") : null;
+    if (!b) return;
+    var sidx = b.getAttribute("data-sidx");
+    var mark = b.getAttribute("data-mark");
+    if (dictMarks[sidx] === mark) delete dictMarks[sidx];
+    else dictMarks[sidx] = mark;
+    renderDictGrade();
+  });
+  document.getElementById("dictSaveBtn").addEventListener("click", saveDictLog);
+  document.getElementById("dictLogSelect").addEventListener("change", function () {
+    dictLogSel = this.value;
+    var logs = dictAllLogs();
+    for (var i = 0; i < logs.length; i++) if (logs[i].key === dictLogSel) renderDictLogDetail(logs[i].rec);
+  });
+  document.getElementById("dictRetryBtn").addEventListener("click", function () {
+    var logs = dictAllLogs();
+    var rec = null;
+    for (var i = 0; i < logs.length; i++) if (logs[i].key === dictLogSel) rec = logs[i].rec;
+    if (!rec || !Array.isArray(rec.wrong) || !rec.wrong.length) return;
+    dictRetry = { id: "retry", name: "틀린 문장 다시 연습", builtin: false, sentences: rec.wrong.slice() };
+    dictHidden = true;
+    ssSet("dictHide", "1");
+    dictPracticeSig = "";  /* 새 연습으로 시작 */
+    renderDictation();
+    var card = document.getElementById("dictPracticeCard");
+    try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+    showToast("틀린 문장 " + rec.wrong.length + "개로 다시 연습을 시작해요!");
+  });
+  document.getElementById("dictAddSetBtn").addEventListener("click", function () { openDictSetSheet(null); });
+  document.getElementById("dictEditSetBtn").addEventListener("click", function () {
+    var set = dictCurrentSet();
+    if (!set || set.builtin || dictRetry) return;
+    openDictSetSheet(set.id);
+  });
+  document.getElementById("dictDelSetBtn").addEventListener("click", function () {
+    var set = dictCurrentSet();
+    if (!set || set.builtin || dictRetry) return;
+    requireParent(function () {
+      lsDel("dict_set:" + set.id);
+      var idx = dictCustomIndex().filter(function (x) { return x !== set.id; });
+      lsSet("dict_sets_index", JSON.stringify(idx));
+      dictRetry = null;
+      var restSets = dictAllSets();
+      dictSel = restSets.length ? restSets[0].id : "";
+      ssSet("dictSel", dictSel);
+      renderDictation();
+      showToast("'" + set.name + "' 급수를 삭제했어요");
+    }, "'" + set.name + "' 급수를 삭제할까요? 이 급수의 문장이 지워져요. 삭제하려면 엄마 비밀번호가 필요해요.");
+  });
+  document.getElementById("dictResetLogsBtn").addEventListener("click", function () {
+    requireParent(function () {
+      var pre = NS + "dict_log:";
+      var rm = [];
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf(pre) === 0) rm.push(k);
+        }
+      } catch (e) {}
+      for (var j = 0; j < rm.length; j++) { try { localStorage.removeItem(rm[j]); } catch (e) {} }
+      dictLogSel = "";
+      renderDictLogs();
+      showToast("받아쓰기 기록을 모두 지웠어요");
+    }, "받아쓰기 기록을 모두 지울까요? 되돌릴 수 없어요. 지우려면 엄마 비밀번호가 필요해요.");
+  });
+  document.getElementById("dictSheetSave").addEventListener("click", saveDictSetSheet);
+  document.getElementById("dictSheetCancel").addEventListener("click", closeDictSetSheet);
+  document.getElementById("dictSheetX").addEventListener("click", closeDictSetSheet);
+  document.getElementById("dictSetBackdrop").addEventListener("click", function (e) { if (e.target === this) closeDictSetSheet(); });
+  document.getElementById("backDictationBtn").addEventListener("click", function () { setTab("news"); });
+
+  /* 10급 도장판 · 점수 입력 시트 · 축하 팝업 */
+  document.getElementById("dictBoardCard").addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var slot = t.closest("[data-exam-grade]");
+    if (slot) { openDictScoreSheet(parseInt(slot.getAttribute("data-exam-grade"), 10)); return; }
+    if (t.closest("#dictGiftOpenBtn")) {
+      var st = dictExamStats();
+      if (st.all100) openDictPop({ grade: 10, stats: st, special: true });
+      return;
+    }
+    if (t.closest("#dictGiftGoBtn")) { dictGoBox(); return; }
+  });
+  document.getElementById("dictExamResetBtn").addEventListener("click", dictResetExamWithPin);
+  document.getElementById("dictScoreChips").addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target.closest(".dict-chip") : null;
+    if (!c) return;
+    document.getElementById("dictScoreInput").value = c.getAttribute("data-dscore");
+    document.getElementById("dictScoreError").textContent = "";
+    dictChipSync();
+  });
+  document.getElementById("dictScoreInput").addEventListener("input", function () {
+    this.value = String(this.value || "").replace(/[^0-9]/g, "").slice(0, 3);
+    document.getElementById("dictScoreError").textContent = "";
+    dictChipSync();
+  });
+  document.getElementById("dictScoreInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); saveDictScore(); }
+  });
+  document.getElementById("dictScoreSave").addEventListener("click", saveDictScore);
+  document.getElementById("dictScoreCancel").addEventListener("click", closeDictScoreSheet);
+  document.getElementById("dictScoreX").addEventListener("click", closeDictScoreSheet);
+  document.getElementById("dictScoreBackdrop").addEventListener("click", function (e) { if (e.target === this) closeDictScoreSheet(); });
+  document.getElementById("dictScoreDelBtn").addEventListener("click", function () {
+    var g = dictScoreSheetGrade;
+    if (g) dictDeleteScoreWithPin(g);
+  });
+  document.getElementById("dictScorePractice").addEventListener("click", function () {
+    var g = dictScoreSheetGrade;
+    closeDictScoreSheet();
+    if (!g) return;
+    var sid = "grade" + g;
+    if (!dictFindSet(sid)) return;
+    dictRetry = null;
+    dictSel = sid;
+    ssSet("dictSel", sid);
+    renderDictation();
+    var card = document.getElementById("dictPracticeCard");
+    if (card) {
+      try { card.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+    }
+    showToast(dictGradeName(g) + " 문장으로 연습을 시작해요! ✏️");
+  });
+  document.getElementById("dictPopX").addEventListener("click", closeDictPop);
+  document.getElementById("dictPopBackdrop").addEventListener("click", function (e) { if (e.target === this) closeDictPop(); });
+  document.getElementById("dictPopBody").addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#dictPopClose")) { closeDictPop(); return; }
+    if (t.closest("#dictGiftClaimBtn")) {
+      dictClaimReward();
+      openDictPop({ grade: 10, stats: dictExamStats(), special: true });
+      return;
+    }
+    if (t.closest("#dictPopGoBox")) { dictGoBox(); return; }
+  });
 
   /* ================= 로컬 별명 + 시트 동기화 ================= */
   var NICK_KEY = "studyplay:nick:J";   // 이 기기에만 저장 · 동기화하지 않음
@@ -3109,6 +5448,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     setTab(state.tab);
     updateSummary();
     renderStudyBar();
+    if (typeof renderDictation === "function") renderDictation();
+    if (typeof renderUnitBoard === "function") renderUnitBoard();
   }
   function startSync() {
     if (!window.StudyPlaySync) { updateSyncPill("local"); return; }
@@ -3128,10 +5469,11 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       return '<option value="' + esc(issue.id) + '"' + (issue.id === state.issueId ? " selected" : "") + '>제' + issue.no + '호 · ' + esc(issue.id) + ' (' + esc(issue.weekday) + ')</option>';
     }).join("");
   }
-  function selectIssue(id) {
+  function selectIssue(id, manual) {
     var issue = findIssue(id);
     if (!issue) return;
     state.issueId = issue.id;
+    if (manual) state.issueManual = true;
     ssSet("issue", issue.id);
     document.getElementById("issueSelect").value = issue.id;
     renderNewsTab();
@@ -3145,29 +5487,47 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       this.value = state.issueId;
       return;
     }
-    selectIssue(this.value);
+    selectIssue(this.value, true);
   });
+  /* 앱을 다시 열었거나 자정이 지나 화면으로 돌아오면, 직접 고른 적이 없을 때만 오늘(KST) 호수로 맞춘다 */
+  function syncIssueToToday() {
+    if (state.issueManual) return;
+    var want = defaultIssueId();
+    if (!want || want === state.issueId) return;
+    selectIssue(want, false);
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) syncIssueToToday(); });
+  window.addEventListener("focus", syncIssueToToday);
 
-  function setTab(tab) {
-    var tabs = ["news", "words", "roulette", "lunch"];
-    if (tabs.indexOf(tab) === -1) tab = "news";
-    state.tab = tab;
-    ssSet("tab", tab);
+  function activateView(view) {
+    state.tab = view;
+    // 인쇄용은 '오늘 신문' 안의 하위 화면이라 저장 탭은 news로 둔다 (예전 tab="print" 값도 다음에 news로 열려요)
+    ssSet("tab", view === "print" ? "news" : view);
+    var activeTab = view === "print" ? "news" : view;
     var btns = document.querySelectorAll(".tab-btn");
     for (var i = 0; i < btns.length; i++) {
-      var on = btns[i].getAttribute("data-tab") === tab;
+      var on = btns[i].getAttribute("data-tab") === activeTab;
       btns[i].classList.toggle("active", on);
       btns[i].setAttribute("aria-selected", on ? "true" : "false");
     }
     var panels = document.querySelectorAll(".panel");
     for (var j = 0; j < panels.length; j++) {
-      panels[j].hidden = panels[j].getAttribute("data-panel") !== tab;
+      panels[j].hidden = panels[j].getAttribute("data-panel") !== view;
     }
-    if (tab === "words") { renderWordIssueChips(); renderWordList(); }
-    if (tab === "roulette") { renderRouletteIssueTitle(); renderRouletteInfo(); renderBox(); }
-    if (tab === "lunch") { renderLunch(); }
-    if (tab === "news") { updateSummary(); renderStudyBar(); }
+    /* 쏙쏙 신문 헤더 카드는 '오늘 신문' 화면에서만 보여요 (다른 탭·인쇄 화면에서는 탭 바만 깔끔하게) */
+    var mastEl = document.querySelector(".mast");
+    if (mastEl) mastEl.hidden = view !== "news";
+    if (view === "words") { renderWordIssueChips(); renderWordList(); }
+    if (view === "roulette") { renderRouletteIssueTitle(); renderRouletteInfo(); renderBox(); }
+    if (view === "lunch") { renderLunch(); }
+    if (view === "dictation") { renderDictation(); }
+    if (view === "news") { updateSummary(); renderStudyBar(); }
     else { stopStudyTick(); }
+  }
+  function setTab(tab) {
+    var tabs = ["news", "words", "roulette", "lunch", "dictation"];
+    if (tabs.indexOf(tab) === -1) tab = "news";
+    activateView(tab);
   }
   document.querySelector(".tabs").addEventListener("click", function (e) {
     var b = e.target.closest(".tab-btn");
@@ -3203,6 +5563,9 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     if (review) { closeReview(); return; }
     if (!document.getElementById("nickBackdrop").hidden) { closeNickSheet(); return; }
     if (!document.getElementById("addBackdrop").hidden) { closeAddSheet(); return; }
+    if (!document.getElementById("dictPopBackdrop").hidden) { closeDictPop(); return; }
+    if (!document.getElementById("dictScoreBackdrop").hidden) { closeDictScoreSheet(); return; }
+    if (!document.getElementById("dictSetBackdrop").hidden) { closeDictSetSheet(); return; }
     if (!document.getElementById("studyResetBackdrop").hidden) { closeStudyResetSheet(); return; }
     if (!document.getElementById("pinBackdrop").hidden) closePinSheet();
   });
@@ -3215,6 +5578,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   renderWordIssueChips();
   renderWordList();
   renderLunch();
+  renderDictation();
   renderBox();
   renderRouletteIssueTitle();
   syncWheelToIssue();
