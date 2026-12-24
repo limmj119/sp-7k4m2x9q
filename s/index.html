@@ -1580,6 +1580,71 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   .un-board-fill { transition: none; }
 }
 
+/* ===== 통합 뽑기판·공유 보관함 (룰렛·보관함 서브탭) ===== */
+.rb-subtabs { display: flex; gap: 6px; margin: 2px 0 12px; }
+.rb-subtab { flex: 1 1 0; min-width: 0; min-height: 46px; border-radius: 12px; border: 2px solid var(--line); background: var(--sheet); color: var(--ink); font-size: 13px; font-weight: 800; padding: 6px 4px; line-height: 1.2; }
+.rb-subtab.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.rb-pane { min-width: 0; }
+.rb-board-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.rb-progress { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; }
+.rb-group-count { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.rb-meter { height: 10px; border-radius: 999px; background: var(--paper2); overflow: hidden; margin: 4px 0 10px; border: 1.5px solid var(--line); }
+.rb-meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #E67E22, #D63A2F); transition: width .35s ease; }
+.rb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+@media (min-width: 560px) { .rb-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; } }
+.rb-cell { position: relative; aspect-ratio: 1 / 1.08; min-height: 74px; border: 2.5px dashed var(--line); border-radius: 14px; background: var(--sheet); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px 3px; text-align: center; box-shadow: 0 3px 0 var(--line); transition: transform .12s ease, box-shadow .12s ease; }
+.rb-cell:active { transform: translateY(2px) scale(.97); box-shadow: 0 1px 0 var(--line); }
+.rb-cell-num { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 25px; line-height: 1; color: var(--sun-ink); }
+.rb-cell-hint { font-size: 10.5px; font-weight: 800; color: var(--muted); margin-top: 3px; }
+.rb-cell.opened { border-style: solid; box-shadow: inset 0 2px 5px rgba(0, 0, 0, .06); }
+.rb-cell.opened.t1 { background: #FFF1C2; border-color: #D63A2F; }
+.rb-cell.opened.t2 { background: #FFE4D6; border-color: #E67E22; }
+.rb-cell.opened.t3 { background: #DCF5EC; border-color: #1E8E6E; }
+.rb-cell.opened.t4 { background: #E3EEFF; border-color: #3B6FB6; }
+.rb-cell.opened.is-used { opacity: .6; filter: saturate(.5); }
+.rb-cell-top { display: flex; align-items: center; justify-content: center; gap: 2px; flex-wrap: wrap; margin-bottom: 2px; }
+.rb-badge { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 10px; padding: 1.5px 5px; border-radius: 999px; color: #fff; line-height: 1.2; }
+.rb-cell.opened.t1 .rb-badge { background: #D63A2F; }
+.rb-cell.opened.t2 .rb-badge { background: #E67E22; }
+.rb-cell.opened.t3 .rb-badge { background: #1E8E6E; }
+.rb-cell.opened.t4 .rb-badge { background: #3B6FB6; }
+.rb-who { font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); line-height: 1.2; }
+.rb-reward { font-size: 10.5px; font-weight: 800; line-height: 1.2; color: var(--ink); word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rb-cell.opened.is-used .rb-reward { text-decoration: line-through; }
+.rb-meta { font-size: 9.5px; font-weight: 700; color: var(--muted); margin-top: 2px; line-height: 1.1; }
+.rb-meta.used-tag { color: var(--good); }
+.rb-pick-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 10px; }
+.rb-pick-label { font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.rb-pick-btn { min-height: 42px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--sheet); color: var(--ink); font-size: 13.5px; font-weight: 800; }
+.rb-pick-btn.active { background: var(--butter); border-color: var(--ink); }
+.rb-pick-btn:disabled { opacity: .55; }
+.rb-legend { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 2px 2px; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.rb-legend span { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.rb-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 2px 0; padding-bottom: 4px; border-bottom: 1.5px solid var(--line); }
+.rb-group-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; }
+.rb-empty { text-align: center; color: var(--muted); font-weight: 700; padding: 16px 8px; }
+.rb-pin-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.rb-admin-btn { flex: 1 1 140px; min-height: 46px; border-radius: 12px; border: 2px solid var(--line); background: var(--sheet); color: var(--ink); font-size: 13.5px; font-weight: 800; padding: 6px 10px; }
+.rb-admin-btn.danger { color: var(--bad); border-color: var(--bad); }
+.rb-reveal-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 2px; }
+.rb-reveal-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 22px; line-height: 1.25; margin: 8px 0 2px; word-break: keep-all; }
+.rb-reveal-meta { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; margin: 10px 0 0; }
+.rb-reveal-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.rb-reveal-label { font-size: 13px; font-weight: 800; color: var(--muted); min-width: 70px; }
+.rb-date-input { flex: 1 1 150px; min-height: 46px; border: 2px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); padding: 6px 10px; font-size: 14.5px; font-weight: 700; }
+.rb-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 190; }
+.rb-confetti .dot { position: absolute; width: 10px; height: 10px; border-radius: 3px; animation: rbFall 1.1s ease-out forwards; }
+@keyframes rbFall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(360deg); opacity: 0; }
+}
+@media (prefers-color-scheme: dark) {
+  .rb-cell.opened.t1 { background: rgba(255, 107, 92, .2); border-color: #FF6B5C; }
+  .rb-cell.opened.t2 { background: rgba(255, 170, 76, .2); border-color: #FFAA4C; }
+  .rb-cell.opened.t3 { background: rgba(75, 214, 168, .18); border-color: #4BD6A8; }
+  .rb-cell.opened.t4 { background: rgba(121, 175, 255, .18); border-color: #79AFFF; }
+}
+
 </style>
 </head>
 <body>
@@ -1653,6 +1718,12 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   <!-- ================= 룰렛·보관함 ================= -->
   <section class="panel" data-panel="roulette" id="panel-roulette" hidden>
     <div class="back-row"><button type="button" class="back-btn" id="backRouletteBtn">← 오늘 신문</button></div>
+    <div class="rb-subtabs" role="tablist" aria-label="룰렛·보관함 메뉴">
+      <button type="button" class="rb-subtab active" data-rbtab="mine" role="tab" aria-selected="true">🎡 내 룰렛·보관함</button>
+      <button type="button" class="rb-subtab" data-rbtab="board" role="tab" aria-selected="false">🎁 문제집 뽑기판</button>
+      <button type="button" class="rb-subtab" data-rbtab="shared" role="tab" aria-selected="false">🤝 우리 보관함</button>
+    </div>
+    <div class="rb-pane" data-rbpane="mine">
     <h2 class="panel-title" id="rouletteIssueTitle">룰렛</h2>
     <p class="panel-sub">신문 문제를 다 풀면 그 호의 룰렛을 한 번 돌릴 수 있어요! (호수는 위에서 바꿔요)</p>
 
@@ -1692,6 +1763,57 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       <div style="padding:9px 10px;border-radius:10px;background:var(--sheet);border:1.5px solid var(--line);font-size:12.5px;color:var(--ink);font-weight:700;word-break:break-all;user-select:text;-webkit-user-select:text;">https://limmj119.github.io/sp-7k4m2x9q/s/</div>
       <a href="https://limmj119.github.io/sp-7k4m2x9q/s/" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:800;text-decoration:none;">열기 · 길게 눌러 주소 복사</a>
     </div>
+
+    <!-- 원하는 보상 건의 -->
+    <section class="sp-card sp-wish-card" aria-labelledby="spWishTitle">
+      <h3 class="sp-card-title" id="spWishTitle">💡 원하는 보상 건의하기</h3>
+      <p class="sp-card-sub">생각날 때마다 적어 둬요. 받고 싶은 보상을 자유롭게 적어 봐요!</p>
+      <div class="sp-wish-form">
+        <label for="spWishInput" class="sr-only">원하는 보상</label>
+        <input type="text" id="spWishInput" class="sp-wish-input" maxlength="80" placeholder="예: 스티커 1장, 포켓몬 카드, 편의점 간식..." autocomplete="off">
+        <button type="button" class="sp-btn sp-btn-primary" id="spWishSave">건의 저장하기</button>
+      </div>
+      <div class="sp-wish-head"><span>지금까지 적은 보상</span><span id="spWishCount">0개</span></div>
+      <ul class="sp-wish-list" id="spWishList"></ul>
+      <p class="sp-lock-note">🔐 건의한 보상 삭제는 부모님 확인(비밀번호)이 필요해요</p>
+    </section>
+    </div>
+
+    <div class="rb-pane" data-rbpane="board" hidden>
+      <h2 class="panel-title">🎁 문제집 뽑기판</h2>
+      <p class="panel-sub">문제집을 다 풀면 20칸 중 한 칸을 열어요! 뽑은 상품은 '우리 보관함'에도 함께 담겨요.</p>
+      <div class="card" style="padding: 12px;">
+        <div class="rb-board-head">
+          <span class="rb-progress" id="rbProgress">0 / 20 열림</span>
+          <span class="rb-group-count" id="rbBoardSub"></span>
+        </div>
+        <div class="rb-meter"><div class="rb-meter-fill" id="rbMeterFill"></div></div>
+        <div class="rb-pick-row">
+          <span class="rb-pick-label">지금 뽑을 사람</span>
+          <div class="rb-pick-row" id="rbPicker" style="margin: 0;"></div>
+        </div>
+        <div class="rb-grid" id="rbGrid"></div>
+        <div class="rb-legend" aria-hidden="true">
+          <span>1등 2칸</span><span>2등 4칸</span><span>3등 6칸</span><span>4등 8칸</span>
+        </div>
+      </div>
+      <div class="rb-pin-row">
+        <button type="button" class="rb-admin-btn danger" id="rbShuffleBtn">🔀 새 판으로 섞기 (엄마 확인)</button>
+      </div>
+    </div>
+
+    <div class="rb-pane rb-shared" data-rbpane="shared" hidden>
+      <h2 class="panel-title">🤝 우리 보관함</h2>
+      <p class="panel-sub">S·J 두 사람의 룰렛 당첨과 뽑기판 당첨을 한곳에서 같이 봐요.</p>
+      <div id="rbSharedSummary" class="box-summary"></div>
+      <div class="filter-row" id="rbSharedFilter" role="group" aria-label="우리 보관함 필터">
+        <button type="button" class="chip" data-sfilter="all">전체</button>
+        <button type="button" class="chip" data-sfilter="unused">미사용</button>
+        <button type="button" class="chip" data-sfilter="board">뽑기판</button>
+        <button type="button" class="chip" data-sfilter="roulette">룰렛</button>
+      </div>
+      <div id="rbSharedList" class="box-list"></div>
+    </div>
   </section>
 
   <!-- ================= 단원평가 ================= -->
@@ -1727,6 +1849,36 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 뽑기판 칸 확인 시트 -->
+<div class="sheet-backdrop rb-reveal-backdrop" id="rbRevealBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rbRvTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="rbRvTitle">보상 내용</h2>
+      <button type="button" class="sheet-close" id="rbRvX" aria-label="닫기">✕</button>
+    </div>
+    <div class="rb-reveal-head"><span class="tier-badge t4" id="rbRvTier">1등</span><span class="rb-group-count" id="rbRvSub"></span></div>
+    <div class="rb-reveal-meta">
+      <div class="rb-reveal-row">
+        <span class="rb-reveal-label">누가 뽑았나</span>
+        <div class="rb-pick-row" id="rbRvWho" style="margin: 0;"></div>
+      </div>
+      <div class="rb-reveal-row">
+        <span class="rb-reveal-label">뽑은 날짜</span>
+        <input type="date" id="rbRvDate" class="rb-date-input">
+      </div>
+      <div class="rb-reveal-row">
+        <button type="button" class="use-btn" id="rbRvUse" aria-pressed="false" style="flex: 1 1 100%;">사용 완료로 바꾸기</button>
+      </div>
+      <button type="button" class="admin-link" id="rbRvEdit" style="min-height: 44px;">✏️ 뽑은 사람·날짜 수정 (엄마 확인)</button>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-primary" id="rbRvClose">확인!</button>
+    </div>
+  </div>
+</div>
+
+<div class="rb-confetti" id="rbConfetti" aria-hidden="true"></div>
 
 <!-- 엄마 비밀번호 확인·설정 시트 (부모 확인) -->
 <div class="sheet-backdrop" id="pinBackdrop" hidden>
@@ -2508,6 +2660,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     var idx = PRIZES.indexOf(prize);
     var record = { tier: prize.tier, label: prize.label, short: prize.short, idx: idx, at: new Date().toISOString() };
     lsSet("spin:" + issue.id, JSON.stringify(record));
+    rbMirrorSpin(issue.id, record);
     spinning = true;
     var rotor = document.getElementById("wheelRotor");
     var card = document.getElementById("wheelCard");
@@ -2870,6 +3023,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       lsDel("spin:" + issue.id);
       lsDel("use:roulette-" + issue.id);
       lsDel("usedat:roulette-" + issue.id);
+      rbRemoveSpin(issue.id);
       syncWheelToIssue();
       updateSummary();
       renderBox();
@@ -3978,9 +4132,11 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
         }
       } catch (e) {}
     });
+    rbAddOwnBoardItems(items);
     items.forEach(function (it) {
       it.used = lsGet("use:" + it.id) === "1";
       it.usedAt = lsGet("usedat:" + it.id) || "";
+      rbLinkOwnItemState(it);
     });
     items.sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
@@ -3991,6 +4147,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   }
 
   function renderBox() {
+    rbRenderBoard();
+    rbRenderShared();
     var all = collectBoxItems();
     var unused = all.filter(function (it) { return !it.used; }).length;
     var used = all.length - unused;
@@ -4041,27 +4199,29 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   }
 
   function toggleUsed(itemId) {
-    if (lsGet("use:" + itemId) === "1") {
+    var item = null;
+    collectBoxItems().forEach(function (it) { if (it.id === itemId) item = it; });
+    var curUsed = item ? !!item.used : (lsGet("use:" + itemId) === "1");
+    if (curUsed) {
       /* 사용 완료 → 미사용(사용 취소)은 엄마 비밀번호 확인 후에만 되돌려요 */
-      var item = null;
-      collectBoxItems().forEach(function (it) { if (it.id === itemId) item = it; });
       var nm = item && item.label ? ("‘" + item.label + "’") : "이 상품";
       requireParent(function () {
-        if (lsGet("use:" + itemId) === "1") {
-          lsDel("use:" + itemId);
-          lsDel("usedat:" + itemId);
-          showToast("미사용으로 되돌렸어요");
-        }
+        rbSetOwnUsed(itemId, item, false, "");
+        lsDel("use:" + itemId);
+        lsDel("usedat:" + itemId);
+        showToast("미사용으로 되돌렸어요");
         renderBox();
-        updateTabBoxCount();
+        rbAfterBoxChange();
       }, nm + " 상품을 '미사용'으로 되돌리려면 엄마 비밀번호를 확인해 주세요. 사용 완료 기록이 지워지고 다시 미사용 상품이 돼요.");
       return;
     }
+    var today = todayISO();
+    rbSetOwnUsed(itemId, item, true, today);
     lsSet("use:" + itemId, "1");
-    lsSet("usedat:" + itemId, todayISO());
+    lsSet("usedat:" + itemId, today);
     showToast("사용 완료! 오늘 날짜로 기록했어요");
     renderBox();
-    updateTabBoxCount();
+    rbAfterBoxChange();
   }
 
   document.getElementById("boxList").addEventListener("click", function (e) {
@@ -4127,6 +4287,699 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   document.getElementById("addBackdrop").addEventListener("click", function (e) {
     if (e.target === this) closeAddSheet();
   });
+
+  /* ================= 통합 뽑기판·공유 보관함 (rb_* 공용 키) =================
+     문제집 뽑기판과 같은 localStorage 키(rb_slot_1~20, rb_open_1~20, rb_rl_j_*, rb_rl_s_*)를
+     그대로 써서 J·S·문제집 뽑기판·공개 웹앱이 같은 기록을 본다.
+     비공개 미니앱에서는 rb_* 가 접두사 없는 원래 키이고,
+     공개 웹앱 빌드에서는 RB_PREFIX = NS 로 바뀌어 시트 동기화를 탄다. */
+  var RB_PREFIX = NS;
+  function rbPushHook(k, v) { if (window.StudyPlaySync) window.StudyPlaySync.push(k, v); }
+  var RB_MY_CODE = "s";
+  var RB_MY_NAME = "S";
+  var RB_KID_NAMES = ["S", "J"];
+  var RB_DEFAULT_SLOTS = [
+    { t: 1, text: "게임·유튜브 +30분 (10시 이전까지 사용가능)" },
+    { t: 1, text: "다이소 원하는 물건 1개 (2천원 이내/합산가능)" },
+    { t: 2, text: "게임·유튜브 +15분 (10시 이전까지 사용가능)" },
+    { t: 2, text: "문제집 1권 패스권" },
+    { t: 2, text: "다이소 원하는 물건 1개 (1천원 이내/합산가능)" },
+    { t: 2, text: "아이스크림 할인점 이용권 (1천원 이내/합산가능)" },
+    { t: 3, text: "숙제시간 미루기 +10분 (원할 때 가능)" },
+    { t: 3, text: "정리(입은 옷·먹은 그릇) 1회 면제" },
+    { t: 3, text: "잠자리 +10분 (원할 때 사용가능)" },
+    { t: 3, text: "반찬 주문권" },
+    { t: 3, text: "500원" },
+    { t: 3, text: "500원" },
+    { t: 4, text: "원하는 간식 먹기" },
+    { t: 4, text: "잠자리 +5분 (원할 때 사용가능)" },
+    { t: 4, text: "숙제시간 미루기 +5분 (원할 때 사용가능)" },
+    { t: 4, text: "300원" },
+    { t: 4, text: "300원" },
+    { t: 4, text: "200원" },
+    { t: 4, text: "200원" },
+    { t: 4, text: "잠자리 +5분 (원할 때 사용가능)" }
+  ];
+  var RB_TIER_LABEL = { 1: "1등 대박", 2: "2등 꿀잼", 3: "3등 좋아요", 4: "4등 귀염" };
+  var rbSubTab = ssGet("rbSubTab") || "mine";
+  if (["mine", "board", "shared"].indexOf(rbSubTab) === -1) rbSubTab = "mine";
+  var rbActiveDrawer = ssGet("rbDrawer") || RB_MY_NAME;
+  var rbSharedFilter = ssGet("rbSharedFilter") || "all";
+  if (["all", "unused", "board", "roulette"].indexOf(rbSharedFilter) === -1) rbSharedFilter = "all";
+  var rbRevealSlot = 0;
+  var rbRevealUnlocked = false;
+  var rbBound = false;
+
+  function rbRaw(k) { try { return localStorage.getItem(RB_PREFIX + k); } catch (e) { return null; } }
+  function rbStore(k, v) {
+    var s = String(v);
+    try { localStorage.setItem(RB_PREFIX + k, s); } catch (e) {}
+    try { rbPushHook(k, s); } catch (e) {}
+  }
+  function rbRemove(k) {
+    try { localStorage.removeItem(RB_PREFIX + k); } catch (e) {}
+    try { rbPushHook(k, null); } catch (e) {}
+  }
+  function rbParse(raw) { if (!raw) return null; try { return JSON.parse(raw); } catch (e) { return { date: raw }; } }
+  function rbShortDate(iso) {
+    var s = String(iso || "");
+    if (s.indexOf("-") >= 0) {
+      var p = s.split("-");
+      if (p.length === 3) return parseInt(p[1], 10) + "/" + parseInt(p[2], 10);
+    }
+    return s;
+  }
+  function rbKids() {
+    var raw = rbRaw("rb_kids");
+    if (raw) {
+      try {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr) && arr.length === 2 && arr[0] && arr[1]) return arr;
+      } catch (e) {}
+    }
+    return RB_KID_NAMES.slice();
+  }
+  function rbIsMe(who) {
+    var w = String(who || "");
+    if (!w) return false;
+    if (w === RB_MY_NAME) return true;
+    if (RB_MY_CODE === "j" && (w === "J" || w === "j")) return true;
+    if (RB_MY_CODE === "s" && (w === "S" || w === "s")) return true;
+    return false;
+  }
+  function rbWhoLabel(who) {
+    var w = String(who || "");
+    if (w === "J" || w === "j") return RB_KID_NAMES[1];
+    if (w === "S" || w === "s") return RB_KID_NAMES[0];
+    return w;
+  }
+  function rbSlotKey(i) { return "rb_slot_" + i; }
+  function rbOpenKey(i) { return "rb_open_" + i; }
+  function rbReadSlot(i) {
+    var o = rbParse(rbRaw(rbSlotKey(i)));
+    if (o && o.text) {
+      var t = parseInt(o.t, 10);
+      return { t: (t >= 1 && t <= 4) ? t : 4, text: String(o.text) };
+    }
+    return RB_DEFAULT_SLOTS[i - 1];
+  }
+  function rbReadOpen(i) {
+    var o = rbParse(rbRaw(rbOpenKey(i)));
+    if (!o || (!o.date && !o.who)) return null;
+    return { date: o.date || "", who: o.who || "", used: !!o.used, usedDate: o.usedDate || "", updatedAt: o.updatedAt || "" };
+  }
+  function rbWriteOpen(i, meta) {
+    rbStore(rbOpenKey(i), JSON.stringify({
+      date: meta.date || todayISO(), who: meta.who || "", used: !!meta.used,
+      usedDate: meta.usedDate || "", updatedAt: new Date().toISOString()
+    }));
+  }
+  function rbReadRl(key) {
+    var o = rbParse(rbRaw(key));
+    if (!o || !o.text) return null;
+    var m = /^rb_rl_([A-Za-z]+)_(\d{4}-\d{2}-\d{2})$/.exec(key);
+    var t = parseInt(o.t, 10);
+    return {
+      key: key, code: m ? m[1] : "", who: o.who || "", date: (m && m[2]) || o.date || "",
+      t: (t >= 1 && t <= 4) ? t : 4, text: String(o.text), used: !!o.used,
+      usedDate: o.usedDate || "", updatedAt: o.updatedAt || ""
+    };
+  }
+  function rbWriteRl(r) {
+    rbStore(r.key, JSON.stringify({
+      who: r.who, date: r.date, t: r.t, text: r.text, used: !!r.used,
+      usedDate: r.usedDate || "", updatedAt: new Date().toISOString()
+    }));
+  }
+  function rbListRl() {
+    var out = [];
+    var pre = RB_PREFIX + "rb_rl_";
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var full = localStorage.key(i);
+        if (!full || full.indexOf(pre) !== 0) continue;
+        var r = rbReadRl(full.slice(RB_PREFIX.length));
+        if (r) out.push(r);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function rbMirrorSpin(issueId, rec) {
+    var key = "rb_rl_" + RB_MY_CODE + "_" + issueId;
+    var cur = rbReadRl(key);
+    var t = rec && rec.tier ? parseInt(rec.tier, 10) : 4;
+    rbWriteRl({
+      key: key, who: RB_MY_NAME, date: issueId, t: (t >= 1 && t <= 4) ? t : 4,
+      text: (rec && rec.label) || "", used: cur ? !!cur.used : false, usedDate: cur ? (cur.usedDate || "") : ""
+    });
+  }
+  function rbRemoveSpin(issueId) { rbRemove("rb_rl_" + RB_MY_CODE + "_" + issueId); }
+
+  function rbSetOwnUsed(itemId, item, used, usedDate) {
+    if (!item) return;
+    if (item.source === "roulette") {
+      var key = "rb_rl_" + RB_MY_CODE + "_" + item.date;
+      var r = rbReadRl(key);
+      if (!r) r = { key: key, code: RB_MY_CODE, who: RB_MY_NAME, date: item.date, t: item.tier, text: item.label, used: false, usedDate: "" };
+      r.used = !!used;
+      r.usedDate = used ? (usedDate || todayISO()) : "";
+      rbWriteRl(r);
+      return;
+    }
+    if (item.rbSlot) {
+      var m = rbReadOpen(item.rbSlot);
+      if (m) {
+        m.used = !!used;
+        m.usedDate = used ? (usedDate || todayISO()) : "";
+        rbWriteOpen(item.rbSlot, m);
+      }
+    }
+  }
+  function rbAddOwnBoardItems(items) {
+    var mySeeds = RB_SEEDS || [];
+    for (var i = 1; i <= 20; i++) {
+      var m = rbReadOpen(i);
+      if (!m || !rbIsMe(m.who)) continue;
+      var dup = false;
+      for (var s = 0; s < mySeeds.length; s++) {
+        if (mySeeds[s].slot === i && mySeeds[s].date === m.date) { dup = true; break; }
+      }
+      if (dup) continue;
+      var slot = rbReadSlot(i);
+      items.push({
+        id: "rbopen-" + i, rbSlot: i, source: "board", date: m.date, tier: slot.t,
+        label: slot.text, title: "뽑기판 " + i + "번 칸", sortKey: m.date + "|rbopen-" + i
+      });
+    }
+  }
+  function rbLinkOwnItemState(it) {
+    if (it.source === "roulette") {
+      var rl = rbReadRl("rb_rl_" + RB_MY_CODE + "_" + it.date);
+      if (rl) { it.used = !!rl.used; it.usedAt = rl.usedDate || ""; }
+      return;
+    }
+    if (it.source === "board") {
+      var slotIdx = it.rbSlot || 0;
+      if (!slotIdx) {
+        for (var s = 0; s < (RB_SEEDS || []).length; s++) {
+          if (RB_SEEDS[s].id === it.id) { slotIdx = RB_SEEDS[s].slot; break; }
+        }
+      }
+      if (slotIdx) {
+        var op = rbReadOpen(slotIdx);
+        if (op && (it.rbSlot || (op.date === it.date && rbIsMe(op.who)))) {
+          it.used = !!op.used;
+          it.usedAt = op.usedDate || "";
+          if (!it.rbSlot) it.rbSlot = slotIdx;
+        }
+      }
+    }
+  }
+  function rbAfterBoxChange() {
+    rbUpdateTabCount();
+    rbRenderBoard();
+    rbRenderShared();
+  }
+  function rbUpdateTabCount() {
+    var countEl = document.getElementById("tabBoxCount");
+    if (!countEl) return;
+    var unused = collectBoxItems().filter(function (it) { return !it.used; }).length;
+    if (unused > 0) { countEl.textContent = String(unused); countEl.hidden = false; }
+    else { countEl.hidden = true; }
+  }
+
+  function rbCollectSharedItems() {
+    var items = [];
+    for (var i = 1; i <= 20; i++) {
+      var m = rbReadOpen(i);
+      if (!m) continue;
+      var s = rbReadSlot(i);
+      items.push({
+        source: "board", slot: i, tier: s.t, label: s.text, who: m.who, date: m.date,
+        used: !!m.used, usedAt: m.usedDate || "", key: rbOpenKey(i),
+        sortKey: m.date + "|b" + (i < 10 ? "0" : "") + i
+      });
+    }
+    rbListRl().forEach(function (r) {
+      items.push({
+        source: "roulette", slot: 0, tier: r.t, label: r.text, who: r.who, date: r.date,
+        used: !!r.used, usedAt: r.usedDate || "", key: r.key, sortKey: r.date + "|z" + r.key
+      });
+    });
+    items.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      if (a.sortKey !== b.sortKey) return a.sortKey < b.sortKey ? 1 : -1;
+      return 0;
+    });
+    return items;
+  }
+  function rbRenderShared() {
+    var sumEl = document.getElementById("rbSharedSummary");
+    var listEl = document.getElementById("rbSharedList");
+    if (!sumEl || !listEl) return;
+    var items = rbCollectSharedItems();
+    var unused = items.filter(function (it) { return !it.used; }).length;
+    var boardN = items.filter(function (it) { return it.source === "board"; }).length;
+    var rlN = items.filter(function (it) { return it.source === "roulette"; }).length;
+    sumEl.innerHTML = '<span class="bs-big">🎁 쓸 수 있는 상품 <b>' + unused + '</b>개</span>' +
+      '<span class="bs-sub">전체 ' + items.length + '개 · 뽑기판 ' + boardN + ' · 룰렛 ' + rlN + '</span>';
+    var btns = document.querySelectorAll("#rbSharedFilter .chip");
+    for (var k = 0; k < btns.length; k++) btns[k].classList.toggle("active", btns[k].getAttribute("data-sfilter") === rbSharedFilter);
+    var shown = items.filter(function (it) {
+      if (rbSharedFilter === "unused") return !it.used;
+      if (rbSharedFilter === "board") return it.source === "board";
+      if (rbSharedFilter === "roulette") return it.source === "roulette";
+      return true;
+    });
+    if (!shown.length) {
+      var emptyTxt = rbSharedFilter === "unused" ? "쓸 수 있는 상품이 없어요." :
+        (rbSharedFilter === "roulette" ? "아직 룰렛 당첨 상품이 없어요." :
+          (rbSharedFilter === "board" ? "아직 뽑기판에서 연 칸이 없어요." : "아직 담긴 상품이 없어요."));
+      listEl.innerHTML = '<p class="rb-empty">' + emptyTxt + '</p>';
+      return;
+    }
+    var order = rbKids();
+    var groups = [];
+    order.forEach(function (name) {
+      var g = shown.filter(function (x) { return rbWhoLabel(x.who) === name; });
+      if (g.length) groups.push({ label: name, items: g });
+    });
+    var rest = shown.filter(function (x) { return order.indexOf(rbWhoLabel(x.who)) === -1; });
+    if (rest.length) groups.push({ label: "기타", items: rest });
+    var h = "";
+    groups.forEach(function (g) {
+      var un = g.items.filter(function (x) { return !x.used; }).length;
+      h += '<div class="rb-group-head"><span class="rb-group-name">' + esc(g.label) + '</span>' +
+        '<span class="rb-group-count">' + g.items.length + '개 · 미사용 ' + un + '</span></div>';
+      g.items.forEach(function (it) {
+        var who = rbWhoLabel(it.who);
+        var stateTxt = it.used ? ("사용 완료" + (it.usedAt ? " · " + dotDate(it.usedAt) + " 사용" : "")) : "미사용";
+        h += '<div class="box-item' + (it.used ? " is-used" : "") + '" style="margin-top: 8px;">' +
+          '<div class="bi-top">' +
+            '<span class="src-badge ' + it.source + '">' + (it.source === "roulette" ? "룰렛" : "뽑기판") + '</span>' +
+            '<span class="tier-badge t' + it.tier + '">' + it.tier + '등</span>' +
+            (who ? '<span class="rb-who">' + esc(who) + '</span>' : '') +
+            '<span class="bi-label">' + esc(it.label) + '</span>' +
+          '</div>' +
+          '<div class="bi-meta">' + dotDate(it.date) + ' · ' + (it.source === "board" ? ("뽑기판 " + it.slot + "번 칸") : "룰렛 당첨") + '</div>' +
+          '<div class="bi-bottom">' +
+            '<span class="bi-state' + (it.used ? " used" : "") + '">' + stateTxt + '</span>' +
+            '<button type="button" class="use-btn" data-shared-key="' + esc(it.key) + '" data-shared-used="' + (it.used ? "1" : "0") + '" aria-pressed="' + (it.used ? "true" : "false") + '">' +
+              (it.used ? "미사용으로 되돌리기" : "사용 완료로 바꾸기") + '</button>' +
+          '</div>' +
+        '</div>';
+      });
+    });
+    listEl.innerHTML = h;
+  }
+  function rbMirrorSharedToOwn(key, rec) {
+    if (!rbIsMe(rec.who)) return;
+    if (key.indexOf("rb_open_") === 0) {
+      var i = parseInt(key.slice(8), 10);
+      (RB_SEEDS || []).forEach(function (s) {
+        if (s.slot === i && s.date === rec.date) {
+          if (rec.used) { lsSet("use:" + s.id, "1"); lsSet("usedat:" + s.id, rec.usedDate || todayISO()); }
+          else { lsDel("use:" + s.id); lsDel("usedat:" + s.id); }
+        }
+      });
+      return;
+    }
+    var m = /^rb_rl_([A-Za-z]+)_(\d{4}-\d{2}-\d{2})$/.exec(key);
+    if (m && m[1] === RB_MY_CODE) {
+      var id = "roulette-" + m[2];
+      if (rec.used) { lsSet("use:" + id, "1"); lsSet("usedat:" + id, rec.usedDate || todayISO()); }
+      else { lsDel("use:" + id); lsDel("usedat:" + id); }
+    }
+  }
+  function rbSetSharedUsed(key, used) {
+    var today = todayISO();
+    if (key.indexOf("rb_open_") === 0) {
+      var i = parseInt(key.slice(8), 10);
+      var m = rbReadOpen(i);
+      if (!m) return;
+      m.used = !!used;
+      m.usedDate = used ? today : "";
+      rbWriteOpen(i, m);
+      rbMirrorSharedToOwn(key, m);
+      return;
+    }
+    var r = rbReadRl(key);
+    if (!r) return;
+    r.used = !!used;
+    r.usedDate = used ? today : "";
+    rbWriteRl(r);
+    rbMirrorSharedToOwn(key, r);
+  }
+  function rbToggleShared(key, used) {
+    if (used) {
+      var item = null;
+      rbCollectSharedItems().forEach(function (it) { if (it.key === key) item = it; });
+      var nm = item && item.label ? ("‘" + item.label + "’") : "이 상품";
+      requireParent(function () {
+        rbSetSharedUsed(key, false);
+        showToast("미사용으로 되돌렸어요");
+        renderBox();
+      }, nm + " 상품을 '미사용'으로 되돌리려면 엄마 비밀번호를 확인해 주세요. 사용 완료 기록이 지워지고 다시 미사용 상품이 돼요.");
+      return;
+    }
+    rbSetSharedUsed(key, true);
+    showToast("사용 완료! 오늘 날짜로 기록했어요");
+    renderBox();
+  }
+
+  function rbRenderBoard() {
+    var grid = document.getElementById("rbGrid");
+    if (!grid) return;
+    var kids = rbKids();
+    if (kids.indexOf(rbActiveDrawer) === -1) rbActiveDrawer = rbIsMe(kids[0]) ? kids[0] : RB_MY_NAME;
+    var picker = document.getElementById("rbPicker");
+    if (picker) {
+      picker.innerHTML = kids.map(function (name) {
+        return '<button type="button" class="rb-pick-btn' + (rbActiveDrawer === name ? " active" : "") + '" data-rbpick="' + esc(name) + '">' + esc(name) + '</button>';
+      }).join("");
+    }
+    var opened = 0, unused = 0;
+    grid.innerHTML = "";
+    for (var i = 1; i <= 20; i++) {
+      var slot = rbReadSlot(i);
+      var m = rbReadOpen(i);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rb-cell" + (m ? (" opened t" + slot.t + (m.used ? " is-used" : "")) : "");
+      btn.setAttribute("data-rbslot", String(i));
+      if (m) {
+        opened++;
+        if (!m.used) unused++;
+        btn.setAttribute("aria-label", i + "번 열림: " + slot.text + " · " + rbWhoLabel(m.who) + " · " + (m.used ? "사용 완료" : "미사용"));
+        btn.innerHTML = '<div class="rb-cell-top"><span class="rb-badge">' + slot.t + '등</span>' +
+          (m.who ? '<span class="rb-who">' + esc(rbWhoLabel(m.who)) + '</span>' : '') + '</div>' +
+          '<div class="rb-reward">' + esc(slot.text) + '</div>' +
+          '<div class="rb-meta' + (m.used ? " used-tag" : "") + '">' + esc(rbShortDate(m.date)) + (m.used ? " · 사용✓" : " · 미사용") + '</div>';
+      } else {
+        btn.setAttribute("aria-label", i + "번 칸 열기");
+        btn.innerHTML = '<div class="rb-cell-num">' + i + '</div><div class="rb-cell-hint">콕!</div>';
+      }
+      grid.appendChild(btn);
+    }
+    var p = document.getElementById("rbProgress");
+    if (p) p.textContent = opened + " / 20 열림";
+    var sub = document.getElementById("rbBoardSub");
+    if (sub) sub.textContent = "미사용 " + unused + "개";
+    var fill = document.getElementById("rbMeterFill");
+    if (fill) fill.style.width = (opened * 5) + "%";
+  }
+
+  function rbBurstConfetti(tier) {
+    var layer = document.getElementById("rbConfetti");
+    if (!layer) return;
+    var main = { 1: "#D63A2F", 2: "#E67E22", 3: "#1E8E6E", 4: "#3B6FB6" }[tier] || "#D63A2F";
+    var colors = [main, "#FFD166", "#FF6B6B", "#4ECDC4", "#FFFFFF"];
+    for (var i = 0; i < 26; i++) {
+      var dot = document.createElement("div");
+      dot.className = "dot";
+      dot.style.left = "50%";
+      dot.style.top = "45%";
+      dot.style.background = colors[i % colors.length];
+      var angle = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.4;
+      var dist = 90 + Math.random() * 140;
+      dot.style.setProperty("--dx", (Math.cos(angle) * dist).toFixed(1) + "px");
+      dot.style.setProperty("--dy", (Math.sin(angle) * dist + 100).toFixed(1) + "px");
+      layer.appendChild(dot);
+      (function (d) { setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1150); })(dot);
+    }
+  }
+  function rbRenderReveal() {
+    var i = rbRevealSlot;
+    if (!i) return;
+    var m = rbReadOpen(i);
+    if (!m) return;
+    var slot = rbReadSlot(i);
+    var tierEl = document.getElementById("rbRvTier");
+    tierEl.className = "tier-badge t" + slot.t;
+    tierEl.textContent = slot.t + "등 · " + (RB_TIER_LABEL[slot.t] || "");
+    document.getElementById("rbRvTitle").textContent = slot.text;
+    document.getElementById("rbRvSub").textContent = i + "번 칸 · " + rbShortDate(m.date) + " 뽑음 · " + (m.used ? "사용 완료" : "미사용");
+    var kids = rbKids();
+    var curWho = rbWhoLabel(m.who);
+    var whoWrap = document.getElementById("rbRvWho");
+    whoWrap.innerHTML = kids.map(function (name) {
+      return '<button type="button" class="rb-pick-btn' + (curWho === name ? " active" : "") + '" data-rvwho="' + esc(name) + '"' + (rbRevealUnlocked ? "" : " disabled") + '>' + esc(name) + '</button>';
+    }).join("");
+    var dateEl = document.getElementById("rbRvDate");
+    dateEl.value = /^\d{4}-\d{2}-\d{2}$/.test(m.date) ? m.date : todayISO();
+    dateEl.disabled = !rbRevealUnlocked;
+    var toggle = document.getElementById("rbRvUse");
+    toggle.className = "use-btn";
+    toggle.setAttribute("aria-pressed", m.used ? "true" : "false");
+    toggle.textContent = m.used ? "미사용으로 되돌리기" : "사용 완료로 바꾸기";
+    var editBtn = document.getElementById("rbRvEdit");
+    if (editBtn) editBtn.hidden = rbRevealUnlocked;
+  }
+  function rbOpenReveal(i, fresh) {
+    var m = rbReadOpen(i);
+    if (!m) return;
+    rbRevealSlot = i;
+    rbRevealUnlocked = !!fresh;
+    rbRenderReveal();
+    var bd = document.getElementById("rbRevealBackdrop");
+    if (bd) bd.hidden = false;
+    document.body.classList.add("no-scroll");
+    if (fresh) rbBurstConfetti(rbReadSlot(i).t);
+  }
+  function rbCloseReveal() {
+    var bd = document.getElementById("rbRevealBackdrop");
+    if (bd) bd.hidden = true;
+    document.body.classList.remove("no-scroll");
+    rbRevealSlot = 0;
+    rbRevealUnlocked = false;
+    rbRenderBoard();
+    rbRenderShared();
+  }
+  function rbShuffleWithPin() {
+    requireParent(function () {
+      var pool = [];
+      for (var i = 1; i <= 20; i++) pool.push(rbReadSlot(i));
+      for (var a = pool.length - 1; a > 0; a--) {
+        var j = Math.floor(Math.random() * (a + 1));
+        var tmp = pool[a]; pool[a] = pool[j]; pool[j] = tmp;
+      }
+      for (var k = 1; k <= 20; k++) {
+        rbStore(rbSlotKey(k), JSON.stringify({ t: pool[k - 1].t, text: pool[k - 1].text, updatedAt: new Date().toISOString() }));
+        rbRemove(rbOpenKey(k));
+      }
+      showToast("새 판으로 섞었어요!");
+      renderBox();
+    }, "열어 둔 20칸 기록을 지우고 보상 위치를 다시 섞을까요? 보상 내용과 룰렛 당첨 상품은 그대로 남아요.");
+  }
+  function rbSetSubTab(tab) {
+    if (["mine", "board", "shared"].indexOf(tab) === -1) tab = "mine";
+    rbSubTab = tab;
+    ssSet("rbSubTab", tab);
+    var tabs = document.querySelectorAll(".rb-subtab");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-rbtab") === tab;
+      tabs[i].classList.toggle("active", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    var panes = document.querySelectorAll(".rb-pane");
+    for (var j = 0; j < panes.length; j++) panes[j].hidden = panes[j].getAttribute("data-rbpane") !== tab;
+    if (tab === "board") rbRenderBoard();
+    if (tab === "shared") rbRenderShared();
+  }
+  function rbInit() {
+    if (rbBound) return;
+    rbBound = true;
+    var subnav = document.querySelector(".rb-subtabs");
+    if (subnav) subnav.addEventListener("click", function (e) {
+      var b = e.target.closest(".rb-subtab");
+      if (b) rbSetSubTab(b.getAttribute("data-rbtab"));
+    });
+    var grid = document.getElementById("rbGrid");
+    if (grid) grid.addEventListener("click", function (e) {
+      var cell = e.target.closest(".rb-cell");
+      if (!cell) return;
+      var i = parseInt(cell.getAttribute("data-rbslot"), 10);
+      if (!i) return;
+      if (rbReadOpen(i)) { rbOpenReveal(i, false); return; }
+      var nm = rbReadSlot(i).text;
+      requireParent(function () {
+        if (rbReadOpen(i)) { rbOpenReveal(i, false); return; }
+        rbWriteOpen(i, { date: todayISO(), who: rbActiveDrawer, used: false, usedDate: "" });
+        renderBox();
+        rbOpenReveal(i, true);
+      }, i + "번 칸(" + nm + ")을 열까요? 문제집을 다 풀었으면 엄마 비밀번호를 확인해 주세요. 이 상품은 '우리 보관함'에 담겨요.");
+    });
+    var picker = document.getElementById("rbPicker");
+    if (picker) picker.addEventListener("click", function (e) {
+      var b = e.target.closest(".rb-pick-btn");
+      if (!b) return;
+      rbActiveDrawer = b.getAttribute("data-rbpick");
+      ssSet("rbDrawer", rbActiveDrawer);
+      rbRenderBoard();
+    });
+    var shBtn = document.getElementById("rbShuffleBtn");
+    if (shBtn) shBtn.addEventListener("click", rbShuffleWithPin);
+    var filter = document.getElementById("rbSharedFilter");
+    if (filter) filter.addEventListener("click", function (e) {
+      var c = e.target.closest(".chip");
+      if (!c) return;
+      rbSharedFilter = c.getAttribute("data-sfilter");
+      ssSet("rbSharedFilter", rbSharedFilter);
+      rbRenderShared();
+    });
+    var slist = document.getElementById("rbSharedList");
+    if (slist) slist.addEventListener("click", function (e) {
+      var b = e.target.closest(".use-btn");
+      if (!b) return;
+      rbToggleShared(b.getAttribute("data-shared-key"), b.getAttribute("data-shared-used") === "1");
+    });
+    var rvX = document.getElementById("rbRvX");
+    if (rvX) rvX.addEventListener("click", rbCloseReveal);
+    var rvClose = document.getElementById("rbRvClose");
+    if (rvClose) rvClose.addEventListener("click", rbCloseReveal);
+    var rvBd = document.getElementById("rbRevealBackdrop");
+    if (rvBd) rvBd.addEventListener("click", function (e) { if (e.target === this) rbCloseReveal(); });
+    var rvWho = document.getElementById("rbRvWho");
+    if (rvWho) rvWho.addEventListener("click", function (e) {
+      if (!rbRevealUnlocked || !rbRevealSlot) return;
+      var b = e.target.closest(".rb-pick-btn");
+      if (!b) return;
+      var m = rbReadOpen(rbRevealSlot);
+      if (!m) return;
+      m.who = b.getAttribute("data-rvwho");
+      rbWriteOpen(rbRevealSlot, m);
+      rbRenderReveal();
+      rbRenderBoard();
+      rbRenderShared();
+    });
+    var rvDate = document.getElementById("rbRvDate");
+    if (rvDate) rvDate.addEventListener("change", function () {
+      if (!rbRevealUnlocked || !rbRevealSlot) return;
+      var m = rbReadOpen(rbRevealSlot);
+      if (!m) return;
+      m.date = this.value || todayISO();
+      rbWriteOpen(rbRevealSlot, m);
+      rbRenderReveal();
+      rbRenderBoard();
+      rbRenderShared();
+    });
+    var rvUse = document.getElementById("rbRvUse");
+    if (rvUse) rvUse.addEventListener("click", function () {
+      var i = rbRevealSlot;
+      if (!i) return;
+      var m = rbReadOpen(i);
+      if (!m) return;
+      if (m.used) {
+        requireParent(function () {
+          var mm = rbReadOpen(i);
+          if (!mm) return;
+          mm.used = false; mm.usedDate = "";
+          rbWriteOpen(i, mm);
+          rbMirrorSharedToOwn(rbOpenKey(i), mm);
+          showToast("미사용으로 되돌렸어요");
+          rbRenderReveal();
+          renderBox();
+        }, "‘" + rbReadSlot(i).text + "’ 상품을 '미사용'으로 되돌리려면 엄마 비밀번호를 확인해 주세요.");
+        return;
+      }
+      m.used = true;
+      m.usedDate = todayISO();
+      rbWriteOpen(i, m);
+      rbMirrorSharedToOwn(rbOpenKey(i), m);
+      showToast("사용 완료! 오늘 날짜로 기록했어요");
+      rbRenderReveal();
+      renderBox();
+    });
+    var rvEdit = document.getElementById("rbRvEdit");
+    if (rvEdit) rvEdit.addEventListener("click", function () {
+      if (!rbRevealSlot) return;
+      requireParent(function () {
+        rbRevealUnlocked = true;
+        rbRenderReveal();
+      }, "뽑은 사람과 날짜를 바꾸려면 엄마 비밀번호를 확인해 주세요.");
+    });
+    rbSetSubTab(rbSubTab);
+  }
+
+  /* 원하는 보상 건의함 */
+  function spWishList() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(NS + "sp_wish:") === 0) {
+          try {
+            var o = JSON.parse(localStorage.getItem(k));
+            if (o && o.text) { o._id = k.slice((NS + "sp_wish:").length); out.push(o); }
+          } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    out.sort(function (a, b) { return (a.at || "") < (b.at || "") ? 1 : ((a.at || "") > (b.at || "") ? -1 : 0); });
+    return out;
+  }
+  function spWishDate(at) {
+    var d = at ? new Date(at) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    return pad2(d.getMonth() + 1) + "/" + pad2(d.getDate());
+  }
+  function renderSpWish() {
+    var list = document.getElementById("spWishList");
+    if (!list) return;
+    var items = spWishList();
+    var countEl = document.getElementById("spWishCount");
+    if (countEl) countEl.textContent = items.length + "개";
+    if (!items.length) {
+      list.innerHTML = '<li class="sp-wish-empty">아직 건의한 보상이 없어요. 생각나는 보상을 적어 봐요!</li>';
+      return;
+    }
+    var h = "";
+    items.forEach(function (it) {
+      h += '<li class="sp-wish-item">' +
+           '<div class="sp-wish-main"><span class="sp-wish-text">' + esc(it.text) + '</span><span class="sp-wish-date">' + esc(spWishDate(it.at)) + '</span></div>' +
+           '<button type="button" class="sp-wish-del" data-sp-wish-del="' + esc(it._id) + '">삭제</button>' +
+           '</li>';
+    });
+    list.innerHTML = h;
+  }
+  function spSaveWish() {
+    var input = document.getElementById("spWishInput");
+    if (!input) return;
+    var text = String(input.value || "").replace(/\s+/g, " ").trim();
+    if (!text) { showToast("하고 싶은 보상을 먼저 적어 주세요!"); try { input.focus(); } catch (e) {} return; }
+    var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    lsSet("sp_wish:" + id, JSON.stringify({ id: id, text: text, at: new Date().toISOString() }));
+    input.value = "";
+    renderSpWish();
+    showToast("보상 건의를 저장했어요! 💡");
+  }
+  function spDeleteWishGate(id) {
+    var raw = lsGet("sp_wish:" + id);
+    if (!raw) return;
+    var label = "";
+    try { label = JSON.parse(raw).text || ""; } catch (e) {}
+    requireParent(function () {
+      lsDel("sp_wish:" + id);
+      renderSpWish();
+      showToast("보상 건의를 삭제했어요");
+    }, "보상 건의 '" + label + "'을(를) 삭제할까요? 삭제하려면 엄마 비밀번호가 필요해요.");
+  }
+
+
+  function spWishInit() {
+    renderSpWish();
+    var saveBtn = document.getElementById("spWishSave");
+    if (saveBtn) saveBtn.addEventListener("click", spSaveWish);
+    var wishInput = document.getElementById("spWishInput");
+    if (wishInput) wishInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); spSaveWish(); }
+    });
+    var wishList = document.getElementById("spWishList");
+    if (wishList) wishList.addEventListener("click", function (e) {
+      var del = e.target.closest ? e.target.closest("[data-sp-wish-del]") : null;
+      if (del) spDeleteWishGate(del.getAttribute("data-sp-wish-del"));
+    });
+  }
 
   /* ================= 급식 ================= */
   var LUNCH_MENU = window.LUNCH_MENU || {};
@@ -4802,7 +5655,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     var mastEl = document.querySelector(".mast");
     if (mastEl) mastEl.hidden = view !== "news";
     if (view === "words") { renderWordIssueChips(); renderWordList(); }
-    if (view === "roulette") { renderRouletteIssueTitle(); renderRouletteInfo(); renderBox(); }
+    if (view === "roulette") { renderRouletteIssueTitle(); renderRouletteInfo(); renderBox(); rbSetSubTab(rbSubTab); }
     if (view === "lunch") { renderLunch(); }
     if (view === "unit") { renderUnitBoard(); }
     if (view === "news") { updateSummary(); renderStudyBar(); }
@@ -4916,6 +5769,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (review) { closeReview(); return; }
+    if (!document.getElementById("rbRevealBackdrop").hidden) { rbCloseReveal(); return; }
     if (!document.getElementById("unitPopBackdrop").hidden) { closeUnitPop(); return; }
     if (!document.getElementById("unitScoreBackdrop").hidden) { closeUnitScoreSheet(); return; }
     if (!document.getElementById("nickBackdrop").hidden) { closeNickSheet(); return; }
@@ -4933,6 +5787,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   renderWordList();
   renderLunch();
   renderBox();
+  rbInit();
+  spWishInit();
   renderRouletteIssueTitle();
   syncWheelToIssue();
   renderUnitBoard();
