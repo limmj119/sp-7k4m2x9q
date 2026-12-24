@@ -2125,6 +2125,154 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 .proverb-example { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
 .proverb-example::before { content: "예 · "; font-weight: 800; }
 
+
+/* ---------- 신문 누적 5회 도장판 (nb-*) ---------- */
+.nb-card { background: var(--sheet); border: 2px solid var(--line); border-radius: 18px; padding: 13px 14px 12px; margin: 0 0 12px; box-shadow: var(--shadow); min-width: 0; }
+.nb-card.is-complete { border-color: var(--teal, var(--mint)); }
+.nb-board-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 13px; }
+.nb-board-titlewrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.nb-board-kicker { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; line-height: 1.2; color: var(--ink); }
+.nb-week-pill { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--paper2); color: var(--muted); border: 1.5px solid var(--line); white-space: nowrap; }
+.nb-count { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.nb-count b { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 25px; line-height: 1; color: var(--ink); }
+.nb-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; max-width: 430px; margin: 0 auto 15px; padding: 4px 0 0; }
+.nb-slot {
+  position: relative; aspect-ratio: 1 / 1; min-width: 0; min-height: 44px; padding: 0;
+  border-radius: 50%; border: 2.5px dashed var(--line); background: var(--paper); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  transition: transform .12s ease;
+}
+.nb-slot:active { transform: scale(.94); }
+.nb-slot-no {
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 11px; line-height: 1;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--paper2); border: 1.5px solid var(--line); color: var(--muted); white-space: nowrap;
+}
+.nb-slot-mark { font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(12px, 3.5vw, 17px); line-height: 1.05; white-space: nowrap; letter-spacing: -.02em; }
+.nb-slot-empty, .nb-slot-sub { font-size: 10px; font-weight: 900; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+.nb-slot-empty { font-family: 'Pretendard', sans-serif; color: var(--muted); }
+.nb-slot.is-stamped {
+  border: 3px solid var(--teal, var(--mint));
+  background: var(--teal-soft, var(--mint-soft));
+  color: var(--teal-ink, var(--mint-ink));
+  transform: rotate(-5deg);
+  box-shadow: inset 0 0 0 2px var(--sheet);
+}
+.nb-slot.is-stamped .nb-slot-no { background: var(--sheet); border-color: var(--teal, var(--mint)); color: var(--teal-ink, var(--mint-ink)); }
+.nb-slot.is-next:not(.is-stamped) {
+  border-style: solid; border-color: var(--sun-ink);
+  background: var(--sun-soft); color: var(--ink);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+.nb-slot.is-next .nb-slot-no { background: var(--sun-soft); border-color: var(--sun-ink); color: var(--sun-ink); }
+.nb-next-tag {
+  position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 10px; line-height: 1;
+  padding: 2px 6px; border-radius: 999px;
+  background: var(--sun-ink); border: 1.5px solid var(--sun-ink); color: var(--paper); white-space: nowrap;
+}
+.nb-slot.just-stamped { animation: nbStamp .42s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes nbStamp {
+  0% { transform: scale(2.1) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(.9) rotate(-4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-5deg); opacity: 1; }
+}
+.nb-bar { height: 12px; border-radius: 999px; background: var(--paper2); border: 1.5px solid var(--line); overflow: hidden; }
+.nb-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--teal, var(--mint)); transition: width .35s ease; }
+.nb-status { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 2px 8px; font-size: 13px; font-weight: 800; color: var(--muted); }
+.nb-status b { color: var(--ink); font-size: 15px; }
+.nb-surprise { margin: 0 0 8px; padding: 8px 10px; border-radius: 12px; border: 1.5px dashed var(--line); background: var(--paper); color: var(--muted); font-size: 13px; font-weight: 800; text-align: center; word-break: keep-all; }
+.nb-surprise.is-open { border-style: solid; border-color: var(--teal, var(--mint)); background: var(--teal-soft, var(--mint-soft)); color: var(--teal-ink, var(--mint-ink)); }
+.nb-gift-btn {
+  width: 100%; min-height: 54px; padding: 8px 12px;
+  border-radius: 16px; border: 2px solid var(--ink);
+  background: var(--butter, var(--gold-soft)); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; box-shadow: var(--shadow);
+}
+.nb-gift-btn:active { transform: scale(.98); }
+.nb-gift-btn.is-claimed { background: var(--good-soft); border-color: var(--good); color: var(--good); font-family: 'Pretendard', sans-serif; font-weight: 900; font-size: 15px; box-shadow: none; }
+.nb-btn-ghost { width: 100%; min-height: 46px; margin-top: 8px; padding: 8px 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--sheet); color: var(--ink); font-weight: 800; font-size: 14.5px; }
+.nb-btn-ghost:active { transform: scale(.98); }
+.nb-lock-note { margin: 8px 0 0; font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.nb-hist { margin-top: 10px; padding-top: 4px; border-top: 1.5px dashed var(--line); }
+.nb-hist summary { min-height: 44px; display: flex; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
+.nb-hist-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--ink); }
+.nb-hist-dates { color: var(--muted); font-variant-numeric: tabular-nums; }
+.nb-hist-badge { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--paper2); color: var(--muted); border: 1px solid var(--line); }
+.src-badge.news { background: #6B3FA0; color: #FFFFFF; }
+
+/* 축하 폭죽 팝업 */
+.nb-pop-backdrop { align-items: center; justify-content: center; padding: 18px; z-index: 120; }
+.nb-fw-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.nb-pop {
+  position: relative; z-index: 2; overflow: hidden; width: 100%; max-width: 350px;
+  background: var(--paper); border: 3px solid var(--ink); border-radius: 26px;
+  padding: 22px 16px calc(18px + env(safe-area-inset-bottom));
+  text-align: center; box-shadow: 0 12px 34px rgba(0, 0, 0, .35);
+  animation: nbPopIn .34s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+@keyframes nbPopIn { 0% { transform: scale(.86); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.nb-pop-x {
+  position: absolute; top: 10px; right: 10px; z-index: 4;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--line); background: var(--sheet); color: var(--ink);
+  font-size: 17px; font-weight: 900;
+}
+.nb-pop-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.nb-pop-confetti span {
+  position: absolute; top: -16px; left: var(--x);
+  width: var(--w, 8px); height: var(--h, 12px); border-radius: 2px; background: var(--c, #FFC93C);
+  opacity: 0; animation: nbConfettiFall var(--t) linear var(--d) infinite;
+}
+.nb-pop-confetti span.star { width: auto; height: auto; background: transparent; font-size: var(--s, 14px); line-height: 1; }
+@keyframes nbConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateY(430px) rotate(var(--r)); opacity: 0; }
+}
+.nb-pop-body { position: relative; z-index: 1; }
+.nb-pop-emoji { font-size: 44px; line-height: 1; margin-bottom: 4px; }
+.nb-pop-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 22px; line-height: 1.3; margin: 0 0 6px; color: var(--ink); word-break: keep-all; }
+.nb-pop-sub { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.nb-pop-gift {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 2px auto 12px; padding: 12px 10px; max-width: 260px;
+  border-radius: 18px; border: 3px solid var(--teal, var(--mint));
+  background: linear-gradient(150deg, var(--gold-soft), var(--teal-soft, var(--mint-soft)));
+  box-shadow: inset 0 0 0 3px var(--sheet);
+  transform: rotate(-2deg);
+  animation: nbGiftPop .55s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.nb-pop-gift b { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--ink); }
+.nb-pop-gift-ico { font-size: 30px; line-height: 1; }
+@keyframes nbGiftPop {
+  0% { transform: scale(1.5) rotate(-14deg); opacity: 0; }
+  60% { transform: scale(.95) rotate(-1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+}
+.nb-pop-actions { display: flex; flex-direction: column; gap: 8px; }
+.nb-pop-actions .btn-primary, .nb-pop-actions .btn-ghost, .nb-gift-claim { width: 100%; }
+.nb-gift-claim {
+  min-height: 56px; border-radius: 16px; border: 2px solid var(--ink);
+  background: var(--butter, var(--gold-soft)); color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 20px;
+  box-shadow: var(--shadow);
+}
+.nb-gift-claim:active { transform: scale(.98); }
+.nb-claimed {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 0 0 10px; padding: 10px 12px; border-radius: 14px;
+  border: 2px solid var(--teal, var(--mint)); background: var(--teal-soft, var(--mint-soft)); color: var(--teal-ink, var(--mint-ink));
+  font-size: 15px; font-weight: 900; text-align: center; word-break: keep-all;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-slot.just-stamped, .nb-pop, .nb-pop-gift { animation: none; }
+  .nb-pop-confetti { display: none; }
+  .nb-fw-canvas { display: none; }
+  .nb-fill { transition: none; }
+}
+
 </style>
 </head>
 <body>
@@ -2170,6 +2318,9 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
         <div class="ps-bar"><div class="ps-fill" id="psFill"></div></div>
       </div>
     </div>
+    <section class="nb-card" id="newsBoardCard" aria-label="누적 5회 신문 도장판">
+      <div id="newsBoard"></div>
+    </section>
     <div id="newsContent"></div>
     <div id="unlockBanner" class="unlock-banner" hidden></div>
   </section>
@@ -2397,6 +2548,16 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 신문 누적 5회 도장판 축하 폭죽 팝업 -->
+<div class="sheet-backdrop nb-pop-backdrop" id="nbPopBackdrop" hidden>
+  <div class="nb-pop" id="nbPop" role="dialog" aria-modal="true" aria-labelledby="nbPopTitle">
+    <button type="button" class="nb-pop-x" id="nbPopX" aria-label="닫기">✕</button>
+    <div class="nb-pop-confetti" id="nbPopConfetti" aria-hidden="true"></div>
+    <div class="nb-pop-body" id="nbPopBody"></div>
+  </div>
+  <canvas class="nb-fw-canvas" id="nbFwCanvas" aria-hidden="true"></canvas>
+</div>
 
 <!-- 뽑기판 칸 확인 시트 -->
 <div class="sheet-backdrop rb-reveal-backdrop" id="rbRevealBackdrop" hidden>
@@ -2639,6 +2800,11 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
    sp_hist:<주차>               지난 완료 기록 JSON {weekStart,stamps,reward,archivedAt}
    sp_reserve                  예약 위젯 선택 JSON {day,time,message,at}
    sp_wish:<id>                보상 건의 JSON {id,text,at} (건의마다 개별 키)
+   news_board                 신문 누적 5회 도장판 판 id (b1…)
+   news_stamp:<판>:<1~5>      신문 도장 칸별 날짜 MM/DD (칸마다 개별 키)
+   news_issue_stamped:<호수id> 이 호 신문 완료로 도장 찍은 기록 (중복 도장 방지)
+   news-5stamp-reward:<판>    5회 완성 깜짝 선물 보관함 저장 JSON {claimed,amount,label,boxId,date,claimedAt}
+   news_hist:<판>             지난 신문 도장판 완료 기록 JSON {boardId,stamps,reward,archivedAt}
    sessionStorage(접두사 + ui:*) : 선택한 탭·호수·보관함 필터 (기기 전용 UI) */
 (function () {
   "use strict";
@@ -3530,6 +3696,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       if (unused > 0) { countEl.textContent = String(unused); countEl.hidden = false; }
       else { countEl.hidden = true; }
     }
+    nbTryAutoStamp(issue);
+    nbRenderBoard();
     if (!spinning) renderRouletteInfo();
   }
 
@@ -3949,6 +4117,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     for (var m = 0; m < nqs.length; m++) refreshNquiz(nqs[m], issue);
     var sws = document.querySelectorAll("#newsContent .sw-item");
     for (var j = 0; j < sws.length; j++) refreshRead(sws[j], issue);
+    nbRenderBoard();
   }
 
   function refreshItem(wrap, issue) {
@@ -4307,14 +4476,14 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       try {
         var o = JSON.parse(raw);
         if (o && o.id && o.label && o.date && o.tier) {
-          var srcKind = (o.source === "dictation") ? "dictation" : "board";
+          var srcKind = (o.source === "dictation") ? "dictation" : ((o.source === "news") ? "news" : "board");
           items.push({
             id: o.id,
             source: srcKind,
             date: o.date,
             tier: Number(o.tier),
             label: o.label,
-            title: srcKind === "dictation" ? "받아쓰기 10급 올백점 보상" : "뽑기판 추가 기록",
+            title: srcKind === "dictation" ? "받아쓰기 10급 올백점 보상" : (srcKind === "news" ? "신문 5회 도장판 깜짝 선물" : "뽑기판 추가 기록"),
             sortKey: o.date + "|" + (o.createdAt || o.id)
           });
         }
@@ -4364,8 +4533,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       var stateTxt = it.used ? ("사용 완료" + (it.usedAt ? " · " + dotDate(it.usedAt) + " 사용" : "")) : "미사용";
       return '<div class="box-item' + (it.used ? " is-used" : "") + '">' +
         '<div class="bi-top">' +
-          '<span class="src-badge ' + it.source + '">' + (it.source === "roulette" ? "룰렛" : (it.source === "dictation" ? "받아쓰기" : "뽑기판")) + '</span>' +
-          (it.source === "dictation" ? "" : '<span class="tier-badge t' + it.tier + '">' + it.tier + '등</span>') +
+          '<span class="src-badge ' + it.source + '">' + (it.source === "roulette" ? "룰렛" : (it.source === "dictation" ? "받아쓰기" : (it.source === "news" ? "신문 도장판" : "뽑기판"))) + '</span>' +
+          (it.source === "dictation" || it.source === "news" ? "" : '<span class="tier-badge t' + it.tier + '">' + it.tier + '등</span>') +
           '<span class="bi-label">' + esc(it.label) + '</span>' +
         '</div>' +
         '<div class="bi-meta">' + dotDate(it.date) + ' · ' + esc(it.title) + '</div>' +
@@ -6431,6 +6600,371 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       return;
     }
     if (t.closest("#dictPopGoBox")) { dictGoBox(); return; }
+  });
+
+  /* ================= 신문 누적 5회 도장판 (news_board · news_stamp:* · news_issue_stamped:* · news-5stamp-reward:* · news_hist:*) ================= */
+  var NB_SLOTS = 5;
+  var NB_BOARD_DEFAULT = "b1";
+  var NB_AUTO_FROM = "2026-12-24";
+  var NB_REWARD_AMOUNT = 1000;
+  var NB_REWARD_LABEL = "1,000원";
+  var nbJustSlot = 0;
+  var nbFw = { raf: 0, ctx: null, w: 0, h: 0, parts: [], startAt: 0, nextBurst: 0, bursts: 0 };
+
+  function nbBoardId() {
+    var v = lsGet("news_board");
+    return (v && /^[A-Za-z0-9_-]{1,24}$/.test(v)) ? v : NB_BOARD_DEFAULT;
+  }
+  function nbStampKey(bid, slot) { return "news_stamp:" + bid + ":" + slot; }
+  function nbRewardKey(bid) { return "news-5stamp-reward:" + bid; }
+  function nbBoxId(bid) { return "news-5stamp-" + bid; }
+  function nbStampCount(bid) {
+    var n = 0;
+    for (var i = 1; i <= NB_SLOTS; i++) if (lsGet(nbStampKey(bid, i))) n++;
+    return n;
+  }
+  function nbNextSlot(bid) {
+    for (var i = 1; i <= NB_SLOTS; i++) if (!lsGet(nbStampKey(bid, i))) return i;
+    return 0;
+  }
+  function nbMD(iso) {
+    var p = String(iso || "").split("-");
+    return pad2(Number(p[1])) + "/" + pad2(Number(p[2]));
+  }
+  /* 도장 값 표시: "12/21" 그대로, 시트가 날짜로 바꿔 돌려준 ISO 문자열도 한국 날짜 MM/DD로 되돌린다 */
+  function nbFmtStamp(v) {
+    var s = String(v == null ? "" : v).trim();
+    if (!s) return "";
+    if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+      var t = new Date(s);
+      if (!isNaN(t.getTime())) {
+        var d = new Date(t.getTime() + 9 * 60 * 60 * 1000);
+        return pad2(d.getUTCMonth() + 1) + "/" + pad2(d.getUTCDate());
+      }
+    }
+    var m = /^(\d{1,2})\/(\d{1,2})/.exec(s);
+    if (m) return pad2(Number(m[1])) + "/" + pad2(Number(m[2]));
+    return s;
+  }
+  function nbGetReward(bid) {
+    var raw = lsGet(nbRewardKey(bid));
+    if (!raw) return null;
+    try { var o = JSON.parse(raw); if (o && o.claimed) return o; } catch (e) {}
+    return null;
+  }
+  function nbHistoryList() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(NS + "news_hist:") === 0) {
+          try { var o = JSON.parse(localStorage.getItem(k)); if (o && o.boardId) out.push(o); } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    out.sort(function (a, b) { return (a.archivedAt || "") < (b.archivedAt || "") ? 1 : -1; });
+    return out;
+  }
+
+  /* 오늘 신문 완료 처리: 이 호를 다 풀었으면(또는 종이 해금) 다음 빈 칸에 오늘 날짜로 자동 도장 1개 (호수당 1번) */
+  function nbTryAutoStamp(issue) {
+    if (!issue) return false;
+    if (!isUnlocked(issue)) return false;
+    if (String(issue.id) < NB_AUTO_FROM) return false;
+    if (lsGet("news_issue_stamped:" + issue.id)) return false;
+    var bid = nbBoardId();
+    var slot = nbNextSlot(bid);
+    if (!slot) return false;
+    if (!lsGet("news_board")) lsSet("news_board", bid);
+    var md = nbMD(todayISO());
+    lsSet(nbStampKey(bid, slot), md);
+    lsSet("news_issue_stamped:" + issue.id, bid + ":" + slot);
+    nbJustSlot = slot;
+    nbRenderBoard();
+    if (slot === NB_SLOTS) {
+      showToast("🎉 누적 5회 신문 도장 완성!");
+      nbOpenPop();
+    } else {
+      showToast(md + " · 신문 도장 쾅! (" + slot + "/5)");
+    }
+    setTimeout(function () { nbJustSlot = 0; }, 700);
+    return true;
+  }
+
+  function nbArchiveBoard(bid) {
+    var stamps = [];
+    for (var i = 1; i <= NB_SLOTS; i++) stamps.push(lsGet(nbStampKey(bid, i)) || "");
+    var reward = nbGetReward(bid);
+    lsSet("news_hist:" + bid, JSON.stringify({ boardId: bid, stamps: stamps, reward: reward || null, archivedAt: new Date().toISOString() }));
+    for (var j = 1; j <= NB_SLOTS; j++) lsDel(nbStampKey(bid, j));
+    lsDel(nbRewardKey(bid));
+  }
+  function nbNextBoardId(cur) {
+    var m = /^b(\d+)$/.exec(cur || "");
+    return m ? ("b" + (parseInt(m[1], 10) + 1)) : ("b" + Date.now().toString(36));
+  }
+  function nbNewBoardGate() {
+    var bid = nbBoardId();
+    requireParent(function () {
+      nbArchiveBoard(bid);
+      lsSet("news_board", nbNextBoardId(bid));
+      nbRenderBoard();
+      showToast("새 신문 도장판을 시작해요! 이번 판도 파이팅 🔥");
+    }, "새 신문 도장판을 시작할까요? 지금 판(도장 " + nbStampCount(bid) + "/5)의 도장과 보상은 '지난 완료 기록'에 보관하고, 5칸을 빈 칸으로 초기화해요.");
+  }
+  function nbCancelStampGate(slot) {
+    var bid = nbBoardId();
+    var cur = nbFmtStamp(lsGet(nbStampKey(bid, slot)));
+    if (!cur) return;
+    requireParent(function () {
+      lsDel(nbStampKey(bid, slot));
+      nbRenderBoard();
+      showToast("#" + slot + " 신문 도장(" + cur + ")을 취소했어요");
+    }, "신문 도장 #" + slot + " 칸(" + cur + ")을 취소할까요? 취소하려면 엄마 비밀번호가 필요해요.");
+  }
+  function nbClaimReward() {
+    var bid = nbBoardId();
+    if (nbStampCount(bid) < NB_SLOTS) return false;
+    if (nbGetReward(bid)) return false;
+    var boxId = nbBoxId(bid);
+    var now = new Date();
+    var label = "신문 5회 도장판 깜짝 선물 " + NB_REWARD_LABEL;
+    lsSet("box:" + boxId, JSON.stringify({ id: boxId, date: todayISO(), tier: 1, label: label, source: "news", createdAt: now.toISOString() }));
+    lsSet(nbRewardKey(bid), JSON.stringify({ claimed: true, boardId: bid, amount: NB_REWARD_AMOUNT, label: label, boxId: boxId, date: todayISO(), claimedAt: now.toISOString() }));
+    renderBox();
+    updateSummary();
+    nbRenderBoard();
+    showToast("🎁 깜짝 선물을 보관함에 넣었어요!");
+    return true;
+  }
+
+  function nbBoardHtml(bid) {
+    var n = nbStampCount(bid);
+    var reward = nbGetReward(bid);
+    var h = '<div class="nb-board-top">' +
+      '<div class="nb-board-titlewrap">' +
+        '<span class="nb-board-kicker">📰 누적 5회 신문 도장판</span>' +
+        '<span class="nb-week-pill">쉬는 날 있어도 OK! 누적 5회</span>' +
+      '</div>' +
+      '<div class="nb-count" aria-live="polite"><b>' + n + '</b>/5</div>' +
+    '</div>';
+    h += '<div class="nb-slots" role="group" aria-label="신문 누적 도장 칸 (1회~5회)">';
+    var next = n + 1;
+    for (var s = 1; s <= NB_SLOTS; s++) {
+      var val = lsGet(nbStampKey(bid, s)) || "";
+      var on = !!val;
+      var isNext = (s === next);
+      var cls = 'nb-slot' + (on ? ' is-stamped' : '') + (isNext ? ' is-next' : '') + (nbJustSlot === s && on ? ' just-stamped' : '');
+      var shown = nbFmtStamp(val);
+      var aria = on ? ("#" + s + " 칸 · " + shown + " 도장 (누르면 엄마 확인 후 취소)") : ("#" + s + " 칸 · 아직 비어 있음" + (isNext ? " (다음 차례)" : ""));
+      h += '<button type="button" class="' + cls + '" data-nb-slot="' + s + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + aria + '">' +
+        '<span class="nb-slot-no">#' + s + '</span>' +
+        (on
+          ? '<span class="nb-slot-mark">' + esc(shown) + '</span><span class="nb-slot-sub">도장!</span>'
+          : '<span class="nb-slot-empty">빈 칸</span>') +
+        (isNext ? '<span class="nb-next-tag">다음!</span>' : '') +
+        '</button>';
+    }
+    h += '</div>';
+    h += '<div class="nb-bar" role="progressbar" aria-label="신문 누적 도장 진행" aria-valuemin="0" aria-valuemax="5" aria-valuenow="' + n + '"><div class="nb-fill" style="width:' + (n * 20) + '%"></div></div>';
+    h += '<div class="nb-status"><span><b>' + n + '/5</b> 누적 채웠어요</span><span>' + (n >= NB_SLOTS ? '🎉 5칸 완성!' : (NB_SLOTS - n) + '번 남음') + '</span></div>';
+    if (n >= NB_SLOTS) {
+      h += '<p class="nb-surprise is-open">🎉 5칸을 모두 채웠어요! 깜짝 선물이 열렸어요!</p>';
+      if (reward) {
+        h += '<button type="button" class="nb-gift-btn is-claimed" data-nb-action="show-gift">보관함 저장 완료 ✓</button>';
+      } else {
+        h += '<button type="button" class="nb-gift-btn" data-nb-action="show-gift">🎉 선물 보기</button>';
+      }
+      h += '<button type="button" class="nb-btn-ghost" data-nb-action="new-board">🔄 새 판 시작하기</button>';
+    } else {
+      h += '<p class="nb-surprise">🎁 5칸을 다 채우면 깜짝 선물이 열려요!</p>';
+    }
+    var hist = nbHistoryList();
+    if (hist.length) {
+      h += '<details class="nb-hist"><summary>📜 지난 완료 기록 (' + hist.length + '판)</summary>';
+      hist.forEach(function (it) {
+        var done = (it.stamps || []).filter(function (x) { return !!x; }).length;
+        var dates = (it.stamps || []).map(nbFmtStamp).filter(function (x) { return !!x; }).join(" · ");
+        h += '<div class="nb-hist-item"><span class="nb-hist-dates">' + esc(dates) + '</span><span class="nb-hist-badge">도장 ' + done + '/5</span></div>';
+      });
+      h += '</details>';
+    }
+    h += '<p class="nb-lock-note">🔐 찍은 도장 취소 · 새 판 시작하기는 엄마 확인(비밀번호)이 필요해요</p>';
+    return h;
+  }
+  function nbRenderBoard() {
+    var wrap = document.getElementById("newsBoard");
+    if (!wrap) return;
+    var bid = nbBoardId();
+    wrap.innerHTML = nbBoardHtml(bid);
+    var card = document.getElementById("newsBoardCard");
+    if (card) card.classList.toggle("is-complete", nbStampCount(bid) >= NB_SLOTS);
+  }
+
+  function nbConfettiHtml() {
+    var colors = ["#FF5A4E", "#FFC93C", "#2E9E82", "#2F86C8", "#FF8FB1", "#9B6BFF"];
+    var stars = ["⭐", "✨", "🎉", "🎊", "🎆"];
+    var h = "";
+    for (var i = 0; i < 26; i++) {
+      var x = (i * 37 + 5) % 94;
+      var d = ((i * 13) % 20) / 10;
+      var t = 2.2 + (i % 5) * 0.35;
+      var r = ((i * 67) % 240) - 120;
+      if (i % 4 === 0) {
+        h += '<span class="star" style="--x:' + x + '%;--d:' + d.toFixed(1) + 's;--t:' + t.toFixed(2) + 's;--r:' + r + 'deg;--s:' + (12 + (i % 3) * 4) + 'px">' + stars[(i / 4) % stars.length] + '</span>';
+      } else {
+        h += '<span style="--x:' + x + '%;--d:' + d.toFixed(1) + 's;--t:' + t.toFixed(2) + 's;--r:' + r + 'deg;--w:' + (6 + (i % 3) * 2) + 'px;--h:' + (10 + (i % 2) * 4) + 'px;--c:' + colors[i % colors.length] + '"></span>';
+      }
+    }
+    return h;
+  }
+  function nbPopBodyHtml(claimed) {
+    var h = '<div class="nb-pop-emoji" aria-hidden="true">🎆</div>';
+    h += '<h2 class="nb-pop-title" id="nbPopTitle">🎉 5회 완주! 깜짝 선물: ' + NB_REWARD_LABEL + '</h2>';
+    h += '<p class="nb-pop-sub">신문 도장 5칸을 모두 채웠어요! 정말 대단해요!</p>';
+    h += '<div class="nb-pop-gift" aria-hidden="true"><span class="nb-pop-gift-ico">🎁</span><b>' + NB_REWARD_LABEL + '</b></div>';
+    if (claimed) {
+      h += '<div class="nb-claimed" id="nbPopClaimed">✅ 보관함 저장 완료 ✓</div>';
+      h += '<div class="nb-pop-actions">' +
+           '<button type="button" class="btn-primary" id="nbPopGoBox">보관함 보러가기</button>' +
+           '<button type="button" class="btn-ghost" id="nbPopClose2">닫기</button></div>';
+    } else {
+      h += '<div class="nb-pop-actions">' +
+           '<button type="button" class="nb-gift-claim" id="nbGiftClaimBtn">🎁 선물 받기</button>' +
+           '<button type="button" class="btn-ghost" id="nbPopClose2">나중에 받을게요</button></div>';
+    }
+    return h;
+  }
+  function nbOpenPop() {
+    var bid = nbBoardId();
+    if (nbStampCount(bid) < NB_SLOTS) return;
+    var claimed = !!nbGetReward(bid);
+    var body = document.getElementById("nbPopBody");
+    if (!body) return;
+    body.innerHTML = nbPopBodyHtml(claimed);
+    var cf = document.getElementById("nbPopConfetti");
+    if (cf) cf.innerHTML = nbConfettiHtml();
+    document.getElementById("nbPopBackdrop").hidden = false;
+    document.body.classList.add("no-scroll");
+    nbFwStart();
+  }
+  function nbClosePop() {
+    var b = document.getElementById("nbPopBackdrop");
+    if (b) b.hidden = true;
+    var cf = document.getElementById("nbPopConfetti");
+    if (cf) cf.innerHTML = "";
+    nbFwStop();
+    if (document.getElementById("pinBackdrop").hidden) document.body.classList.remove("no-scroll");
+  }
+
+  /* 축하 폭죽: 팝업 위를 가로지르는 캔버스 불꽃 (prefers-reduced-motion이면 끔) */
+  function nbFwSize() {
+    var cv = document.getElementById("nbFwCanvas");
+    if (!cv) return null;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = cv.clientWidth || window.innerWidth || 390;
+    var h = cv.clientHeight || window.innerHeight || 844;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    var ctx = cv.getContext("2d");
+    if (!ctx) return null;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    nbFw.ctx = ctx; nbFw.w = w; nbFw.h = h;
+    return ctx;
+  }
+  function nbFwBurst(x, y) {
+    var hue = Math.floor(Math.random() * 360);
+    var n = 40 + Math.floor(Math.random() * 18);
+    for (var i = 0; i < n; i++) {
+      var a = (Math.PI * 2 * i / n) + (Math.random() - 0.5) * 0.16;
+      var sp = 1.1 + Math.random() * 3.6;
+      nbFw.parts.push({
+        x: x, y: y, px: x, py: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, decay: 0.010 + Math.random() * 0.011,
+        hue: (hue + Math.random() * 50 - 25 + 360) % 360,
+        size: 1.5 + Math.random() * 2.4
+      });
+    }
+  }
+  function nbFwTick() {
+    var ctx = nbFw.ctx;
+    if (!ctx) { nbFw.raf = 0; return; }
+    var now = Date.now();
+    ctx.clearRect(0, 0, nbFw.w, nbFw.h);
+    var elapsed = now - nbFw.startAt;
+    if (elapsed < 3800 && nbFw.bursts < 18 && now >= nbFw.nextBurst) {
+      nbFwBurst(nbFw.w * (0.14 + Math.random() * 0.72), nbFw.h * (0.10 + Math.random() * 0.38));
+      nbFw.bursts++;
+      nbFw.nextBurst = now + 140 + Math.random() * 110;
+    }
+    var alive = 0;
+    for (var i = 0; i < nbFw.parts.length; i++) {
+      var p = nbFw.parts[i];
+      if (p.life <= 0) continue;
+      p.px = p.x; p.py = p.y;
+      p.vy += 0.04; p.vx *= 0.985; p.vy *= 0.99;
+      p.x += p.vx; p.y += p.vy;
+      p.life -= p.decay;
+      if (p.life <= 0) continue;
+      alive++;
+      ctx.strokeStyle = "hsla(" + p.hue.toFixed(0) + ",100%,66%," + p.life.toFixed(2) + ")";
+      ctx.lineWidth = p.size;
+      ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+    if (alive > 0) nbFw.parts = nbFw.parts.filter(function (q) { return q.life > 0; });
+    if (alive > 0 || (nbFw.bursts < 18 && elapsed < 3800)) {
+      nbFw.raf = requestAnimationFrame(nbFwTick);
+    } else {
+      ctx.clearRect(0, 0, nbFw.w, nbFw.h);
+      nbFw.raf = 0;
+    }
+  }
+  function nbFwStart() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof requestAnimationFrame !== "function") return;
+    if (!nbFwSize()) return;
+    nbFwStop();
+    nbFw.parts = []; nbFw.bursts = 0; nbFw.startAt = Date.now(); nbFw.nextBurst = 0;
+    nbFwBurst(nbFw.w * 0.28, nbFw.h * 0.16);
+    nbFwBurst(nbFw.w * 0.72, nbFw.h * 0.22);
+    nbFw.bursts = 2;
+    nbFw.nextBurst = Date.now() + 180;
+    nbFwTick();
+  }
+  function nbFwStop() {
+    if (nbFw.raf) { try { cancelAnimationFrame(nbFw.raf); } catch (e) {} nbFw.raf = 0; }
+    nbFw.parts = [];
+    if (nbFw.ctx) { try { nbFw.ctx.clearRect(0, 0, nbFw.w, nbFw.h); } catch (e) {} }
+  }
+
+  document.getElementById("newsBoardCard").addEventListener("click", function (e) {
+    var slot = e.target.closest ? e.target.closest("[data-nb-slot]") : null;
+    if (slot) { nbCancelStampGate(Number(slot.getAttribute("data-nb-slot"))); return; }
+    var act = e.target.closest ? e.target.closest("[data-nb-action]") : null;
+    if (!act) return;
+    var a = act.getAttribute("data-nb-action");
+    if (a === "show-gift") nbOpenPop();
+    else if (a === "new-board") nbNewBoardGate();
+  });
+  document.getElementById("nbPopBackdrop").addEventListener("click", function (e) {
+    if (e.target === this) { nbClosePop(); return; }
+    if (e.target.closest("#nbPopX") || e.target.closest("#nbPopClose2")) { nbClosePop(); return; }
+    if (e.target.closest("#nbGiftClaimBtn")) {
+      nbClaimReward();
+      var body = document.getElementById("nbPopBody");
+      if (body) body.innerHTML = nbPopBodyHtml(true);
+      return;
+    }
+    if (e.target.closest("#nbPopGoBox")) {
+      nbClosePop();
+      setTab("roulette");
+      var sec = document.getElementById("boxSection");
+      if (sec) { try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { try { sec.scrollIntoView(); } catch (e2) {} } }
+    }
   });
 
   /* ================= 로컬 별명 + 시트 동기화 ================= */
