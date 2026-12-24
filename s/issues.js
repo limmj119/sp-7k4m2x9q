@@ -7,6 +7,7 @@
 //   chosung:[{id,cho,hint,answer,accept:[],explain}], math:[{id,q,unit,answer,explain}],
 //   crossword:{ size:6, cells:[{r,c,num,answer}], clues:[{num,dir,text,answer,cells:[[r,c]...],explain}] },
 //   wordBank:[{word,hanja,meaning,kind:"vocab"|"core",example}] }
+//   writingLab(선택):{level,keywords:[],prompt,guide,sample} — ✍️ 어휘 요약·논술 쓰기 (없는 호는 생략)
 // (문제풀이가 없는 호는 vocab:null, chosung:[], math:[], crossword:null, complete:false)
 // (공개 미리보기에는 인쇄용 PDF 파일을 포함하지 않습니다.)
 window.S_ISSUES =
@@ -2232,6 +2233,18 @@ window.S_ISSUES =
    }
   ],
   "noEnglishNote": "",
-  "note": ""
+  "note": "",
+  "writingLab": {
+   "level": 1,
+   "keywords": [
+    "근지점",
+    "성간",
+    "전송",
+    "광발광"
+   ],
+   "prompt": "오늘 뉴스 중 1~2개를 골라 위 단어 중 3개 이상을 넣어 3~4문장으로 요약하고, '왜 그렇게 생각하는지' 내 생각 1문장을 덧붙여 보세요.",
+   "guide": "① 무슨 일이 있었나요? → ② 어떤 원리/이유였나요? → ③ 내 생각과 이유는? (예: '나는 ~라고 생각한다. 왜냐하면 ~이기 때문이다.')",
+   "sample": "오늘 밤 슈퍼문은 달이 근지점 부근에 와서 평소보다 크게 보인다. 보이저 1호는 성간 공간에서 과학 데이터를 다시 전송하고 있다. 나는 신호가 하루 걸려도 끝까지 고친 과학자들이 대단하다고 생각한다. 왜냐하면 포기하지 않고 문제를 해결했기 때문이다."
+  }
  }
 ];

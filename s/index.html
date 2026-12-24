@@ -407,6 +407,51 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   font-size: 15px; font-weight: 800; margin-bottom: 6px;
 }
 
+
+/* ✍️ 어휘 요약·논술 쓰기 */
+.wl-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wl-head .card-title { margin-bottom: 0; flex: 1 1 auto; min-width: 0; }
+.wl-level { display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-ink); margin-bottom: 6px; white-space: nowrap; }
+.wl-prompt { margin: 6px 0 8px; font-size: 15px; font-weight: 700; line-height: 1.6; word-break: keep-all; }
+.wl-guide { border-left: 4px solid var(--teal); background: var(--teal-soft); color: var(--ink); border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 700; line-height: 1.55; word-break: keep-all; margin: 6px 0 10px; }
+.wl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.wl-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--sheet); color: var(--ink); font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; line-height: 1; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.wl-chip-mark { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 999px; background: var(--paper2); font-family: 'Pretendard', sans-serif; font-size: 12px; font-weight: 900; line-height: 1; }
+.wl-chip.is-used { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.wl-chip.is-used .wl-chip-mark { background: var(--good); color: #FFFFFF; }
+.wl-chip.is-used .wl-chip-mark::before { content: "✓"; }
+@media (prefers-color-scheme: dark) { .wl-chip.is-used .wl-chip-mark { color: #0F1720; } }
+.wl-count { font-size: 13.5px; font-weight: 800; color: var(--muted); margin: 2px 0 8px; }
+.wl-count b { color: var(--teal-ink); font-size: 16px; }
+.wl-count.is-all { color: var(--good); }
+.wl-count.is-all b { color: var(--good); }
+textarea.wl-input { width: 100%; min-height: 120px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); padding: 10px 12px; font-size: 15.5px; line-height: 1.6; resize: vertical; }
+textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
+.wl-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.wl-charcount { font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; flex: 0 0 auto; }
+.btn-primary.wl-save { width: auto; flex: 0 1 auto; min-width: 120px; min-height: 48px; padding: 8px 22px; font-size: 16px; }
+.wl-sample-btn { margin-top: 8px; }
+.wl-sample { margin-top: 8px; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--paper); padding: 10px 12px; }
+.wl-sample-label { font-size: 12.5px; font-weight: 800; color: var(--teal-ink); margin-bottom: 4px; }
+.wl-sample p { margin: 0; font-size: 14.5px; line-height: 1.65; word-break: keep-all; }
+.wl-ask-row { margin-top: 12px; padding-top: 10px; border-top: 2px dashed var(--line); text-align: center; }
+.wl-ask-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border-radius: 14px; background: var(--teal); color: #FFFFFF; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; text-decoration: none; }
+@media (prefers-color-scheme: dark) { .wl-ask-link { color: #0F1720; } }
+.wl-ask-link:active { transform: scale(0.98); }
+.wl-ask-hint { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); word-break: keep-all; }
+.wl-fb-slot { margin-top: 10px; }
+.wl-fb { border: 2px solid var(--teal); border-radius: 14px; padding: 12px 13px; background: var(--teal-soft); }
+.wl-fb-head { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; color: var(--teal-ink); margin-bottom: 4px; }
+.wl-fb-lv { font-family: 'Pretendard', sans-serif; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--sheet); color: var(--teal-ink); margin-left: 4px; vertical-align: middle; }
+.wl-fb-sec { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+.wl-fb-t { font-size: 14px; font-weight: 900; margin-bottom: 4px; }
+.wl-fb-sec.good .wl-fb-t { color: var(--good); }
+.wl-fb-sec.refine .wl-fb-t { color: var(--navy-ink); }
+.wl-fb-sec.mission .wl-fb-t { color: var(--sun-ink); }
+.wl-fb-sec ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.6; word-break: keep-all; }
+.wl-fb-sec p { margin: 0; font-size: 14.5px; line-height: 1.6; word-break: keep-all; }
+.wl-fb-text { margin-top: 6px; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; word-break: keep-all; }
+.wl-fb-wait { margin: 0; padding: 10px 12px; border: 1.5px dashed var(--line); border-radius: 12px; font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; word-break: keep-all; }
 /* crossword */
 .cw-grid {
   display: grid;
@@ -2067,6 +2112,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
    pick:<호수id>:<문제id>     답 (v2-0…v2-4, cho-0…cho-3, math-0…math-2)
    sentword:<호수id>:<1|2>    ③ 내 문장에 고른 어휘
    sent:<호수id>:<1|2>        ③ 내 문장
+   essay:<호수id>             ✍️ 어휘 요약·논술 글
+   essay_fb:<호수id>          ✍️ 첨삭 결과 JSON {level,good,refine,mission,at} (JSON이 아니면 글 그대로 표시)
    cw:<호수id>:<r>-<c>        낱말 퍼즐 칸 글자 (칸별 키)
    paper:<호수id>             종이로 풀어 룰렛 해금
    spin:<호수id>              룰렛 당첨 기록 JSON {tier,label,short,idx,at}
@@ -3362,6 +3409,115 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     '</div>';
   }
 
+  /* ---------- ✍️ 어휘 요약·논술 쓰기 ---------- */
+  var WL_LEVEL_INFO = {
+    1: { label: "Lv.1 기본", tip: "핵심 어휘를 넣어 3~4문장 요약 + 내 생각 1문장" },
+    2: { label: "Lv.2 발전", tip: "근거를 들어 4~5문장 요약 + 내 생각 2문장" },
+    3: { label: "Lv.3 심화", tip: "두 기사를 연결한 5문장 논술 + 반대 의견 생각" }
+  };
+  function wlNorm(s) { return String(s == null ? "" : s).replace(/\s+/g, ""); }
+  function wlLineList(v) {
+    if (v == null) return [];
+    if (Object.prototype.toString.call(v) === "[object Array]") {
+      return v.map(function (x) { return String(x); }).filter(function (x) { return x.trim() !== ""; });
+    }
+    return String(v).split(/\n+/).map(function (x) { return x.replace(/^[\s•·-]+/, "").trim(); }).filter(function (x) { return x !== ""; });
+  }
+  function wlFeedbackHtml(issue) {
+    var raw = lsGet("essay_fb:" + issue.id);
+    if (!raw || !String(raw).trim()) return "";
+    var d = null;
+    try { d = JSON.parse(raw); } catch (e) { d = null; }
+    if (!d || typeof d !== "object" || Object.prototype.toString.call(d) === "[object Array]") {
+      return '<div class="wl-fb"><div class="wl-fb-head">✍️ 첨삭 결과</div><div class="wl-fb-text">' + esc(raw) + '</div></div>';
+    }
+    var lvName = WL_LEVEL_INFO[d.level] ? WL_LEVEL_INFO[d.level].label : (d.level ? "Lv." + d.level : "");
+    var good = wlLineList(d.good), refine = wlLineList(d.refine), mission = wlLineList(d.mission);
+    function sec(cls, title, list) {
+      if (!list.length) return "";
+      var body = list.length === 1 ? '<p>' + esc(list[0]) + '</p>'
+        : '<ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>';
+      return '<div class="wl-fb-sec ' + cls + '"><div class="wl-fb-t">' + title + '</div>' + body + '</div>';
+    }
+    var inner = sec("good", "🌟 잘한 점", good) + sec("refine", "🛠️ 어휘·문장 다듬기", refine) + sec("mission", "🚀 다음 레벨 미션", mission);
+    var head = '<div class="wl-fb-head">✍️ 첨삭 결과' + (lvName ? ' <span class="wl-fb-lv">' + esc(lvName) + '</span>' : '') + '</div>';
+    if (!inner) return '<div class="wl-fb">' + head + '<div class="wl-fb-text">' + esc(raw) + '</div></div>';
+    return '<div class="wl-fb">' + head + inner + '</div>';
+  }
+  function writingSectionHtml(issue) {
+    var wl = issue.writingLab;
+    if (!wl) return "";
+    var kws = wl.keywords || [];
+    var lv = WL_LEVEL_INFO[wl.level] || { label: "Lv." + wl.level, tip: "" };
+    var saved = lsGet("essay:" + issue.id) || "";
+    var hasFb = !!(lsGet("essay_fb:" + issue.id) || "").trim();
+    var h = '<section class="card writing-card" id="writingLab" aria-label="어휘 요약·논술 쓰기">' +
+      '<span class="badge teal">오늘 뉴스 요약 + 내 생각</span>' +
+      '<div class="wl-head"><h3 class="card-title">제시 단어를 넣어 요약해 봐요</h3><span class="wl-level">' + esc(lv.label) + '</span></div>' +
+      (lv.tip ? '<p class="card-note">' + esc(lv.tip) + '</p>' : '') +
+      (wl.prompt ? '<p class="wl-prompt">' + esc(wl.prompt) + '</p>' : '') +
+      (wl.guide ? '<div class="wl-guide">' + esc(wl.guide) + '</div>' : '') +
+      '<div class="wl-chips" role="group" aria-label="제시 단어">' +
+      kws.map(function (kw) {
+        return '<span class="wl-chip" data-wl-word="' + esc(kw) + '">' + esc(kw) + '<span class="wl-chip-mark" aria-hidden="true"></span></span>';
+      }).join("") +
+      '</div>' +
+      '<div class="wl-count" role="status" aria-live="polite">사용한 단어 <b>0</b>/' + kws.length + '</div>' +
+      '<label class="sr-only" for="wlEssay">어휘 요약·논술 글</label>' +
+      '<textarea class="wl-input" id="wlEssay" rows="5" placeholder="제시 단어를 넣어 요약하고, 내 생각과 이유를 덧붙여 봐요">' + esc(saved) + '</textarea>' +
+      '<div class="wl-meta"><span class="wl-charcount">0자</span><button type="button" class="btn-primary wl-save" data-wl-save="1">저장하기</button></div>' +
+      '<div class="saved-tag" hidden>저장했어요 ✓</div>' +
+      '<button type="button" class="btn-ghost wl-sample-btn" data-wl-sample="1" aria-expanded="false">참고 예시 보기</button>' +
+      '<div class="wl-sample" hidden><div class="wl-sample-label">참고 예시 · 그대로 베끼지 말고 내 말로 써 봐요!</div><p>' + esc(wl.sample || "") + '</p></div>' +
+      '<div class="wl-fb-slot">' + wlFeedbackHtml(issue) + (hasFb ? "" : '<p class="wl-fb-wait">첨삭 결과가 도착하면 잘한 점 · 어휘·문장 다듬기 · 다음 레벨 미션이 이곳에 보여요.</p>') + '</div>';
+    var askHtml = "";
+    h += askHtml + '</section>';
+    return h;
+  }
+  function updateWritingState(issue) {
+    var box = document.getElementById("writingLab");
+    if (!box || !issue || !issue.writingLab) return;
+    var ta = box.querySelector(".wl-input");
+    var text = ta ? ta.value : "";
+    var normText = wlNorm(text);
+    var kws = issue.writingLab.keywords || [];
+    var chips = box.querySelectorAll(".wl-chip");
+    var used = 0;
+    for (var i = 0; i < chips.length; i++) {
+      var kw = wlNorm(chips[i].getAttribute("data-wl-word") || "");
+      var on = kw !== "" && normText.indexOf(kw) !== -1;
+      chips[i].classList.toggle("is-used", on);
+      if (on) used++;
+    }
+    var cntWrap = box.querySelector(".wl-count");
+    if (cntWrap) {
+      var b = cntWrap.querySelector("b");
+      if (b) b.textContent = String(used);
+      cntWrap.classList.toggle("is-all", kws.length > 0 && used === kws.length);
+    }
+    var cc = box.querySelector(".wl-charcount");
+    if (cc) cc.textContent = text.length + "자";
+  }
+  function saveWriting(issue) {
+    var box = document.getElementById("writingLab");
+    if (!box) return;
+    var ta = box.querySelector(".wl-input");
+    var v = ta ? String(ta.value || "") : "";
+    if (v.trim()) lsSet("essay:" + issue.id, v); else lsDel("essay:" + issue.id);
+    updateWritingState(issue);
+    flashSaved(ta);
+    showToast(v.trim() ? "글을 저장했어요 ✍️" : "빈 글이라 저장할 내용이 없어요");
+  }
+  function toggleWritingSample(btn) {
+    var box = document.getElementById("writingLab");
+    var sample = box ? box.querySelector(".wl-sample") : null;
+    if (!sample) return;
+    var show = sample.hidden;
+    sample.hidden = !show;
+    btn.setAttribute("aria-expanded", show ? "true" : "false");
+    btn.textContent = show ? "참고 예시 숨기기" : "참고 예시 보기";
+  }
+
   function optButtonsHtml(options) {
     return options.map(function (o) {
       return '<button type="button" class="opt-btn" data-opt="' + esc(o) + '">' + esc(o) + '</button>';
@@ -3535,6 +3691,10 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     html += '<h2 class="sec-title">📰 오늘의 뉴스</h2>';
     issue.news.forEach(function (n, i) { html += newsCardHtml(issue, n, i); });
     html += thinkCardHtml(issue);
+    if (issue.writingLab) {
+      html += '<h2 class="sec-title">✍️ 어휘 요약·논술 쓰기</h2>';
+      html += writingSectionHtml(issue);
+    }
     html += '<h2 class="sec-title">🏛️ 한국사 · 세계사 한 컷</h2>';
     html += '<div class="two-col">' + issue.history.map(historyCardHtml).join("") + '</div>';
     html += historyThinkHtml(issue);
@@ -3559,6 +3719,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     var wraps = document.querySelectorAll("#newsContent .q-item");
     for (var i = 0; i < wraps.length; i++) refreshItem(wraps[i], issue);
     if (issue.crossword) refreshCrossword(issue);
+    if (issue.writingLab) updateWritingState(issue);
   }
 
   function refreshOptItem(el, answer, pick) {
@@ -3715,6 +3876,10 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { try { window.scrollTo(0, 0); } catch (e2) {} }
       return;
     }
+    var wlSave = e.target.closest("[data-wl-save]");
+    if (wlSave) { saveWriting(issue); return; }
+    var wlSample = e.target.closest("[data-wl-sample]");
+    if (wlSample) { toggleWritingSample(wlSample); return; }
 
     var opt = e.target.closest(".opt-btn");
     if (opt) {
@@ -3788,6 +3953,7 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     var t = e.target;
     var issue = currentIssue();
     if (!issue) return;
+    if (t.classList && t.classList.contains("wl-input")) { updateWritingState(issue); return; }
     if (t.classList && t.classList.contains("think-input")) {
       if (t.hasAttribute("data-note")) {
         var idx = t.getAttribute("data-note");
