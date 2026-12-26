@@ -5150,13 +5150,9 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
       var i = parseInt(cell.getAttribute("data-rbslot"), 10);
       if (!i) return;
       if (rbReadOpen(i)) { rbOpenReveal(i, false); return; }
-      var nm = rbReadSlot(i).text;
-      requireParent(function () {
-        if (rbReadOpen(i)) { rbOpenReveal(i, false); return; }
-        rbWriteOpen(i, { date: todayISO(), who: rbActiveDrawer, used: false, usedDate: "" });
-        renderBox();
-        rbOpenReveal(i, true);
-      }, i + "번 칸(" + nm + ")을 열까요? 문제집을 다 풀었으면 엄마 비밀번호를 확인해 주세요. 이 상품은 '우리 보관함'에 담겨요.");
+      rbWriteOpen(i, { date: todayISO(), who: rbActiveDrawer, used: false, usedDate: "" });
+      renderBox();
+      rbOpenReveal(i, true);
     });
     var picker = document.getElementById("rbPicker");
     if (picker) picker.addEventListener("click", function (e) {
