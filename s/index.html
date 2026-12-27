@@ -3637,9 +3637,8 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
       '<div class="saved-tag" hidden>저장했어요 ✓</div>' +
       '<button type="button" class="btn-ghost wl-sample-btn" data-wl-sample="1" aria-expanded="false">참고 예시 보기</button>' +
       '<div class="wl-sample" hidden><div class="wl-sample-label">참고 예시 · 그대로 베끼지 말고 내 말로 써 봐요!</div><p>' + esc(wl.sample || "") + '</p></div>' +
-      '<div class="wl-fb-slot">' + wlFeedbackHtml(issue) + (hasFb ? "" : '<p class="wl-fb-wait">첨삭 결과가 도착하면 잘한 점 · 어휘·문장 다듬기 · 다음 레벨 미션이 이곳에 보여요.</p>') + '</div>';
-    var askHtml = "";
-    h += askHtml + '</section>';
+      '<div class="wl-fb-slot">' + wlFeedbackHtml(issue) + (hasFb ? "" : '<p class="wl-fb-wait">첨삭 결과가 도착하면 잘한 점 · 어휘·문장 다듬기 · 다음 레벨 미션이 이곳에 보여요.</p>') + '</div>' +
+      '</section>';
     return h;
   }
   function updateWritingState(issue) {

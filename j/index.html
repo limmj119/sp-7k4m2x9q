@@ -1492,6 +1492,32 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   font-size: 13px; font-weight: 800;
 }
 .sp-speak:active { transform: scale(.97); }
+.en-spk-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; min-height: 34px; padding: 0 7px; margin-left: 6px;
+  border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--sheet); color: var(--ink);
+  font-size: 14px; line-height: 1; vertical-align: middle;
+  cursor: pointer; flex: 0 0 auto;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.en-spk-btn:active { transform: scale(.9); background: var(--sun-soft); }
+.en-spk-btn.is-speaking { background: var(--sun-soft); border-color: var(--sun-ink); transform: scale(1.06); }
+.eng-word-item .en-spk-btn { margin-left: auto; }
+.fb-good-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.fb-good-item .en-spk-btn { margin-left: auto; }
+.ed-mission-en { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fb-refine-row, .fb-example, .eng-corr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.q-text-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.q-text-row .q-text { margin-bottom: 0; flex: 1 1 auto; min-width: 0; }
+.fb-ex-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.fb-ex-row .fb-ex { margin-top: 0; flex: 1 1 auto; min-width: 0; }
+.sw-line { align-items: center; }
+.sw-line .en-spk-btn { margin-left: auto; }
+.sw-sent-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 8px; }
+.sw-sent-row .sw-sent { margin: 0; flex: 1 1 auto; min-width: 0; }
+.opt-spk-wrap { display: inline-flex; align-items: center; gap: 2px; }
+.opt-spk-wrap .en-spk-btn { margin-left: 0; min-width: 30px; min-height: 30px; font-size: 13px; padding: 0 5px; }
 
 /* 원하는 보상 건의 */
 .sp-wish-form { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -4023,24 +4049,67 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     '</section>';
   }
 
-  function qItemHtml(it) {
+  function enQuizSayText(it, secId) {
+    if (!it) return "";
+    var q = String(it.q || "");
+    var ans = String(it.answer || "").trim();
+    var ex = String(it.explain || "");
+    var q0 = q.replace(/^[①②③④⑤⑥⑦⑧⑨⑩\d.\s]+/, "");
+    // 0) p3 라임 문제: "Which word rhymes with van?" -> "van"
+    if (secId === "p3") {
+      var rm = q0.match(/rhymes with\s+([A-Za-z]+)/i);
+      if (rm) return rm[1];
+    }
+    // 1) sightWords 문장 빈칸: "I see ___ yellow star." -> 정답 채워 읽기
+    if (/^[A-Za-z]/.test(q0) && /_+/.test(q0) && !/\(first sound\)|\(ending sound\)/i.test(q0) && !/[가-힣]/.test(q0) && q0.trim().split(/\s+/).length >= 3) {
+      var filled = q0.replace(/_+/g, ans || "").replace(/\s{2,}/g, " ").trim();
+      if (/[A-Za-z]{2,}/.test(filled)) return filled;
+    }
+    // 2) p1 첫소리/끝소리: "_ ree  (first sound)" / "bo _  (ending sound)" -> "tree" / "box"
+    if (/_+/.test(q0) && ans && /^[A-Za-z]+$/.test(ans)) {
+      var core = q0.replace(/\([^)]*\)/g, "").replace(/[가-힣—\-?]/g, " ");
+      var w = core.replace(/\s*_+\s*/g, ans).replace(/[^A-Za-z]/g, "");
+      if (w.length >= 2) return w;
+    }
+    // 3) p4 / 일반 영어 단어 포함 문제: "tree — What does it mean?" -> "tree"
+    var lead = q0.match(/[A-Za-z]{2,}/);
+    if (lead) return lead[0];
+    // 4) 보조: 해설 첫 영어 단어
+    var em = ex.match(/[A-Za-z]{2,}/);
+    return em ? em[0] : "";
+  }
+  function enOptWord(opt) {
+    var s = String(opt || "");
+    if (!/\s/.test(s) && !/[가-힣]/.test(s)) {
+      return /^[A-Za-z]{2,}$/.test(s.trim()) ? s.trim() : "";
+    }
+    var m = s.match(/^[A-Za-z]{2,}/);
+    return m ? m[0] : "";
+  }
+  function qItemHtml(it, secId) {
+    var qSay = enQuizSayText(it, secId);
     var opts = it.options.map(function (o) {
-      return '<button type="button" class="opt-btn" data-opt="' + esc(o) + '">' + esc(o) + '</button>';
+      var ow = enOptWord(o);
+      var btn = '<button type="button" class="opt-btn" data-opt="' + esc(o) + '">' + esc(o) + '</button>';
+      if (ow && (secId === "p3" || /\(/.test(String(o || "")))) {
+        return '<span class="opt-spk-wrap">' + btn + enSpkBtn(ow) + '</span>';
+      }
+      return btn;
     }).join("");
     return '<div class="q-item" data-qid="' + esc(it.id) + '" data-answer="' + esc(it.answer) + '">' +
-      '<div class="q-text">' + esc(it.q) + '</div>' +
+      '<div class="q-text-row"><div class="q-text">' + esc(it.q) + '</div>' + enSpkBtn(qSay) + '</div>' +
       '<div class="opt-row">' + opts + '</div>' +
       '<div class="fb" hidden>' +
         '<div class="fb-head"></div>' +
         '<div class="fb-ans">정답: <strong>' + esc(it.answer) + '</strong></div>' +
-        '<div class="fb-ex">' + esc(it.explain) + '</div>' +
+        '<div class="fb-ex-row"><div class="fb-ex">' + esc(it.explain) + '</div>' + enSpkBtn(qSay) + '</div>' +
         '<button type="button" class="retry-btn">↺ 다시 풀기</button>' +
       '</div>' +
     '</div>';
   }
 
   function phonicsSectionHtml(sec) {
-    var items = sec.items.map(qItemHtml).join("");
+    var items = sec.items.map(function (it) { return qItemHtml(it, sec.id); }).join("");
     return '<section class="card quiz-card">' +
       '<span class="badge mint">' + esc(sec.badge) + '</span>' +
       '<h3 class="card-title">' + esc(sec.title) + '</h3>' +
@@ -4057,8 +4126,8 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       '<div class="sw-list">';
     issue.sightWords.forEach(function (sw) {
       h += '<div class="sw-item" data-word="' + esc(sw.word) + '">' +
-        '<div class="sw-line"><span class="sw-word">' + esc(sw.word) + '</span><span class="sw-mean">' + esc(sw.meaning) + '</span></div>' +
-        '<div class="sw-sent">' + highlightWord(sw.sentence, sw.word) + '</div>' +
+        '<div class="sw-line"><span class="sw-word">' + esc(sw.word) + '</span><span class="sw-mean">' + esc(sw.meaning) + '</span>' + enSpkBtn(sw.word) + '</div>' +
+        '<div class="sw-sent-row"><div class="sw-sent">' + highlightWord(sw.sentence, sw.word) + '</div>' + enSpkBtn(sw.sentence) + '</div>' +
         '<div class="read-row" role="group" aria-label="' + esc(sw.word) + ' 3회 읽기 체크">' +
           '<span class="read-label">3회 읽기</span>' +
           '<button type="button" class="read-dot" data-n="1" aria-label="' + esc(sw.word) + ' 1번 읽음">1</button>' +

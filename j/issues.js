@@ -140,12 +140,12 @@ window.J_ISSUES =
    {
     "id": "p1",
     "badge": "파닉스 1",
-    "title": "첫소리 알파벳 찾기",
-    "instruction": "뜻을 보고 빈칸에 들어갈 첫소리 알파벳을 골라 보세요!",
+    "title": "First & Ending Sounds",
+    "instruction": "Tap 🔊, listen to the word, and choose the missing letter!",
     "items": [
      {
       "id": "p1-0",
-      "q": "① 달 ( _ oon )",
+      "q": "① _ oon  (first sound)",
       "options": [
        "m",
        "s",
@@ -156,7 +156,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-1",
-      "q": "② 해 ( _ un )",
+      "q": "② _ un  (first sound)",
       "options": [
        "b",
        "s",
@@ -167,7 +167,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-2",
-      "q": "③ 고양이 ( _ at )",
+      "q": "③ _ at  (first sound)",
       "options": [
        "c",
        "f",
@@ -178,7 +178,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-3",
-      "q": "④ 강아지 ( _ og )",
+      "q": "④ _ og  (first sound)",
       "options": [
        "m",
        "d",
@@ -189,7 +189,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-4",
-      "q": "⑤ 물고기 ( _ ish )",
+      "q": "⑤ _ ish  (first sound)",
       "options": [
        "f",
        "h",
@@ -200,7 +200,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-5",
-      "q": "⑥ 방망이 ( _ at )",
+      "q": "⑥ _ at  (first sound)",
       "options": [
        "b",
        "g",
@@ -214,12 +214,12 @@ window.J_ISSUES =
    {
     "id": "p2",
     "badge": "파닉스 2",
-    "title": "가운데 짧은 모음 (a, e, i, o, u)",
-    "instruction": "소리 내어 읽고 빈칸에 알맞은 모음을 골라 보세요!",
+    "title": "Missing Vowel (a, e, i, o, u)",
+    "instruction": "Tap 🔊, listen to the word, and pick the missing vowel!",
     "items": [
      {
       "id": "p2-0",
-      "q": "① c  ___  t  (고양이)",
+      "q": "① c  ___  t",
       "options": [
        "a",
        "e",
@@ -232,7 +232,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-1",
-      "q": "② b  ___  d  (침대)",
+      "q": "② b  ___  d",
       "options": [
        "a",
        "e",
@@ -245,7 +245,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-2",
-      "q": "③ p  ___  g  (돼지)",
+      "q": "③ p  ___  g",
       "options": [
        "a",
        "e",
@@ -258,7 +258,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-3",
-      "q": "④ d  ___  g  (강아지)",
+      "q": "④ d  ___  g",
       "options": [
        "a",
        "e",
@@ -271,7 +271,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-4",
-      "q": "⑤ s  ___  n  (태양)",
+      "q": "⑤ s  ___  n",
       "options": [
        "a",
        "e",
@@ -284,7 +284,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-5",
-      "q": "⑥ h  ___  t  (모자)",
+      "q": "⑥ h  ___  t",
       "options": [
        "a",
        "e",
@@ -300,62 +300,62 @@ window.J_ISSUES =
    {
     "id": "p3",
     "badge": "파닉스 3",
-    "title": "끝소리 라임 짝꿍 찾기",
-    "instruction": "끝소리가 비슷하게 들리는 짝꿍을 골라 보세요!",
+    "title": "Rhyming Pairs",
+    "instruction": "Pick the word that rhymes!",
     "items": [
      {
       "id": "p3-0",
-      "q": "① cat (고양이)와 끝소리가 같은 낱말은?",
+      "q": "① Which word rhymes with cat?",
       "options": [
-       "bat (방망이)",
-       "red (빨강)",
-       "big (크다)"
+       "bat",
+       "red",
+       "big"
       ],
-      "answer": "bat (방망이)",
+      "answer": "bat",
       "explain": "cat과 bat는 둘 다 '-at(앳)' 소리로 끝나요. 라임 짝꿍!"
      },
      {
       "id": "p3-1",
-      "q": "② bed (침대)와 끝소리가 같은 낱말은?",
+      "q": "② Which word rhymes with bed?",
       "options": [
-       "red (빨강)",
-       "run (달리다)",
-       "mat (매트)"
+       "red",
+       "run",
+       "mat"
       ],
-      "answer": "red (빨강)",
+      "answer": "red",
       "explain": "bed와 red는 둘 다 '-ed(엣)' 소리로 끝나요."
      },
      {
       "id": "p3-2",
-      "q": "③ pig (돼지)와 끝소리가 같은 낱말은?",
+      "q": "③ Which word rhymes with pig?",
       "options": [
-       "big (크다)",
-       "run (달리다)",
-       "mat (매트)"
+       "big",
+       "run",
+       "mat"
       ],
-      "answer": "big (크다)",
+      "answer": "big",
       "explain": "pig와 big은 둘 다 '-ig(잇)' 소리로 끝나요."
      },
      {
       "id": "p3-3",
-      "q": "④ sun (태양)과 끝소리가 같은 낱말은?",
+      "q": "④ Which word rhymes with sun?",
       "options": [
-       "run (달리다)",
-       "bat (방망이)",
-       "red (빨강)"
+       "run",
+       "bat",
+       "red"
       ],
-      "answer": "run (달리다)",
+      "answer": "run",
       "explain": "sun과 run은 둘 다 '-un(언)' 소리로 끝나요."
      },
      {
       "id": "p3-4",
-      "q": "⑤ hat (모자)와 끝소리가 같은 낱말은?",
+      "q": "⑤ Which word rhymes with hat?",
       "options": [
-       "mat (매트)",
-       "big (크다)",
-       "red (빨강)"
+       "mat",
+       "big",
+       "red"
       ],
-      "answer": "mat (매트)",
+      "answer": "mat",
       "explain": "hat과 mat는 둘 다 '-at(앳)' 소리로 끝나요. bat는 cat의 짝이라서 hat은 mat와 짝꿍!"
      }
     ]
@@ -363,12 +363,12 @@ window.J_ISSUES =
    {
     "id": "p4",
     "badge": "파닉스 4",
-    "title": "소리 내어 읽고 뜻 찾기",
-    "instruction": "3번씩 크게 읽고 알맞은 뜻을 골라 보세요! 공책에 한 번 써 보면 더 좋아요.",
+    "title": "Read & Match",
+    "instruction": "Read the English word and choose the matching meaning!",
     "items": [
      {
       "id": "p4-0",
-      "q": "① moon (문) — 뜻은 무엇일까요?",
+      "q": "① moon — What does it mean?",
       "options": [
        "달",
        "해",
@@ -379,7 +379,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-1",
-      "q": "② sun (선) — 뜻은 무엇일까요?",
+      "q": "② sun — What does it mean?",
       "options": [
        "해",
        "빨강",
@@ -390,7 +390,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-2",
-      "q": "③ cat (캣) — 뜻은 무엇일까요?",
+      "q": "③ cat — What does it mean?",
       "options": [
        "고양이",
        "강아지",
@@ -401,7 +401,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-3",
-      "q": "④ red (레드) — 뜻은 무엇일까요?",
+      "q": "④ red — What does it mean?",
       "options": [
        "빨강",
        "달",
@@ -412,7 +412,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-4",
-      "q": "⑤ big (빅) — 뜻은 무엇일까요?",
+      "q": "⑤ big — What does it mean?",
       "options": [
        "크다",
        "작다",
@@ -642,12 +642,12 @@ window.J_ISSUES =
    {
     "id": "p1",
     "badge": "파닉스 1",
-    "title": "첫소리 / 끝소리 고르기",
-    "instruction": "뜻을 보고 빈칸에 들어갈 첫소리나 끝소리 알파벳을 골라 보세요!",
+    "title": "First & Ending Sounds",
+    "instruction": "Tap 🔊, listen to the word, and choose the missing letter!",
     "items": [
      {
       "id": "p1-0",
-      "q": "① 지도 ( _ ap ) — 첫소리",
+      "q": "① _ ap  (first sound)",
       "options": [
        "m",
        "b",
@@ -658,7 +658,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-1",
-      "q": "② 암탉 ( he _ ) — 끝소리",
+      "q": "② he _  (ending sound)",
       "options": [
        "n",
        "p",
@@ -669,7 +669,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-2",
-      "q": "③ 잼 ( _ am ) — 첫소리",
+      "q": "③ _ am  (first sound)",
       "options": [
        "j",
        "g",
@@ -680,7 +680,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-3",
-      "q": "④ 컵 ( cu _ ) — 끝소리",
+      "q": "④ cu _  (ending sound)",
       "options": [
        "p",
        "b",
@@ -691,7 +691,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-4",
-      "q": "⑤ 염소 ( _ oat ) — 첫소리",
+      "q": "⑤ _ oat  (first sound)",
       "options": [
        "g",
        "c",
@@ -702,7 +702,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-5",
-      "q": "⑥ 여우 ( fo _ ) — 끝소리",
+      "q": "⑥ fo _  (ending sound)",
       "options": [
        "x",
        "s",
@@ -716,12 +716,12 @@ window.J_ISSUES =
    {
     "id": "p2",
     "badge": "파닉스 2",
-    "title": "가운데 짧은 모음 (a, e, i, o, u)",
-    "instruction": "소리 내어 읽고 빈칸에 알맞은 모음을 골라 보세요! ★ hat은 '햇'(a), hut은 '헛'(u)!",
+    "title": "Missing Vowel (a, e, i, o, u)",
+    "instruction": "Tap 🔊, listen to the word, and pick the missing vowel!",
     "items": [
      {
       "id": "p2-0",
-      "q": "① h ___ t  (모자)",
+      "q": "① h ___ t",
       "options": [
        "a",
        "e",
@@ -734,7 +734,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-1",
-      "q": "② h ___ t  (오두막)",
+      "q": "② h ___ t",
       "options": [
        "a",
        "e",
@@ -747,7 +747,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-2",
-      "q": "③ b ___ g  (가방)",
+      "q": "③ b ___ g",
       "options": [
        "a",
        "e",
@@ -760,7 +760,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-3",
-      "q": "④ p ___ n  (펜)",
+      "q": "④ p ___ n",
       "options": [
        "a",
        "e",
@@ -773,7 +773,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-4",
-      "q": "⑤ s ___ x  (여섯)",
+      "q": "⑤ s ___ x",
       "options": [
        "a",
        "e",
@@ -786,7 +786,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-5",
-      "q": "⑥ b ___ x  (상자)",
+      "q": "⑥ b ___ x",
       "options": [
        "a",
        "e",
@@ -802,62 +802,62 @@ window.J_ISSUES =
    {
     "id": "p3",
     "badge": "파닉스 3",
-    "title": "라임(Rhyming) 짝꿍 찾기",
-    "instruction": "끝소리가 비슷하게 들리는 짝꿍을 골라 보세요!",
+    "title": "Rhyming Pairs",
+    "instruction": "Pick the word that rhymes!",
     "items": [
      {
       "id": "p3-0",
-      "q": "① map (지도)와 끝소리가 같은 낱말은?",
+      "q": "① Which word rhymes with map?",
       "options": [
-       "cap (야구 모자)",
-       "pen (펜)",
-       "mix (섞다)"
+       "cap",
+       "pen",
+       "mix"
       ],
-      "answer": "cap (야구 모자)",
+      "answer": "cap",
       "explain": "map과 cap은 둘 다 '-ap(앱)' 소리로 끝나요. 라임 짝꿍!"
      },
      {
       "id": "p3-1",
-      "q": "② hen (암탉)와 끝소리가 같은 낱말은?",
+      "q": "② Which word rhymes with hen?",
       "options": [
-       "cap (야구 모자)",
-       "pen (펜)",
-       "fox (여우)"
+       "cap",
+       "pen",
+       "fox"
       ],
-      "answer": "pen (펜)",
+      "answer": "pen",
       "explain": "hen과 pen은 둘 다 '-en(엔)' 소리로 끝나요."
      },
      {
       "id": "p3-2",
-      "q": "③ six (여섯)와 끝소리가 같은 낱말은?",
+      "q": "③ Which word rhymes with six?",
       "options": [
-       "mix (섞다)",
-       "pup (강아지)",
-       "pen (펜)"
+       "mix",
+       "pup",
+       "pen"
       ],
-      "answer": "mix (섞다)",
+      "answer": "mix",
       "explain": "six와 mix는 둘 다 '-ix(익스)' 소리로 끝나요."
      },
      {
       "id": "p3-3",
-      "q": "④ box (상자)와 끝소리가 같은 낱말은?",
+      "q": "④ Which word rhymes with box?",
       "options": [
-       "fox (여우)",
-       "cap (야구 모자)",
-       "pup (강아지)"
+       "fox",
+       "cap",
+       "pup"
       ],
-      "answer": "fox (여우)",
+      "answer": "fox",
       "explain": "box와 fox는 둘 다 '-ox(옥스)' 소리로 끝나요."
      },
      {
       "id": "p3-4",
-      "q": "⑤ cup (컵)와 끝소리가 같은 낱말은?",
+      "q": "⑤ Which word rhymes with cup?",
       "options": [
-       "pup (강아지)",
-       "mix (섞다)",
-       "pen (펜)"
+       "pup",
+       "mix",
+       "pen"
       ],
-      "answer": "pup (강아지)",
+      "answer": "pup",
       "explain": "cup과 pup은 둘 다 '-up(업)' 소리로 끝나요."
      }
     ]
@@ -865,12 +865,12 @@ window.J_ISSUES =
    {
     "id": "p4",
     "badge": "파닉스 4",
-    "title": "단어와 뜻 연결하기",
-    "instruction": "단어를 소리 내어 읽고 알맞은 뜻을 골라 보세요! see는 '봐요', love는 '좋아해요'예요.",
+    "title": "Read & Match",
+    "instruction": "Read the English word and choose the matching meaning!",
     "items": [
      {
       "id": "p4-0",
-      "q": "① see (씨) — 뜻은 무엇일까요?",
+      "q": "① see — What does it mean?",
       "options": [
        "봐요",
        "좋아해요",
@@ -881,7 +881,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-1",
-      "q": "② love (러브) — 뜻은 무엇일까요?",
+      "q": "② love — What does it mean?",
       "options": [
        "봐요",
        "좋아해요",
@@ -892,7 +892,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-2",
-      "q": "③ hat (햇) — 뜻은 무엇일까요?",
+      "q": "③ hat — What does it mean?",
       "options": [
        "오두막",
        "모자",
@@ -903,7 +903,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-3",
-      "q": "④ hut (헛) — 뜻은 무엇일까요?",
+      "q": "④ hut — What does it mean?",
       "options": [
        "오두막",
        "모자",
@@ -914,7 +914,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-4",
-      "q": "⑤ map (맵) — 뜻은 무엇일까요?",
+      "q": "⑤ map — What does it mean?",
       "options": [
        "지도",
        "펜",
@@ -1164,12 +1164,12 @@ window.J_ISSUES =
    {
     "id": "p1",
     "badge": "파닉스 1",
-    "title": "첫소리 / 끝소리 고르기",
-    "instruction": "뜻을 보고 빈칸에 들어갈 첫소리나 끝소리 알파벳을 골라 보세요! (어제 배운 N~S 복습)",
+    "title": "First & Ending Sounds",
+    "instruction": "Tap 🔊, listen to the word, and choose the missing letter!",
     "items": [
      {
       "id": "p1-0",
-      "q": "① 밤 ( _ ight ) — 첫소리",
+      "q": "① _ ight  (first sound)",
       "options": [
        "n",
        "m",
@@ -1180,7 +1180,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-1",
-      "q": "② 돼지 ( _ ig ) — 첫소리",
+      "q": "② _ ig  (first sound)",
       "options": [
        "b",
        "p",
@@ -1191,7 +1191,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-2",
-      "q": "③ 여왕 ( _ ueen ) — 첫소리",
+      "q": "③ _ ueen  (first sound)",
       "options": [
        "q",
        "g",
@@ -1202,7 +1202,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-3",
-      "q": "④ 토끼 ( _ abbit ) — 첫소리",
+      "q": "④ _ abbit  (first sound)",
       "options": [
        "r",
        "l",
@@ -1213,7 +1213,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-4",
-      "q": "⑤ 해 ( su _ ) — 끝소리",
+      "q": "⑤ su _  (ending sound)",
       "options": [
        "n",
        "m",
@@ -1224,7 +1224,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-5",
-      "q": "⑥ 별 ( sta _ ) — 끝소리",
+      "q": "⑥ sta _  (ending sound)",
       "options": [
        "r",
        "n",
@@ -1238,12 +1238,12 @@ window.J_ISSUES =
    {
     "id": "p2",
     "badge": "파닉스 2",
-    "title": "빈 모음 채우기 (a, e, i, o, u)",
-    "instruction": "소리 내어 읽고 빈칸에 알맞은 모음을 골라 보세요! ★ net '넷'(e) ≠ nut '넛'(u)",
+    "title": "Missing Vowel (a, e, i, o, u)",
+    "instruction": "Tap 🔊, listen to the word, and pick the missing vowel!",
     "items": [
      {
       "id": "p2-0",
-      "q": "① n ___ t  (그물)",
+      "q": "① n ___ t",
       "options": [
        "a",
        "e",
@@ -1256,7 +1256,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-1",
-      "q": "② n ___ t  (호두)",
+      "q": "② n ___ t",
       "options": [
        "a",
        "e",
@@ -1269,7 +1269,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-2",
-      "q": "③ p ___ n  (펜)",
+      "q": "③ p ___ n",
       "options": [
        "a",
        "e",
@@ -1282,7 +1282,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-3",
-      "q": "④ r ___ d  (빨간)",
+      "q": "④ r ___ d",
       "options": [
        "a",
        "e",
@@ -1295,7 +1295,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-4",
-      "q": "⑤ ___ x  (황소)",
+      "q": "⑤ ___ x",
       "options": [
        "a",
        "e",
@@ -1308,7 +1308,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-5",
-      "q": "⑥ s ___ n  (해)",
+      "q": "⑥ s ___ n",
       "options": [
        "a",
        "e",
@@ -1324,62 +1324,62 @@ window.J_ISSUES =
    {
     "id": "p3",
     "badge": "파닉스 3",
-    "title": "라임(Rhyming) 짝꿍 찾기",
-    "instruction": "끝소리가 비슷하게 들리는 짝꿍을 골라 보세요!",
+    "title": "Rhyming Pairs",
+    "instruction": "Pick the word that rhymes!",
     "items": [
      {
       "id": "p3-0",
-      "q": "① nut (호두)와 끝소리가 같은 낱말은?",
+      "q": "① Which word rhymes with nut?",
       "options": [
-       "hut (오두막)",
-       "pig (돼지)",
-       "red (빨간)"
+       "hut",
+       "pig",
+       "red"
       ],
-      "answer": "hut (오두막)",
+      "answer": "hut",
       "explain": "nut과 hut은 둘 다 '-ut(엇)' 소리로 끝나요. 라임 짝꿍!"
      },
      {
       "id": "p3-1",
-      "q": "② pig (돼지)와 끝소리가 같은 낱말은?",
+      "q": "② Which word rhymes with pig?",
       "options": [
-       "big (크다)",
-       "box (상자)",
-       "sun (해)"
+       "big",
+       "box",
+       "sun"
       ],
-      "answer": "big (크다)",
+      "answer": "big",
       "explain": "pig와 big은 둘 다 '-ig(익)' 소리로 끝나요."
      },
      {
       "id": "p3-2",
-      "q": "③ red (빨간)와 끝소리가 같은 낱말은?",
+      "q": "③ Which word rhymes with red?",
       "options": [
-       "bed (침대)",
-       "run (달리다)",
-       "nut (호두)"
+       "bed",
+       "run",
+       "nut"
       ],
-      "answer": "bed (침대)",
+      "answer": "bed",
       "explain": "red와 bed는 둘 다 '-ed(에드)' 소리로 끝나요."
      },
      {
       "id": "p3-3",
-      "q": "④ sun (해)와 끝소리가 같은 낱말은?",
+      "q": "④ Which word rhymes with sun?",
       "options": [
-       "run (달리다)",
-       "big (크다)",
-       "box (상자)"
+       "run",
+       "big",
+       "box"
       ],
-      "answer": "run (달리다)",
+      "answer": "run",
       "explain": "sun과 run은 둘 다 '-un(언)' 소리로 끝나요."
      },
      {
       "id": "p3-4",
-      "q": "⑤ ox (황소)와 끝소리가 같은 낱말은?",
+      "q": "⑤ Which word rhymes with ox?",
       "options": [
-       "box (상자)",
-       "bed (침대)",
-       "hut (오두막)"
+       "box",
+       "bed",
+       "hut"
       ],
-      "answer": "box (상자)",
+      "answer": "box",
       "explain": "ox와 box는 둘 다 '-ox(옥스)' 소리로 끝나요."
      }
     ]
@@ -1387,12 +1387,12 @@ window.J_ISSUES =
    {
     "id": "p4",
     "badge": "파닉스 4",
-    "title": "단어와 뜻 연결하기",
-    "instruction": "단어를 소리 내어 읽고 알맞은 뜻을 골라 보세요! see는 '봐요', love는 '좋아해요'예요.",
+    "title": "Read & Match",
+    "instruction": "Read the English word and choose the matching meaning!",
     "items": [
      {
       "id": "p4-0",
-      "q": "① see (씨) — 뜻은 무엇일까요?",
+      "q": "① see — What does it mean?",
       "options": [
        "봐요",
        "좋아해요",
@@ -1403,7 +1403,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-1",
-      "q": "② love (러브) — 뜻은 무엇일까요?",
+      "q": "② love — What does it mean?",
       "options": [
        "봐요",
        "좋아해요",
@@ -1414,7 +1414,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-2",
-      "q": "③ hat (햇) — 뜻은 무엇일까요?",
+      "q": "③ hat — What does it mean?",
       "options": [
        "오두막",
        "모자",
@@ -1425,7 +1425,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-3",
-      "q": "④ rabbit (래빗) — 뜻은 무엇일까요?",
+      "q": "④ rabbit — What does it mean?",
       "options": [
        "토끼",
        "여왕",
@@ -1436,7 +1436,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-4",
-      "q": "⑤ octopus (옥토퍼스) — 뜻은 무엇일까요?",
+      "q": "⑤ octopus — What does it mean?",
       "options": [
        "문어",
        "황소",
@@ -1658,8 +1658,7 @@ window.J_ISSUES =
    }
   ],
   "noEnglishNote": ""
- }
-,
+ },
  {
   "id": "2026-12-24",
   "no": 6,
@@ -1702,12 +1701,12 @@ window.J_ISSUES =
    {
     "id": "p1",
     "badge": "파닉스 1",
-    "title": "첫소리 / 끝소리 고르기",
-    "instruction": "뜻을 보고 빈칸에 들어갈 첫소리나 끝소리 알파벳을 골라 보세요! (T~Z 새 소리)",
+    "title": "First & Ending Sounds",
+    "instruction": "Tap 🔊, listen to the word, and choose the missing letter!",
     "items": [
      {
       "id": "p1-0",
-      "q": "① 호랑이 ( _ iger ) — 첫소리",
+      "q": "① _ iger  (first sound)",
       "options": [
        "t",
        "p",
@@ -1718,7 +1717,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-1",
-      "q": "② 우산 ( _ mbrella ) — 첫소리",
+      "q": "② _ mbrella  (first sound)",
       "options": [
        "u",
        "a",
@@ -1729,7 +1728,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-2",
-      "q": "③ 노란색 ( _ ellow ) — 첫소리",
+      "q": "③ _ ellow  (first sound)",
       "options": [
        "y",
        "j",
@@ -1740,7 +1739,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-3",
-      "q": "④ 얼룩말 ( _ ebra ) — 첫소리",
+      "q": "④ _ ebra  (first sound)",
       "options": [
        "z",
        "s",
@@ -1751,7 +1750,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-4",
-      "q": "⑤ 여우 ( fo _ ) — 끝소리",
+      "q": "⑤ fo _  (ending sound)",
       "options": [
        "x",
        "s",
@@ -1762,7 +1761,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-5",
-      "q": "⑥ 바이올린 ( _ iolin ) — 첫소리",
+      "q": "⑥ _ iolin  (first sound)",
       "options": [
        "v",
        "b",
@@ -1776,12 +1775,12 @@ window.J_ISSUES =
    {
     "id": "p2",
     "badge": "파닉스 2",
-    "title": "빈 모음 채우기 (a, e, i, o, u)",
-    "instruction": "소리 내어 읽고 빈칸에 알맞은 모음을 골라 보세요! ★ net '넷'(e) ≠ nut '넛'(u) 복습",
+    "title": "Missing Vowel (a, e, i, o, u)",
+    "instruction": "Tap 🔊, listen to the word, and pick the missing vowel!",
     "items": [
      {
       "id": "p2-0",
-      "q": "① t ___ ger  (호랑이)",
+      "q": "① t ___ ger",
       "options": [
        "a",
        "e",
@@ -1794,7 +1793,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-1",
-      "q": "② b ___ x  (상자)",
+      "q": "② b ___ x",
       "options": [
        "a",
        "e",
@@ -1807,7 +1806,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-2",
-      "q": "③ f ___ x  (여우)",
+      "q": "③ f ___ x",
       "options": [
        "a",
        "e",
@@ -1820,7 +1819,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-3",
-      "q": "④ w ___ ter  (물)",
+      "q": "④ w ___ ter",
       "options": [
        "a",
        "e",
@@ -1833,7 +1832,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-4",
-      "q": "⑤ n ___ t  (그물)",
+      "q": "⑤ n ___ t",
       "options": [
        "a",
        "e",
@@ -1846,7 +1845,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-5",
-      "q": "⑥ n ___ t  (호두)",
+      "q": "⑥ n ___ t",
       "options": [
        "a",
        "e",
@@ -1862,62 +1861,62 @@ window.J_ISSUES =
    {
     "id": "p3",
     "badge": "파닉스 3",
-    "title": "라임(Rhyming) 짝꿍 찾기",
-    "instruction": "끝소리가 비슷하게 들리는 짝꿍을 골라 보세요!",
+    "title": "Rhyming Pairs",
+    "instruction": "Pick the word that rhymes!",
     "items": [
      {
       "id": "p3-0",
-      "q": "① fox (여우)와 끝소리가 같은 낱말은?",
+      "q": "① Which word rhymes with fox?",
       "options": [
-       "box (상자)",
-       "cat (고양이)",
-       "sun (해)"
+       "box",
+       "cat",
+       "sun"
       ],
-      "answer": "box (상자)",
+      "answer": "box",
       "explain": "fox와 box는 둘 다 '-ox(옥스)' 소리로 끝나요. 라임 짝꿍!"
      },
      {
       "id": "p3-1",
-      "q": "② hat (모자)와 끝소리가 같은 낱말은?",
+      "q": "② Which word rhymes with hat?",
       "options": [
-       "cat (고양이)",
-       "bed (침대)",
-       "pig (돼지)"
+       "cat",
+       "bed",
+       "pig"
       ],
-      "answer": "cat (고양이)",
+      "answer": "cat",
       "explain": "hat과 cat은 둘 다 '-at(앳)' 소리로 끝나요. hat은 '햇', hut(오두막)과 헷갈리지 마세요!"
      },
      {
       "id": "p3-2",
-      "q": "③ net (그물)와 끝소리가 같은 낱말은?",
+      "q": "③ Which word rhymes with net?",
       "options": [
-       "wet (젖은)",
-       "run (달리다)",
-       "box (상자)"
+       "wet",
+       "run",
+       "box"
       ],
-      "answer": "wet (젖은)",
+      "answer": "wet",
       "explain": "net과 wet은 둘 다 '-et(엣)' 소리로 끝나요."
      },
      {
       "id": "p3-3",
-      "q": "④ sun (해)와 끝소리가 같은 낱말은?",
+      "q": "④ Which word rhymes with sun?",
       "options": [
-       "run (달리다)",
-       "three (셋)",
-       "wet (젖은)"
+       "run",
+       "three",
+       "wet"
       ],
-      "answer": "run (달리다)",
+      "answer": "run",
       "explain": "sun과 run은 둘 다 '-un(언)' 소리로 끝나요."
      },
      {
       "id": "p3-4",
-      "q": "⑤ tree (나무)와 끝소리가 같은 낱말은?",
+      "q": "⑤ Which word rhymes with tree?",
       "options": [
-       "three (셋)",
-       "cat (고양이)",
-       "fox (여우)"
+       "three",
+       "cat",
+       "fox"
       ],
-      "answer": "three (셋)",
+      "answer": "three",
       "explain": "tree와 three는 둘 다 '-ee(이)' 소리로 끝나요."
      }
     ]
@@ -1925,12 +1924,12 @@ window.J_ISSUES =
    {
     "id": "p4",
     "badge": "파닉스 4",
-    "title": "단어와 뜻 연결하기",
-    "instruction": "단어를 소리 내어 읽고 알맞은 뜻을 골라 보세요! rabbit(R)·see vs love·hat/hut 복습",
+    "title": "Read & Match",
+    "instruction": "Read the English word and choose the matching meaning!",
     "items": [
      {
       "id": "p4-0",
-      "q": "① rabbit (래빗) — 뜻은 무엇일까요?",
+      "q": "① rabbit — What does it mean?",
       "options": [
        "토끼",
        "여우",
@@ -1941,7 +1940,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-1",
-      "q": "② see (씨) — 뜻은 무엇일까요?",
+      "q": "② see — What does it mean?",
       "options": [
        "봐요",
        "좋아해요",
@@ -1952,7 +1951,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-2",
-      "q": "③ love (러브) — 뜻은 무엇일까요?",
+      "q": "③ love — What does it mean?",
       "options": [
        "봐요",
        "좋아해요",
@@ -1963,7 +1962,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-3",
-      "q": "④ hut (헛) — 뜻은 무엇일까요?",
+      "q": "④ hut — What does it mean?",
       "options": [
        "모자",
        "오두막",
@@ -1974,7 +1973,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-4",
-      "q": "⑤ tiger (타이거) — 뜻은 무엇일까요?",
+      "q": "⑤ tiger — What does it mean?",
       "options": [
        "사자",
        "호랑이",
@@ -2225,8 +2224,7 @@ window.J_ISSUES =
    "meaning": "아주 멀고 큰 일도 작은 첫 걸음부터 시작한다는 뜻이에요.",
    "example": "49년째 날아가는 보이저 1호처럼, 우리도 매일 한 걸음씩!"
   }
- }
-,
+ },
  {
   "id": "2026-12-25",
   "no": 7,
@@ -2269,12 +2267,12 @@ window.J_ISSUES =
    {
     "id": "p1",
     "badge": "파닉스 1",
-    "title": "첫소리 / 끝소리 고르기",
-    "instruction": "뜻을 보고 빈칸에 들어갈 첫소리나 끝소리 알파벳을 골라 보세요! (12/24 배울 T~Z 복습)",
+    "title": "First & Ending Sounds",
+    "instruction": "Tap 🔊, listen to the word, and choose the missing letter!",
     "items": [
      {
       "id": "p1-0",
-      "q": "① 나무 ( _ ree ) — 첫소리",
+      "q": "① _ ree  (first sound)",
       "options": [
        "t",
        "p",
@@ -2285,7 +2283,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-1",
-      "q": "② 위로 ( _ p ) — 첫소리",
+      "q": "② _ p  (first sound)",
       "options": [
        "u",
        "a",
@@ -2296,7 +2294,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-2",
-      "q": "③ 밴 ( _ an ) — 첫소리",
+      "q": "③ _ an  (first sound)",
       "options": [
        "v",
        "b",
@@ -2307,7 +2305,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-3",
-      "q": "④ 창문 ( _ indow ) — 첫소리",
+      "q": "④ _ indow  (first sound)",
       "options": [
        "w",
        "m",
@@ -2318,7 +2316,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-4",
-      "q": "⑤ 상자 ( bo _ ) — 끝소리",
+      "q": "⑤ bo _  (ending sound)",
       "options": [
        "x",
        "s",
@@ -2329,7 +2327,7 @@ window.J_ISSUES =
      },
      {
       "id": "p1-5",
-      "q": "⑥ 동물원 ( _ oo ) — 첫소리",
+      "q": "⑥ _ oo  (first sound)",
       "options": [
        "z",
        "s",
@@ -2343,12 +2341,12 @@ window.J_ISSUES =
    {
     "id": "p2",
     "badge": "파닉스 2",
-    "title": "빈 모음 채우기 (a, e, i, o, u)",
-    "instruction": "소리 내어 읽고 빈칸에 알맞은 모음을 골라 보세요! ★ 12/22 복습 N~S + 오늘 T~Z",
+    "title": "Missing Vowel (a, e, i, o, u)",
+    "instruction": "Tap 🔊, listen to the word, and pick the missing vowel!",
     "items": [
      {
       "id": "p2-0",
-      "q": "① b ___ x  (상자)",
+      "q": "① b ___ x",
       "options": [
        "a",
        "e",
@@ -2361,7 +2359,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-1",
-      "q": "② v ___ n  (밴)",
+      "q": "② v ___ n",
       "options": [
        "a",
        "e",
@@ -2374,7 +2372,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-2",
-      "q": "③ ___ p  (위로)",
+      "q": "③ ___ p",
       "options": [
        "a",
        "e",
@@ -2387,7 +2385,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-3",
-      "q": "④ n ___ ght  (밤)",
+      "q": "④ n ___ ght",
       "options": [
        "a",
        "e",
@@ -2400,7 +2398,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-4",
-      "q": "⑤ r ___ d  (빨간)",
+      "q": "⑤ r ___ d",
       "options": [
        "a",
        "e",
@@ -2413,7 +2411,7 @@ window.J_ISSUES =
      },
      {
       "id": "p2-5",
-      "q": "⑥ s ___ n  (해)",
+      "q": "⑥ s ___ n",
       "options": [
        "a",
        "e",
@@ -2429,62 +2427,62 @@ window.J_ISSUES =
    {
     "id": "p3",
     "badge": "파닉스 3",
-    "title": "라임(Rhyming) 짝꿍 찾기",
-    "instruction": "끝소리가 비슷하게 들리는 짝꿍을 골라 보세요!",
+    "title": "Rhyming Pairs",
+    "instruction": "Pick the word that rhymes!",
     "items": [
      {
       "id": "p3-0",
-      "q": "① van (밴)과 끝소리가 같은 낱말은?",
+      "q": "① Which word rhymes with van?",
       "options": [
-       "can (할 수 있다)",
-       "fox (여우)",
-       "tree (나무)"
+       "can",
+       "fox",
+       "tree"
       ],
-      "answer": "can (할 수 있다)",
+      "answer": "can",
       "explain": "van과 can은 둘 다 '-an(앤)' 소리로 끝나요. 라임 짝꿍!"
      },
      {
       "id": "p3-1",
-      "q": "② box (상자)와 끝소리가 같은 낱말은?",
+      "q": "② Which word rhymes with box?",
       "options": [
-       "fox (여우)",
-       "green (초록)",
-       "night (밤)"
+       "fox",
+       "green",
+       "night"
       ],
-      "answer": "fox (여우)",
+      "answer": "fox",
       "explain": "box와 fox는 둘 다 '-ox(옥스)' 소리로 끝나요."
      },
      {
       "id": "p3-2",
-      "q": "③ tree (나무)와 끝소리가 같은 낱말은?",
+      "q": "③ Which word rhymes with tree?",
       "options": [
-       "three (셋)",
-       "can (할 수 있다)",
-       "light (빛)"
+       "three",
+       "can",
+       "light"
       ],
-      "answer": "three (셋)",
+      "answer": "three",
       "explain": "tree와 three는 둘 다 '-ee(이)' 소리로 끝나요."
      },
      {
       "id": "p3-3",
-      "q": "④ night (밤)과 끝소리가 같은 낱말은?",
+      "q": "④ Which word rhymes with night?",
       "options": [
-       "light (빛)",
-       "queen (여왕)",
-       "box (상자)"
+       "light",
+       "queen",
+       "box"
       ],
-      "answer": "light (빛)",
+      "answer": "light",
       "explain": "night와 light는 둘 다 '-ight(아이트)' 소리로 끝나요."
      },
      {
       "id": "p3-4",
-      "q": "⑤ queen (여왕)과 끝소리가 같은 낱말은?",
+      "q": "⑤ Which word rhymes with queen?",
       "options": [
-       "green (초록)",
-       "tree (나무)",
-       "fox (여우)"
+       "green",
+       "tree",
+       "fox"
       ],
-      "answer": "green (초록)",
+      "answer": "green",
       "explain": "queen과 green은 둘 다 '-een(인)' 소리로 끝나요."
      }
     ]
@@ -2492,12 +2490,12 @@ window.J_ISSUES =
    {
     "id": "p4",
     "badge": "파닉스 4",
-    "title": "단어와 뜻 연결하기",
-    "instruction": "단어를 소리 내어 읽고 알맞은 뜻을 골라 보세요! (12/22 see 복습 + T~Z)",
+    "title": "Read & Match",
+    "instruction": "Read the English word and choose the matching meaning!",
     "items": [
      {
       "id": "p4-0",
-      "q": "① tree (트리) — 뜻은 무엇일까요?",
+      "q": "① tree — What does it mean?",
       "options": [
        "나무",
        "창문",
@@ -2508,7 +2506,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-1",
-      "q": "② window (윈도우) — 뜻은 무엇일까요?",
+      "q": "② window — What does it mean?",
       "options": [
        "창문",
        "문",
@@ -2519,7 +2517,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-2",
-      "q": "③ box (박스) — 뜻은 무엇일까요?",
+      "q": "③ box — What does it mean?",
       "options": [
        "상자",
        "우산",
@@ -2530,7 +2528,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-3",
-      "q": "④ zoo (주) — 뜻은 무엇일까요?",
+      "q": "④ zoo — What does it mean?",
       "options": [
        "동물원",
        "공원",
@@ -2541,7 +2539,7 @@ window.J_ISSUES =
      },
      {
       "id": "p4-4",
-      "q": "⑤ see (씨) — 뜻은 무엇일까요?",
+      "q": "⑤ see — What does it mean?",
       "options": [
        "봐요",
        "좋아해요",
@@ -2786,6 +2784,532 @@ window.J_ISSUES =
    "text": "티끌 모아 태산",
    "meaning": "작은 것도 하나하나 모으면 아주 커진다는 뜻이에요.",
    "example": "1㏊에 1800그루나 되는 어린 구상나무가 모여 180년 된 숲이 됐어요. 정말 티끌 모아 태산이죠!"
+  }
+ },
+ {
+  "id": "2026-12-28",
+  "no": 8,
+  "weekday": "월",
+  "dateLabel": "2026년 12월 28일 (월)",
+  "complete": true,
+  "news": [
+   {
+    "tag": "뉴스 1 · 우주 · NASA 탐사선",
+    "title": "초승달 지구 바다, 햇빛이 반짝!",
+    "body": "NASA의 우주 탐사선 ‘오시리스-아펙스’가 지구에서 약 1,600만 km 떨어진 곳에서 지구를 찍었어요. 지구가 초승달처럼 한쪽만 밝게 보일 때, 바다에 부딪힌 햇빛이 거울처럼 반사돼 반짝이는 모습을 포착했답니다! 이 연구는 12월 16일 유명한 과학책 〈네이처〉에 실렸어요. 멀리 있는 외계 행성에도 바다가 있는지 찾을 수 있는 멋진 힌트가 돼요.",
+    "think": "생각해 봐요: 햇빛이 쨍쨍한 낮과 구름 낀 날 중, 바다는 언제 더 반짝일까요?"
+   },
+   {
+    "tag": "뉴스 2 · 동물 · 신기한 몸",
+    "title": "오징어는 온몸으로 물결을 느껴요!",
+    "body": "우리 귀 속에는 소리를 듣는 아주 작은 털 다발 ‘유모세포’가 있어요. 그런데 과학자들이 아메리카창꼴뚜기를 3차원 현미경으로 자세히 봤더니, 머리와 팔뿐만 아니라 몸통에도 유모세포가 잔뜩 퍼져 있었어요! 몸통 털 다발은 머리보다 5분의 1이나 작지만, 물결이 어디서 오는지 온몸으로 느껴요. 사람 귀 건강을 연구하는 데도 큰 도움이 된대요.",
+    "think": "생각해 봐요: 온몸으로 물결을 느낄 수 있다면 바다에서 어떤 점이 좋을까요?"
+   },
+   {
+    "tag": "뉴스 3 · 환경 · 우리 바다",
+    "title": "우리 바다 보호생물 95종으로 늘었어요!",
+    "body": "해양수산부가 2027년 1월 1일부터 우리 바다에서 꼭 지켜야 할 ‘해양보호생물’ 4종을 새로 더해요. 이름은 분홍염주마디풀, 돌묵상어, 붉은갯도요, 붉은어깨도요예요! 이제 모두 91종에서 95종으로 늘어나요. 보호생물은 잡거나 해치면 안 돼요. 2030년에는 120종까지 늘려서 소중한 바다 친구들을 지킬 계획이에요.",
+    "think": "생각해 봐요: 갯벌을 쉬어 가는 철새를 위해 우리가 할 수 있는 일은 무엇일까요?"
+   }
+  ],
+  "history": [
+   {
+    "tag": "한국사 한 컷 · 12월 28일",
+    "title": "나석주 의사의 용기(1926)",
+    "body": "1926년 12월 28일, 독립운동가 나석주 의사가 우리 땅과 재산을 빼앗던 동양척식주식회사에 맞서 용감하게 나섰어요. 나라의 자유를 지키려 애쓴 마음을 기억해요."
+   },
+   {
+    "tag": "세계사 한 컷 · 12월 28일",
+    "title": "첫 영화 상영(1895)",
+    "body": "1895년 12월 28일, 프랑스 파리에서 뤼미에르 형제가 세계 최초로 사람들에게 ‘영화’를 보여 줬어요. 기차가 화면에 다가오자 관객들이 깜짝 놀랐대요!"
+   }
+  ],
+  "phonics": [
+   {
+    "id": "p1",
+    "badge": "파닉스 1",
+    "title": "First & Ending Sounds",
+    "instruction": "Tap 🔊, listen to the word, and choose the missing letter!",
+    "items": [
+     {
+      "id": "p1-0",
+      "q": "① _ ish  (first sound)",
+      "options": [
+       "f",
+       "b",
+       "p"
+      ],
+      "answer": "f",
+      "explain": "fish(피시)는 물고기! 첫소리 f(프) 소리예요."
+     },
+     {
+      "id": "p1-1",
+      "q": "② _ ater  (first sound)",
+      "options": [
+       "w",
+       "m",
+       "n"
+      ],
+      "answer": "w",
+      "explain": "water(워터)는 물! 첫소리 w(우) 소리예요."
+     },
+     {
+      "id": "p1-2",
+      "q": "③ _ ight  (first sound)",
+      "options": [
+       "l",
+       "r",
+       "t"
+      ],
+      "answer": "l",
+      "explain": "light(라이트)는 빛! 첫소리 l(을) 소리예요."
+     },
+     {
+      "id": "p1-3",
+      "q": "④ _ tar  (first sound)",
+      "options": [
+       "s",
+       "c",
+       "f"
+      ],
+      "answer": "s",
+      "explain": "star(스타)는 별! 첫소리 s(스) 소리예요."
+     },
+     {
+      "id": "p1-4",
+      "q": "⑤ cu _  (ending sound)",
+      "options": [
+       "p",
+       "b",
+       "d"
+      ],
+      "answer": "p",
+      "explain": "cup(컵)은 컵! 끝소리 p(프) 소리예요."
+     },
+     {
+      "id": "p1-5",
+      "q": "⑥ ne _  (ending sound)",
+      "options": [
+       "t",
+       "n",
+       "m"
+      ],
+      "answer": "t",
+      "explain": "net(넷)은 그물! 끝소리 t(트) 소리예요."
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "badge": "파닉스 2",
+    "title": "Missing Vowel (a, e, i, o, u)",
+    "instruction": "Tap 🔊 and choose the missing vowel!",
+    "items": [
+     {
+      "id": "p2-0",
+      "q": "① f ___ sh",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "i",
+      "explain": "f + i + sh = fish! 물고기예요."
+     },
+     {
+      "id": "p2-1",
+      "q": "② w ___ t",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "e",
+      "explain": "w + e + t = wet! 젖은 거예요."
+     },
+     {
+      "id": "p2-2",
+      "q": "③ c ___ p",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "u",
+      "explain": "c + u + p = cup! 컵이에요."
+     },
+     {
+      "id": "p2-3",
+      "q": "④ m ___ p",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "a",
+      "explain": "m + a + p = map! 지도예요."
+     },
+     {
+      "id": "p2-4",
+      "q": "⑤ s ___ x",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "i",
+      "explain": "s + i + x = six! 숫자 6이에요."
+     },
+     {
+      "id": "p2-5",
+      "q": "⑥ f ___ x",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "o",
+      "explain": "f + o + x = fox! 여우예요."
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "badge": "파닉스 3",
+    "title": "Rhyming Pairs",
+    "instruction": "Tap 🔊 and pick the word with the same ending sound!",
+    "items": [
+     {
+      "id": "p3-0",
+      "q": "① Which word rhymes with fish?",
+      "options": [
+       "wish",
+       "sun",
+       "cup"
+      ],
+      "answer": "wish",
+      "explain": "fish와 wish는 둘 다 '-ish(이시)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-1",
+      "q": "② Which word rhymes with sun?",
+      "options": [
+       "run",
+       "map",
+       "six"
+      ],
+      "answer": "run",
+      "explain": "sun과 run은 둘 다 '-un(언)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-2",
+      "q": "③ Which word rhymes with wet?",
+      "options": [
+       "net",
+       "fox",
+       "dog"
+      ],
+      "answer": "net",
+      "explain": "wet과 net은 둘 다 '-et(엣)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-3",
+      "q": "④ Which word rhymes with map?",
+      "options": [
+       "cap",
+       "bed",
+       "nut"
+      ],
+      "answer": "cap",
+      "explain": "map과 cap은 둘 다 '-ap(앱)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-4",
+      "q": "⑤ Which word rhymes with six?",
+      "options": [
+       "mix",
+       "bag",
+       "top"
+      ],
+      "answer": "mix",
+      "explain": "six와 mix는 둘 다 '-ix(익스)' 소리로 끝나요!"
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "badge": "파닉스 4",
+    "title": "Read & Match",
+    "instruction": "Tap 🔊, read the English word, and match its meaning!",
+    "items": [
+     {
+      "id": "p4-0",
+      "q": "① water — What does it mean?",
+      "options": [
+       "물",
+       "별",
+       "달"
+      ],
+      "answer": "물",
+      "explain": "water(워터)는 '물'! 오늘 바다 기사에도 물이 나와요."
+     },
+     {
+      "id": "p4-1",
+      "q": "② fish — What does it mean?",
+      "options": [
+       "물고기",
+       "빛",
+       "컵"
+      ],
+      "answer": "물고기",
+      "explain": "fish(피시)는 '물고기'!"
+     },
+     {
+      "id": "p4-2",
+      "q": "③ light — What does it mean?",
+      "options": [
+       "빛",
+       "지도",
+       "그물"
+      ],
+      "answer": "빛",
+      "explain": "light(라이트)는 '빛'! 바다에 반짝이는 햇빛도 light예요."
+     },
+     {
+      "id": "p4-3",
+      "q": "④ moon — What does it mean?",
+      "options": [
+       "달",
+       "여우",
+       "물고기"
+      ],
+      "answer": "달",
+      "explain": "moon(문)은 '달'! 초승달 모양 지구 기사 기억나죠?"
+     },
+     {
+      "id": "p4-4",
+      "q": "⑤ star — What does it mean?",
+      "options": [
+       "별",
+       "물",
+       "빛"
+      ],
+      "answer": "별",
+      "explain": "star(스타)는 '별'! 밤하늘에서 반짝여요."
+     }
+    ]
+   }
+  ],
+  "sightWords": [
+   {
+    "word": "he",
+    "meaning": "그는",
+    "sentence": "He sees a big fish.",
+    "quiz": {
+     "id": "sw-0",
+     "q": "___ sees a big fish.",
+     "options": [
+      "he",
+      "she",
+      "do"
+     ],
+     "answer": "he",
+     "explain": "he = 그는. '그는 큰 물고기를 봐요!'"
+    }
+   },
+   {
+    "word": "she",
+    "meaning": "그녀는",
+    "sentence": "She has a red cup.",
+    "quiz": {
+     "id": "sw-1",
+     "q": "___ has a red cup.",
+     "options": [
+      "she",
+      "for",
+      "are"
+     ],
+     "answer": "she",
+     "explain": "she = 그녀는. '그녀는 빨간 컵을 가지고 있어요!'"
+    }
+   },
+   {
+    "word": "for",
+    "meaning": "~을 위해",
+    "sentence": "This light is for me.",
+    "quiz": {
+     "id": "sw-2",
+     "q": "This light is ___ me.",
+     "options": [
+      "for",
+      "he",
+      "do"
+     ],
+     "answer": "for",
+     "explain": "for = ~을 위해. '이 빛은 나를 위한 거예요!'"
+    }
+   },
+   {
+    "word": "are",
+    "meaning": "~이다/있다",
+    "sentence": "We are at the zoo.",
+    "quiz": {
+     "id": "sw-3",
+     "q": "We ___ at the zoo.",
+     "options": [
+      "are",
+      "she",
+      "for"
+     ],
+     "answer": "are",
+     "explain": "are = ~이다/있다. '우리는 동물원에 있어요!'"
+    }
+   },
+   {
+    "word": "do",
+    "meaning": "하다/~하니?",
+    "sentence": "Do you see the star?",
+    "quiz": {
+     "id": "sw-4",
+     "q": "___ you see the star?",
+     "options": [
+      "do",
+      "are",
+      "he"
+     ],
+     "answer": "do",
+     "explain": "do = 하다/~하니?. '별이 보이니?'"
+    }
+   }
+  ],
+  "wordBank": [
+   {
+    "en": "fish",
+    "ko": "물고기",
+    "kind": "phonics"
+   },
+   {
+    "en": "water",
+    "ko": "물",
+    "kind": "phonics"
+   },
+   {
+    "en": "light",
+    "ko": "빛",
+    "kind": "phonics"
+   },
+   {
+    "en": "star",
+    "ko": "별",
+    "kind": "phonics"
+   },
+   {
+    "en": "moon",
+    "ko": "달",
+    "kind": "phonics"
+   },
+   {
+    "en": "cup",
+    "ko": "컵",
+    "kind": "phonics"
+   },
+   {
+    "en": "net",
+    "ko": "그물",
+    "kind": "phonics"
+   },
+   {
+    "en": "wet",
+    "ko": "젖은",
+    "kind": "phonics"
+   },
+   {
+    "en": "map",
+    "ko": "지도",
+    "kind": "phonics"
+   },
+   {
+    "en": "six",
+    "ko": "6(여섯)",
+    "kind": "phonics"
+   },
+   {
+    "en": "fox",
+    "ko": "여우",
+    "kind": "phonics"
+   },
+   {
+    "en": "he",
+    "ko": "그는",
+    "kind": "sight"
+   },
+   {
+    "en": "she",
+    "ko": "그녀는",
+    "kind": "sight"
+   },
+   {
+    "en": "for",
+    "ko": "~을 위해",
+    "kind": "sight"
+   },
+   {
+    "en": "are",
+    "ko": "~이다/있다",
+    "kind": "sight"
+   },
+   {
+    "en": "do",
+    "ko": "하다/~하니?",
+    "kind": "sight"
+   }
+  ],
+  "noEnglishNote": "",
+  "newsQuiz": [
+   {
+    "q": "NASA 탐사선 오시리스-아펙스가 우주에서 찍은 지구 바다의 무엇을 포착했나요?",
+    "options": [
+     "햇빛의 반짝임",
+     "얼음 눈사람"
+    ],
+    "answer": 0,
+    "explain": "지구가 초승달처럼 보일 때 바다에 부딪힌 햇빛이 거울처럼 반사돼 반짝이는 모습을 포착했어요!"
+   },
+   {
+    "q": "아메리카창꼴뚜기의 유모세포(감각세포)는 어디까지 퍼져 있었나요?",
+    "options": [
+     "꼬리지느러미 끝만",
+     "머리와 팔, 몸통까지 온몸"
+    ],
+    "answer": 1,
+    "explain": "과학자들이 3차원 현미경으로 살펴보니 머리와 팔뿐만 아니라 몸통까지 온몸에 유모세포가 있었어요!"
+   },
+   {
+    "q": "2027년 1월 1일부터 우리나라 해양보호생물은 모두 몇 종이 되나요?",
+    "options": [
+     "95종",
+     "50종"
+    ],
+    "answer": 0,
+    "explain": "기존 91종에 4종(분홍염주마디풀·돌묵상어·붉은갯도요·붉은어깨도요)이 더해져 총 95종이 돼요!"
+   }
+  ],
+  "proverb": {
+   "text": "작은 고추가 맵다",
+   "meaning": "몸집이 작아도 아주 똑똑하거나 대단한 힘을 가졌다는 뜻이에요.",
+   "example": "오징어의 몸통 털 다발은 2.8㎛로 아주 작지만 물결을 똑똑하게 느껴요. 정말 작은 고추가 맵죠!"
   }
  }
 ];
