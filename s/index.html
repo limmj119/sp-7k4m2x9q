@@ -3706,37 +3706,41 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
       '</div>';
     });
     h += '</div>';
-    h += '<h4 class="sub-title">② 예문 빈칸 채우기</h4>' +
-      '<p class="card-note">문장에 알맞은 어휘를 골라 보세요! 고르는 순간 정답과 해설이 나와요.</p>' +
-      '<div class="q-list">';
-    v.blanks.forEach(function (b) {
-      h += '<div class="q-item" data-qid="' + esc(b.id) + '" data-kind="vocab" data-answer="' + esc(b.answer) + '">' +
-        '<div class="q-text">' + esc(b.before) + '<span class="blank">_____</span>' + esc(b.after) + '</div>' +
-        '<div class="opt-row">' + optButtonsHtml(v.words.map(function (w) { return w.word; })) + '</div>' +
-        '<div class="fb" hidden>' +
-          '<div class="fb-head"></div>' +
-          '<div class="fb-ans">정답: <strong>' + esc(b.answer) + '</strong></div>' +
-          '<div class="fb-ex">' + esc(b.explain) + '</div>' +
-          '<button type="button" class="retry-btn">↺ 다시 풀기</button>' +
-        '</div>' +
-      '</div>';
-    });
-    h += '</div>';
-    h += '<h4 class="sub-title">③ 내 문장 직접 쓰기</h4>' +
-      '<p class="card-note">' + esc(v.write.prompt) + '</p>';
-    for (var slot = 1; slot <= (v.write.slots || 2); slot++) {
-      var sw = lsGet("sentword:" + issue.id + ":" + slot) || "";
-      var st = lsGet("sent:" + issue.id + ":" + slot) || "";
-      var opts = '<option value="">어휘 고르기</option>';
-      v.words.forEach(function (w) {
-        opts += '<option value="' + esc(w.word) + '"' + (sw === w.word ? " selected" : "") + '>' + esc(w.word) + ' — ' + esc(w.meaning) + '</option>';
+    if (v.blanks && v.blanks.length) {
+      h += '<h4 class="sub-title">② 예문 빈칸 채우기</h4>' +
+        '<p class="card-note">문장에 알맞은 어휘를 골라 보세요! 고르는 순간 정답과 해설이 나와요.</p>' +
+        '<div class="q-list">';
+      v.blanks.forEach(function (b) {
+        h += '<div class="q-item" data-qid="' + esc(b.id) + '" data-kind="vocab" data-answer="' + esc(b.answer) + '">' +
+          '<div class="q-text">' + esc(b.before) + '<span class="blank">_____</span>' + esc(b.after) + '</div>' +
+          '<div class="opt-row">' + optButtonsHtml(v.words.map(function (w) { return w.word; })) + '</div>' +
+          '<div class="fb" hidden>' +
+            '<div class="fb-head"></div>' +
+            '<div class="fb-ans">정답: <strong>' + esc(b.answer) + '</strong></div>' +
+            '<div class="fb-ex">' + esc(b.explain) + '</div>' +
+            '<button type="button" class="retry-btn">↺ 다시 풀기</button>' +
+          '</div>' +
+        '</div>';
       });
-      h += '<div class="write-slot">' +
-        '<label class="sr-only" for="ws-' + slot + '">' + slot + '번 문장 어휘 선택</label>' +
-        '<select class="ws-word" id="ws-' + slot + '" data-slot="' + slot + '">' + opts + '</select>' +
-        '<label class="sr-only" for="wr-' + slot + '">' + slot + '번 내 문장</label>' +
-        '<textarea class="wr-input" id="wr-' + slot + '" rows="2" data-slot="' + slot + '" placeholder="고른 어휘로 내 문장을 적어 봐요">' + esc(st) + '</textarea>' +
-      '</div>';
+      h += '</div>';
+    }
+    if (v.write) {
+      h += '<h4 class="sub-title">③ 내 문장 직접 쓰기</h4>' +
+        '<p class="card-note">' + esc(v.write.prompt) + '</p>';
+      for (var slot = 1; slot <= (v.write.slots || 2); slot++) {
+        var sw = lsGet("sentword:" + issue.id + ":" + slot) || "";
+        var st = lsGet("sent:" + issue.id + ":" + slot) || "";
+        var opts = '<option value="">어휘 고르기</option>';
+        v.words.forEach(function (w) {
+          opts += '<option value="' + esc(w.word) + '"' + (sw === w.word ? " selected" : "") + '>' + esc(w.word) + ' — ' + esc(w.meaning) + '</option>';
+        });
+        h += '<div class="write-slot">' +
+          '<label class="sr-only" for="ws-' + slot + '">' + slot + '번 문장 어휘 선택</label>' +
+          '<select class="ws-word" id="ws-' + slot + '" data-slot="' + slot + '">' + opts + '</select>' +
+          '<label class="sr-only" for="wr-' + slot + '">' + slot + '번 내 문장</label>' +
+          '<textarea class="wr-input" id="wr-' + slot + '" rows="2" data-slot="' + slot + '" placeholder="고른 어휘로 내 문장을 적어 봐요">' + esc(st) + '</textarea>' +
+        '</div>';
+      }
     }
     h += '</section>';
     return h;
@@ -3969,6 +3973,7 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
       inp.classList.toggle("cell-ng", nv !== "" && nv !== normKo(cell.answer));
     }
     issue.crossword.clues.forEach(function (cl) {
+      if (!cl.cells || !cl.cells.length) return;
       var vals = [];
       var filled = true;
       for (var j = 0; j < cl.cells.length; j++) {
@@ -4227,7 +4232,7 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
   function mySentencesByWord() {
     var map = {};
     ISSUES.forEach(function (issue) {
-      if (!issue.vocab) return;
+      if (!issue.vocab || !issue.vocab.write) return;
       for (var slot = 1; slot <= (issue.vocab.write.slots || 2); slot++) {
         var w = lsGet("sentword:" + issue.id + ":" + slot);
         var s = lsGet("sent:" + issue.id + ":" + slot);
