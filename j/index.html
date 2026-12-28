@@ -5405,6 +5405,122 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     });
   }
 
+  function enSpeakClean(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return "";
+    // 슬래시로 묶인 예문("A / B")은 잠깐 쉬어 읽도록 ". "로 치환
+    s = s.replace(/\s*\/\s*/g, ". ");
+    // 물결표 빈칸 제거
+    s = s.replace(/[~_]+/g, "").replace(/\s{2,}/g, " ").trim();
+    if (!/[A-Za-z]/.test(s)) return "";
+    return s;
+  }
+  function enSpkBtn(text) {
+    var clean = enSpeakClean(text);
+    if (!clean) return "";
+    return '<button type="button" class="en-spk-btn" data-say="' + esc(clean) + '" aria-label="' + esc(clean) + ' 발음 듣기" title="발음 듣기">🔊</button>';
+  }
+  var enAudioEl = null;
+  var enAudioCache = {};
+  var enAudioSafetyTimer = null;
+  function enGetClipSrc(clean) {
+    var map = window.EN_AUDIO_CLIPS;
+    var data = window.EN_AUDIO_DATA;
+    if (!map || !clean) return null;
+    var k = String(clean).trim().toLowerCase();
+    var k2 = k.replace(/[.!?]+$/, "").trim();
+    var kNoSp = k2.replace(/\s+/g, "");
+    var hit = map[k];
+    if (hit === undefined) hit = map[k2];
+    if (hit === undefined) hit = map[k2 + "."];
+    if (hit === undefined) hit = map[kNoSp];
+    if (hit === undefined) return null;
+    if (typeof hit === "string" && data && data[hit]) return data[hit];
+    if (typeof hit === "string" && hit.indexOf("data:audio/") === 0) return hit;
+    return null;
+  }
+  function enClearSpeaking() {
+    var prev = document.querySelectorAll(".en-spk-btn.is-speaking");
+    for (var p = 0; p < prev.length; p++) prev[p].classList.remove("is-speaking");
+  }
+  function enStopAudio() {
+    if (enAudioSafetyTimer) { clearTimeout(enAudioSafetyTimer); enAudioSafetyTimer = null; }
+    try {
+      if (enAudioEl) {
+        enAudioEl.pause();
+        enAudioEl.onended = null;
+        enAudioEl.onerror = null;
+      }
+    } catch (e) {}
+    enClearSpeaking();
+  }
+  function enSpeakNow(text, btn) {
+    var clean = enSpeakClean(text);
+    if (!clean) return;
+    enStopAudio();
+    var src = enGetClipSrc(clean);
+    if (src && typeof Audio === "function") {
+      try {
+        var el = enAudioCache[src];
+        if (!el) {
+          el = new Audio(src);
+          el.preload = "auto";
+          enAudioCache[src] = el;
+        }
+        enAudioEl = el;
+        if (btn) btn.classList.add("is-speaking");
+        el.onended = function () {
+          if (enAudioEl === el) enStopAudio();
+        };
+        el.onerror = function () {
+          if (enAudioEl === el) enStopAudio();
+        };
+        try { el.currentTime = 0; } catch (err) {}
+        var pr = el.play();
+        if (pr && typeof pr.catch === "function") {
+          pr.catch(function () {
+            if (enAudioEl === el) enStopAudio();
+          });
+        }
+        // Fallback cleanup only in case ended never fires (never cuts off normal words)
+        enAudioSafetyTimer = setTimeout(function () {
+          if (enAudioEl === el) enStopAudio();
+        }, 6500);
+        return;
+      } catch (e) {}
+    }
+    try {
+      if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== "function") return;
+      if (typeof window.speechSynthesis.cancel === "function") window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(clean);
+      u.lang = "en-US";
+      u.rate = 0.78;
+      u.pitch = 1.04;
+      var voices = (typeof window.speechSynthesis.getVoices === "function") ? window.speechSynthesis.getVoices() : [];
+      var pick = null;
+      for (var i = 0; i < voices.length; i++) {
+        var v = voices[i];
+        var lang = String(v && v.lang || "");
+        if (/^en[-_]US/i.test(lang)) { pick = v; break; }
+        if (!pick && /^en([-_]|$)/i.test(lang)) pick = v;
+      }
+      if (pick) u.voice = pick;
+      if (btn) {
+        btn.classList.add("is-speaking");
+        u.onend = function () { btn.classList.remove("is-speaking"); };
+        u.onerror = function () { btn.classList.remove("is-speaking"); };
+        setTimeout(function () { btn.classList.remove("is-speaking"); }, 4500);
+      }
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest(".en-spk-btn") : null;
+    if (!b) return;
+    ev.stopPropagation();
+    enSpeakNow(b.getAttribute("data-say"), b);
+  });
+
   /* ================= 급식 ================= */
   var LUNCH_MENU = window.LUNCH_MENU || {};
   var LUNCH_DOW = ["일", "월", "화", "수", "목", "금", "토"];
