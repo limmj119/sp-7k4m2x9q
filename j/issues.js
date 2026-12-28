@@ -3311,5 +3311,546 @@ window.J_ISSUES =
    "meaning": "몸집이 작아도 아주 똑똑하거나 대단한 힘을 가졌다는 뜻이에요.",
    "example": "오징어의 몸통 털 다발은 2.8㎛로 아주 작지만 물결을 똑똑하게 느껴요. 정말 작은 고추가 맵죠!"
   }
+ },
+ {
+  "id": "2026-12-29",
+  "no": 9,
+  "weekday": "화",
+  "dateLabel": "2026년 12월 29일 (화)",
+  "complete": true,
+  "news": [
+   {
+    "tag": "뉴스 1 · 우주 · 우주항공청",
+    "title": "우주에서 오는 ‘전자 비’를 미리 알려요!",
+    "body": "12월 28일부터 우주항공청이 ‘고에너지 전자 경보서비스’를 시작했어요. 태양풍이 지구 자기장과 부딪히면 지구를 둘러싼 방사선대의 전자가 빛처럼 빨라지거든요. 이 전자는 위성 껍데기를 뚫고 들어가 부품을 망가뜨리거나 방전을 일으켜요. 그래서 높이 약 3만 6천 km의 정지궤도 위성이 특히 위험해요. 전자가 1,000pfu보다 많은 날씨가 15분 넘게 이어지면 휴대전화 문자로 경보를 보내 줘요!",
+    "think": "생각해 봐요: 일기예보를 미리 보고 우산을 챙기듯, 우주 날씨 경보가 있으면 무엇이 좋을까요?"
+   },
+   {
+    "tag": "뉴스 2 · 생태 · 기후변화",
+    "title": "봄 알리던 도롱뇽, 12월에 알을 낳았어요!",
+    "body": "보통 2월 초에 알을 낳는 고리도롱뇽이 올해는 12월 20일쯤, 추위가 이어지는 부산 금정산 금강공원 연못에 알을 낳았어요. 최근 10년 관측 중 가장 빠른 거예요! 전문가들은 계속 오르는 기온과 많은 겨울비를 원인으로 봐요. 그런데 연못에 얼음이 얼 만큼 추우면 알이 얼었다 녹았다를 반복해 죽을 수 있고, 깨어난 새끼도 겨울엔 먹이인 미생물이 적어요.",
+    "think": "생각해 봐요: 도롱뇽이 너무 일찍 알을 낳으면 왜 위험할까요?"
+   },
+   {
+    "tag": "뉴스 3 · 해양 · 생체모방",
+    "title": "참조기 소리로 바닷속 비밀 통신!",
+    "body": "겨울 제철 생선 참조기는 ‘뚝뚝’ 일정한 간격으로 짧은 소리를 내요. 한양대 연구팀은 실제 바다에서 녹음한 참조기 소리 381개를 모아 96% 닮은 소리를 만들었어요. 참조기는 평균 63.6ms마다 우는데, 박자가 앞뒤로 약 0.004초씩 들쭉날쭉해요. 연구팀은 이 작은 박자 오차 속에 0과 1 정보를 숨겨, 통영 앞바다 450m 이상 떨어진 곳에서도 남몰래 통신에 성공했답니다!",
+    "think": "생각해 봐요: 우리 소리로 위장해 비밀 메시지를 보낸다면 어떤 동물 소리를 쓰고 싶나요?"
+   }
+  ],
+  "history": [
+   {
+    "tag": "한국사 한 컷 · 12월 29일",
+    "title": "우리나라 첫 국립공원, 지리산(1967)",
+    "body": "1967년 12월 29일, 지리산이 우리나라 제1호 국립공원으로 지정됐어요. 아름다운 자연과 문화재를 지키려던 구례 군민들의 노력으로 이뤄진 결정이었답니다."
+   },
+   {
+    "tag": "세계사 한 컷 · 12월 29일",
+    "title": "쑨원, 임시대총통에 뽑히다(1911)",
+    "body": "1911년 12월 29일, 중국 난징에서 17개 성 대표들이 모여 쑨원을 새 공화국 중화민국의 임시대총통으로 뽑았어요. 이듬해 1월 1일 취임하며 아시아 최초의 민주 공화국이 문을 열었어요."
+   }
+  ],
+  "phonics": [
+   {
+    "id": "p1",
+    "badge": "파닉스 1",
+    "title": "First & Ending Sounds",
+    "instruction": "Tap 🔊, listen to the word, and choose the missing letter!",
+    "items": [
+     {
+      "id": "p1-0",
+      "q": "① _ ug  (first sound)",
+      "options": [
+       "b",
+       "d",
+       "p"
+      ],
+      "answer": "b",
+      "explain": "bug(버그)는 벌레! 첫소리 b(브) 소리예요."
+     },
+     {
+      "id": "p1-1",
+      "q": "② _ eg  (first sound)",
+      "options": [
+       "l",
+       "r",
+       "t"
+      ],
+      "answer": "l",
+      "explain": "leg(레그)는 다리! 첫소리 l(을) 소리예요."
+     },
+     {
+      "id": "p1-2",
+      "q": "③ _ ot  (first sound)",
+      "options": [
+       "p",
+       "h",
+       "n"
+      ],
+      "answer": "p",
+      "explain": "pot(팟)은 냄비! 첫소리 p(프) 소리예요."
+     },
+     {
+      "id": "p1-3",
+      "q": "④ bu _  (ending sound)",
+      "options": [
+       "s",
+       "t",
+       "n"
+      ],
+      "answer": "s",
+      "explain": "bus(버스)는 버스! 끝소리 s(스) 소리예요."
+     },
+     {
+      "id": "p1-4",
+      "q": "⑤ hi _  (ending sound)",
+      "options": [
+       "t",
+       "p",
+       "m"
+      ],
+      "answer": "t",
+      "explain": "hit(힛)은 치다! 끝소리 t(트) 소리예요."
+     },
+     {
+      "id": "p1-5",
+      "q": "⑥ pi _  (ending sound)",
+      "options": [
+       "n",
+       "m",
+       "l"
+      ],
+      "answer": "n",
+      "explain": "pin(핀)은 핀! 끝소리 n(느) 소리예요."
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "badge": "파닉스 2",
+    "title": "Missing Vowel (a, e, i, o, u)",
+    "instruction": "Tap 🔊 and choose the missing vowel!",
+    "items": [
+     {
+      "id": "p2-0",
+      "q": "① b ___ g",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "u",
+      "explain": "b + u + g = bug! 벌레예요."
+     },
+     {
+      "id": "p2-1",
+      "q": "② m ___ p",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "o",
+      "explain": "m + o + p = mop! 걸레예요."
+     },
+     {
+      "id": "p2-2",
+      "q": "③ l ___ g",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "e",
+      "explain": "l + e + g = leg! 다리예요."
+     },
+     {
+      "id": "p2-3",
+      "q": "④ f ___ n",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "a",
+      "explain": "f + a + n = fan! 선풍기예요."
+     },
+     {
+      "id": "p2-4",
+      "q": "⑤ l ___ d",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "i",
+      "explain": "l + i + d = lid! 뚜껑이에요."
+     },
+     {
+      "id": "p2-5",
+      "q": "⑥ g ___ m",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "u",
+      "explain": "g + u + m = gum! 껌이에요."
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "badge": "파닉스 3",
+    "title": "Rhyming Pairs",
+    "instruction": "Tap 🔊 and pick the word with the same ending sound!",
+    "items": [
+     {
+      "id": "p3-0",
+      "q": "① Which word rhymes with bug?",
+      "options": [
+       "mug",
+       "sun",
+       "leg"
+      ],
+      "answer": "mug",
+      "explain": "bug와 mug는 둘 다 '-ug(어그)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-1",
+      "q": "② Which word rhymes with mop?",
+      "options": [
+       "hop",
+       "pin",
+       "bus"
+      ],
+      "answer": "hop",
+      "explain": "mop과 hop은 둘 다 '-op(압)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-2",
+      "q": "③ Which word rhymes with leg?",
+      "options": [
+       "egg",
+       "pot",
+       "fan"
+      ],
+      "answer": "egg",
+      "explain": "leg와 egg는 둘 다 '-eg(에그)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-3",
+      "q": "④ Which word rhymes with fan?",
+      "options": [
+       "man",
+       "lid",
+       "gum"
+      ],
+      "answer": "man",
+      "explain": "fan과 man은 둘 다 '-an(앤)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-4",
+      "q": "⑤ Which word rhymes with lid?",
+      "options": [
+       "kid",
+       "pot",
+       "hit"
+      ],
+      "answer": "kid",
+      "explain": "lid와 kid는 둘 다 '-id(이드)' 소리로 끝나요!"
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "badge": "파닉스 4",
+    "title": "Read & Match",
+    "instruction": "Tap 🔊, read the English word, and match its meaning!",
+    "items": [
+     {
+      "id": "p4-0",
+      "q": "① bug — What does it mean?",
+      "options": [
+       "벌레",
+       "버스",
+       "다리"
+      ],
+      "answer": "벌레",
+      "explain": "bug(버그)는 '벌레'! 오늘 도롱뇽 기사에도 작은 벌레가 먹이로 나와요."
+     },
+     {
+      "id": "p4-1",
+      "q": "② leg — What does it mean?",
+      "options": [
+       "다리",
+       "냄비",
+       "벌레"
+      ],
+      "answer": "다리",
+      "explain": "leg(레그)는 '다리'!"
+     },
+     {
+      "id": "p4-2",
+      "q": "③ bus — What does it mean?",
+      "options": [
+       "버스",
+       "선풍기",
+       "냄비"
+      ],
+      "answer": "버스",
+      "explain": "bus(버스)는 '버스'!"
+     },
+     {
+      "id": "p4-3",
+      "q": "④ fan — What does it mean?",
+      "options": [
+       "선풍기",
+       "벌레",
+       "다리"
+      ],
+      "answer": "선풍기",
+      "explain": "fan(팬)은 '선풍기'! 손 부채도 fan이에요."
+     },
+     {
+      "id": "p4-4",
+      "q": "⑤ pot — What does it mean?",
+      "options": [
+       "냄비",
+       "버스",
+       "선풍기"
+      ],
+      "answer": "냄비",
+      "explain": "pot(팟)은 '냄비'!"
+     }
+    ]
+   }
+  ],
+  "sightWords": [
+   {
+    "word": "that",
+    "meaning": "저것, 그것은",
+    "sentence": "That is a red bus.",
+    "quiz": {
+     "id": "sw-0",
+     "q": "___ is a red bus.",
+     "options": [
+      "that",
+      "they",
+      "said"
+     ],
+     "answer": "that",
+     "explain": "that = 저것/그것. '저것은 빨간 버스예요!'"
+    }
+   },
+   {
+    "word": "they",
+    "meaning": "그들은",
+    "sentence": "They see a big bug.",
+    "quiz": {
+     "id": "sw-1",
+     "q": "___ see a big bug.",
+     "options": [
+      "they",
+      "that",
+      "was"
+     ],
+     "answer": "they",
+     "explain": "they = 그들은. '그들은 큰 벌레를 봐요!'"
+    }
+   },
+   {
+    "word": "from",
+    "meaning": "~로부터",
+    "sentence": "This card is from my mom.",
+    "quiz": {
+     "id": "sw-2",
+     "q": "This card is ___ my mom.",
+     "options": [
+      "from",
+      "said",
+      "was"
+     ],
+     "answer": "from",
+     "explain": "from = ~로부터. '이 카드는 엄마가 보내 주신 거예요!'"
+    }
+   },
+   {
+    "word": "was",
+    "meaning": "~이었다",
+    "sentence": "The bus was very big.",
+    "quiz": {
+     "id": "sw-3",
+     "q": "The bus ___ very big.",
+     "options": [
+      "was",
+      "are",
+      "they"
+     ],
+     "answer": "was",
+     "explain": "was = ~이었다(과거). '그 버스는 아주 컸어요!'"
+    }
+   },
+   {
+    "word": "said",
+    "meaning": "말했다",
+    "sentence": "Mom said it is time for bed.",
+    "quiz": {
+     "id": "sw-4",
+     "q": "Mom ___ it is time for bed.",
+     "options": [
+      "said",
+      "do",
+      "from"
+     ],
+     "answer": "said",
+     "explain": "said = 말했다(과거). '엄마가 잠잘 시간이라고 말했어요!'"
+    }
+   }
+  ],
+  "wordBank": [
+   {
+    "en": "bug",
+    "ko": "벌레",
+    "kind": "phonics"
+   },
+   {
+    "en": "leg",
+    "ko": "다리",
+    "kind": "phonics"
+   },
+   {
+    "en": "pot",
+    "ko": "냄비",
+    "kind": "phonics"
+   },
+   {
+    "en": "bus",
+    "ko": "버스",
+    "kind": "phonics"
+   },
+   {
+    "en": "hit",
+    "ko": "치다",
+    "kind": "phonics"
+   },
+   {
+    "en": "pin",
+    "ko": "핀",
+    "kind": "phonics"
+   },
+   {
+    "en": "mop",
+    "ko": "걸레",
+    "kind": "phonics"
+   },
+   {
+    "en": "fan",
+    "ko": "선풍기",
+    "kind": "phonics"
+   },
+   {
+    "en": "lid",
+    "ko": "뚜껑",
+    "kind": "phonics"
+   },
+   {
+    "en": "gum",
+    "ko": "껌",
+    "kind": "phonics"
+   },
+   {
+    "en": "mug",
+    "ko": "머그컵",
+    "kind": "phonics"
+   },
+   {
+    "en": "hop",
+    "ko": "깡충 뛰다",
+    "kind": "phonics"
+   },
+   {
+    "en": "man",
+    "ko": "남자",
+    "kind": "phonics"
+   },
+   {
+    "en": "kid",
+    "ko": "아이",
+    "kind": "phonics"
+   },
+   {
+    "en": "that",
+    "ko": "저것, 그것은",
+    "kind": "sight"
+   },
+   {
+    "en": "they",
+    "ko": "그들은",
+    "kind": "sight"
+   },
+   {
+    "en": "from",
+    "ko": "~로부터",
+    "kind": "sight"
+   },
+   {
+    "en": "was",
+    "ko": "~이었다",
+    "kind": "sight"
+   },
+   {
+    "en": "said",
+    "ko": "말했다",
+    "kind": "sight"
+   }
+  ],
+  "noEnglishNote": "",
+  "newsQuiz": [
+   {
+    "q": "오늘부터 우주항공청이 고에너지 전자가 많아질 때 보내 주는 것은?",
+    "options": [
+     "휴대전화 문자(SMS) 경보",
+     "택배 알림"
+    ],
+    "answer": 0,
+    "explain": "전자가 1,000pfu보다 많은 상태가 15분 넘게 이어지면 SMS로 경보를 보내 줘요!"
+   },
+   {
+    "q": "금정산 금강공원 고리도롱뇽이 보통 알을 낳는 때는 언제인가요?",
+    "options": [
+     "겨울 한가운데인 12월",
+     "봄이 시작되는 2월 초"
+    ],
+    "answer": 1,
+    "explain": "보통 2월 초에 산란하는데, 올해는 기온 상승 등으로 12월 20일쯤 일찍 낳았어요!"
+   },
+   {
+    "q": "한양대 연구팀이 참조기 소리에 숨겨 보낸 것은 무엇인가요?",
+    "options": [
+     "0과 1로 된 디지털 정보",
+     "봄이 오는 날짜"
+    ],
+    "answer": 0,
+    "explain": "참조기 박자 오차 속에 0과 1 정보를 숨겨 450m 이상 떨어진 곳에서도 보내고 받았어요!"
+   }
+  ],
+  "proverb": {
+   "text": "호미로 막을 것을 가래로 막는다",
+   "meaning": "작은 일을 그때그때 막지 않으면 나중에 큰 힘과 큰 도구가 든다는 뜻이에요.",
+   "example": "우주청은 위험한 전자가 오기 전에 미리 문자로 알려 주고, 도롱뇽이 너무 일찍 알을 낳는 변화도 미리 살펴야 해요. 정말 호미로 막을 것을 가래로 막지 않아야겠죠!"
+  }
  }
 ];
