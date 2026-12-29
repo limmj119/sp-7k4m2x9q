@@ -3852,5 +3852,576 @@ window.J_ISSUES =
    "meaning": "작은 일을 그때그때 막지 않으면 나중에 큰 힘과 큰 도구가 든다는 뜻이에요.",
    "example": "우주청은 위험한 전자가 오기 전에 미리 문자로 알려 주고, 도롱뇽이 너무 일찍 알을 낳는 변화도 미리 살펴야 해요. 정말 호미로 막을 것을 가래로 막지 않아야겠죠!"
   }
+ },
+ {
+  "id": "2026-12-30",
+  "no": 10,
+  "weekday": "수",
+  "dateLabel": "2026년 12월 30일 (수)",
+  "complete": true,
+  "news": [
+   {
+    "tag": "뉴스 1 · 우주 · 천문연",
+    "title": "1,400광년 먼 행성의 공기를 국산 장비로 읽었어요!",
+    "body": "한국천문연구원 연구팀이 하와이 제미니 8.1m 망원경에 단 국산 적외선 분광기 ‘IGRINS-2’로, 1,400광년 떨어진 외계행성 ‘WASP-12 b’의 대기를 살폈어요. 별빛을 받는 낮면 대기에서 수증기와 일산화탄소 신호를 콕 구별해 낸 결과, 산소 원자 100개당 탄소 원자가 약 72개로 산소가 더 많았어요. 2011년부터 15년 동안 이어진 논쟁을 풀었답니다. 다른 팀은 WASP-33 b에서 광물 구름의 흔적을 찾지 못했어요.",
+    "think": "생각해 봐요: 1,400광년은 빛이 1,400년 걸려야 닿는 먼 거리예요. 다른 행성의 공기를 ‘빛의 지문’ 같은 분광 신호로 알아낼 수 있는 까닭은 무엇일까요?"
+   },
+   {
+    "tag": "뉴스 2 · 우주생물 · 극한생물",
+    "title": "남극 검은 곰팡이, 아주 센 우주 방사선을 견뎠어요!",
+    "body": "연구팀이 남극 맥머도 건조 계곡에서 찾은 검은 곰팡이(Cryomyces antarcticus)를 화성 흙 모의토와 독한 소금 ‘과염소산염’이 든 배지에 길렀어요. 화성 표면에서 약 150만 년 동안 받을 만큼 센 감마선(117kGy)도 쬐었지요. 그랬더니 물기가 있던 곰팡이는 대사 활동이 대조군의 약 11%, 말려 잠든 곰팡이는 약 47%나 남았어요. 다만 25℃ 공기에서 한 실험이고, 막은 상하고 긴 DNA는 끊겼어요. 화성에 생명이 산다는 뜻은 아니랍니다!",
+    "think": "생각해 봐요: 사람이 화성에 갈 때 지구의 작은 미생물이 함께 가면 어떤 문제가 생길까요?"
+   },
+   {
+    "tag": "뉴스 3 · 바다 · 신종 발견",
+    "title": "40년 만에 다시 찾은 분홍 줄무늬 해조류, ‘콘월 캔디 케인’!",
+    "body": "약 40년 전 크리스틴 매그스 교수가 처음 발견했지만 오랫동안 보이지 않던 아주 작은 분홍색 줄무늬 해조류를, 영국 콘월 해안의 마엘 해초 군락을 조사하던 잠수부들이 다시 찾아냈어요. 자연사박물관에 보관된 표본의 DNA를 분석했더니 지금까지 몰랐던 완전히 새로운 종이었어요! 영국 내추럴 잉글랜드의 이름 공모에 120건 넘게 모였고, 크리스마스 지팡이 사탕을 닮아 ‘콘월 캔디 케인’이라는 이름이 정해졌답니다.",
+    "think": "생각해 봐요: 아주 작은 해조류 한 종을 새로 찾는 일이 바다 생태계를 지키는 데 어떤 도움이 될까요?"
+   }
+  ],
+  "history": [
+   {
+    "tag": "한국사 한 컷 · 12월 30일",
+    "title": "별을 노래한 시인 윤동주 태어나다(1917)",
+    "body": "1917년 12월 30일, 시인 윤동주가 중국 북간도 명동촌(지금의 지린성 룽징)에서 태어났어요. 〈서시〉, 〈별 헤는 밤〉 같은 시를 남겼고, 1945년 2월 일본 후쿠오카의 감옥에서 세상을 떠났답니다."
+   },
+   {
+    "tag": "세계사 한 컷 · 12월 30일",
+    "title": "허블, 안드로메다가 또 다른 은하임을 밝히다(1924)",
+    "body": "1924년 12월 30일, 에드윈 허블이 안드로메다 성운이 우리 은하 밖의 또 다른 은하임을 밝혔어요. 그때까지 우주는 우리 은하뿐이라 생각했지만, 이 발견으로 우주가 훨씬 넓다는 걸 알게 됐답니다."
+   }
+  ],
+  "phonics": [
+   {
+    "id": "p1",
+    "badge": "파닉스 1",
+    "title": "First & Ending Sounds",
+    "instruction": "Tap 🔊, listen to the word, and choose the missing letter!",
+    "items": [
+     {
+      "id": "p1-0",
+      "q": "① _ urtle  (first sound)",
+      "options": [
+       "t",
+       "d",
+       "p"
+      ],
+      "answer": "t",
+      "explain": "turtle(터틀)는 거북이! 첫소리 t(트) 소리예요."
+     },
+     {
+      "id": "p1-1",
+      "q": "② _ nder  (first sound)",
+      "options": [
+       "u",
+       "a",
+       "e"
+      ],
+      "answer": "u",
+      "explain": "under(언더)는 ~아래! 첫소리 u(어) 소리예요."
+     },
+     {
+      "id": "p1-2",
+      "q": "③ _ ase  (first sound)",
+      "options": [
+       "v",
+       "f",
+       "b"
+      ],
+      "answer": "v",
+      "explain": "vase(베이스)는 꽃병! 첫소리 v(브) 소리예요."
+     },
+     {
+      "id": "p1-3",
+      "q": "④ _ atch  (first sound)",
+      "options": [
+       "w",
+       "h",
+       "y"
+      ],
+      "answer": "w",
+      "explain": "watch(워치)는 손목시계! 첫소리 w(우) 소리예요."
+     },
+     {
+      "id": "p1-4",
+      "q": "⑤ _ ell  (first sound)",
+      "options": [
+       "y",
+       "j",
+       "w"
+      ],
+      "answer": "y",
+      "explain": "yell(옐)은 소리치다! 첫소리 y(여) 소리예요."
+     },
+     {
+      "id": "p1-5",
+      "q": "⑥ zi _  (ending sound)",
+      "options": [
+       "p",
+       "b",
+       "m"
+      ],
+      "answer": "p",
+      "explain": "zip(집)은 지퍼! 끝소리 p(프) 소리예요."
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "badge": "파닉스 2",
+    "title": "Missing Vowel (a, e, i, o, u)",
+    "instruction": "Tap 🔊 and choose the missing vowel!",
+    "items": [
+     {
+      "id": "p2-0",
+      "q": "① w ___ b",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "e",
+      "explain": "w + e + b = web! 거미줄이에요."
+     },
+     {
+      "id": "p2-1",
+      "q": "② w ___ g",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "i",
+      "explain": "w + i + g = wig! 가발이에요."
+     },
+     {
+      "id": "p2-2",
+      "q": "③ v ___ t",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "e",
+      "explain": "v + e + t = vet! 수의사(동물 의사)예요."
+     },
+     {
+      "id": "p2-3",
+      "q": "④ w ___ x",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "a",
+      "explain": "w + a + x = wax! 밀랍(초를 만드는 재료)이에요."
+     },
+     {
+      "id": "p2-4",
+      "q": "⑤ y ___ m",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "a",
+      "explain": "y + a + m = yam! 고구마예요."
+     },
+     {
+      "id": "p2-5",
+      "q": "⑥ h ___ t",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "a",
+      "explain": "h + a + t = hat! 모자예요. hut(오두막)과 소리를 꼭 구별해요!"
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "badge": "파닉스 3",
+    "title": "Rhyming Pairs",
+    "instruction": "Tap 🔊 and pick the word with the same ending sound!",
+    "items": [
+     {
+      "id": "p3-0",
+      "q": "① Which word rhymes with hat?",
+      "options": [
+       "mat",
+       "hut",
+       "top"
+      ],
+      "answer": "mat",
+      "explain": "hat과 mat는 둘 다 '-at(앳)' 소리로 끝나요! hut(오두막)은 '-ut(엇)' 소리예요."
+     },
+     {
+      "id": "p3-1",
+      "q": "② Which word rhymes with hut?",
+      "options": [
+       "nut",
+       "hat",
+       "hen"
+      ],
+      "answer": "nut",
+      "explain": "hut과 nut은 둘 다 '-ut(엇)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-2",
+      "q": "③ Which word rhymes with tree?",
+      "options": [
+       "bee",
+       "zip",
+       "vase"
+      ],
+      "answer": "bee",
+      "explain": "tree와 bee는 둘 다 '-ee(이)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-3",
+      "q": "④ Which word rhymes with zip?",
+      "options": [
+       "lip",
+       "zoo",
+       "web"
+      ],
+      "answer": "lip",
+      "explain": "zip과 lip은 둘 다 '-ip(입)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-4",
+      "q": "⑤ Which word rhymes with watch?",
+      "options": [
+       "match",
+       "wagon",
+       "yes"
+      ],
+      "answer": "match",
+      "explain": "watch와 match는 둘 다 '-atch(애치)' 소리로 끝나요!"
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "badge": "파닉스 4",
+    "title": "Read & Match",
+    "instruction": "Tap 🔊, read the English word, and match its meaning!",
+    "items": [
+     {
+      "id": "p4-0",
+      "q": "① hat — What does it mean?",
+      "options": [
+       "모자",
+       "오두막",
+       "지퍼"
+      ],
+      "answer": "모자",
+      "explain": "hat(햇)은 '모자'! 입을 크게 벌려 '-at(앳)' 소리로 읽어요."
+     },
+     {
+      "id": "p4-1",
+      "q": "② hut — What does it mean?",
+      "options": [
+       "오두막",
+       "모자",
+       "밤"
+      ],
+      "answer": "오두막",
+      "explain": "hut(헛)은 '오두막'! hat(햇)과 꼭 구별해요."
+     },
+     {
+      "id": "p4-2",
+      "q": "③ night — What does it mean?",
+      "options": [
+       "밤",
+       "낮",
+       "해"
+      ],
+      "answer": "밤",
+      "explain": "night(나이트)는 '밤'! 첫소리 n(느) 소리예요."
+     },
+     {
+      "id": "p4-3",
+      "q": "④ sun — What does it mean?",
+      "options": [
+       "해",
+       "달",
+       "별"
+      ],
+      "answer": "해",
+      "explain": "sun(선)은 '해'! 첫소리 s(스) 소리예요."
+     },
+     {
+      "id": "p4-4",
+      "q": "⑤ zip — What does it mean?",
+      "options": [
+       "지퍼",
+       "거북이",
+       "꽃병"
+      ],
+      "answer": "지퍼",
+      "explain": "zip(집)은 '지퍼'! 끝소리 p(프) 소리예요."
+     }
+    ]
+   }
+  ],
+  "sightWords": [
+   {
+    "word": "am",
+    "meaning": "~이다",
+    "sentence": "I am a happy kid.",
+    "quiz": {
+     "id": "sw-0",
+     "q": "I ___ a happy kid.",
+     "options": [
+      "am",
+      "is",
+      "are"
+     ],
+     "answer": "am",
+     "explain": "am = ~이다. 'I am'은 '나는 ~이에요'라는 뜻이에요!"
+    }
+   },
+   {
+    "word": "not",
+    "meaning": "~아니다",
+    "sentence": "The box is not big.",
+    "quiz": {
+     "id": "sw-1",
+     "q": "The box is ___ big.",
+     "options": [
+      "not",
+      "no",
+      "am"
+     ],
+     "answer": "not",
+     "explain": "not = ~아니다. '상자가 크지 않아요!'"
+    }
+   },
+   {
+    "word": "his",
+    "meaning": "그의",
+    "sentence": "This is his red cap.",
+    "quiz": {
+     "id": "sw-2",
+     "q": "This is ___ red cap.",
+     "options": [
+      "his",
+      "her",
+      "he"
+     ],
+     "answer": "his",
+     "explain": "his = 그의(남자). '이건 그의 빨간 모자예요!'"
+    }
+   },
+   {
+    "word": "her",
+    "meaning": "그녀의",
+    "sentence": "The red cap is her hat.",
+    "quiz": {
+     "id": "sw-3",
+     "q": "The red cap is ___ hat.",
+     "options": [
+      "her",
+      "his",
+      "she"
+     ],
+     "answer": "her",
+     "explain": "her = 그녀의(여자). his(그의)와 짝을 이뤄요!"
+    }
+   },
+   {
+    "word": "one",
+    "meaning": "하나, 한",
+    "sentence": "I see one big sun.",
+    "quiz": {
+     "id": "sw-4",
+     "q": "I see ___ big sun.",
+     "options": [
+      "one",
+      "two",
+      "on"
+     ],
+     "answer": "one",
+     "explain": "one = 하나. '나는 큰 해 하나가 보여요!'"
+    }
+   }
+  ],
+  "wordBank": [
+   {
+    "en": "turtle",
+    "ko": "거북이",
+    "kind": "phonics"
+   },
+   {
+    "en": "under",
+    "ko": "~아래",
+    "kind": "phonics"
+   },
+   {
+    "en": "vase",
+    "ko": "꽃병",
+    "kind": "phonics"
+   },
+   {
+    "en": "watch",
+    "ko": "손목시계",
+    "kind": "phonics"
+   },
+   {
+    "en": "yell",
+    "ko": "소리치다",
+    "kind": "phonics"
+   },
+   {
+    "en": "zip",
+    "ko": "지퍼",
+    "kind": "phonics"
+   },
+   {
+    "en": "web",
+    "ko": "거미줄",
+    "kind": "phonics"
+   },
+   {
+    "en": "wig",
+    "ko": "가발",
+    "kind": "phonics"
+   },
+   {
+    "en": "vet",
+    "ko": "수의사",
+    "kind": "phonics"
+   },
+   {
+    "en": "wax",
+    "ko": "밀랍",
+    "kind": "phonics"
+   },
+   {
+    "en": "yam",
+    "ko": "고구마",
+    "kind": "phonics"
+   },
+   {
+    "en": "hat",
+    "ko": "모자",
+    "kind": "phonics"
+   },
+   {
+    "en": "mat",
+    "ko": "깔개, 매트",
+    "kind": "phonics"
+   },
+   {
+    "en": "nut",
+    "ko": "견과류",
+    "kind": "phonics"
+   },
+   {
+    "en": "bee",
+    "ko": "꿀벌",
+    "kind": "phonics"
+   },
+   {
+    "en": "lip",
+    "ko": "입술",
+    "kind": "phonics"
+   },
+   {
+    "en": "match",
+    "ko": "성냥",
+    "kind": "phonics"
+   },
+   {
+    "en": "hut",
+    "ko": "오두막",
+    "kind": "phonics"
+   },
+   {
+    "en": "night",
+    "ko": "밤",
+    "kind": "phonics"
+   },
+   {
+    "en": "sun",
+    "ko": "해",
+    "kind": "phonics"
+   },
+   {
+    "en": "am",
+    "ko": "~이다",
+    "kind": "sight"
+   },
+   {
+    "en": "not",
+    "ko": "~아니다",
+    "kind": "sight"
+   },
+   {
+    "en": "his",
+    "ko": "그의",
+    "kind": "sight"
+   },
+   {
+    "en": "her",
+    "ko": "그녀의",
+    "kind": "sight"
+   },
+   {
+    "en": "one",
+    "ko": "하나, 한",
+    "kind": "sight"
+   }
+  ],
+  "noEnglishNote": "",
+  "newsQuiz": [
+   {
+    "q": "1,400광년 떨어진 외계행성 WASP-12 b의 낮면 대기에서 더 많은 원소는?",
+    "options": [
+     "산소",
+     "탄소"
+    ],
+    "answer": 0,
+    "explain": "산소 원자 100개당 탄소 원자 약 72개로 산소가 더 많았어요!"
+   },
+   {
+    "q": "117kGy 감마선 뒤 대사 활동이 더 많이 남은 쪽은?",
+    "options": [
+     "물기 있던 곰팡이",
+     "말린 곰팡이"
+    ],
+    "answer": 1,
+    "explain": "물기 있던 곰팡이는 약 11%, 말려 잠든 곰팡이는 약 47%나 남았어요!"
+   },
+   {
+    "q": "40년 만에 다시 찾은 분홍 줄무늬 해조류의 이름은?",
+    "options": [
+     "콘월 바다 베이컨",
+     "콘월 캔디 케인"
+    ],
+    "answer": 1,
+    "explain": "이름 공모 120건 넘게 접수된 끝에 크리스마스 지팡이 사탕을 닮은 ‘콘월 캔디 케인’으로 정해졌어요!"
+   }
+  ],
+  "proverb": {
+   "text": "열 번 찍어 안 넘어가는 나무 없다",
+   "meaning": "한 번에 안 되더라도 끈기 있게 계속하면 결국 이루어진다는 뜻이에요.",
+   "example": "40년을 기다린 해조류 연구와 15년 논쟁을 푼 천문학자들처럼, 우리도 한 번에 안 된다고 포기하지 말고 다시 도전해 봐요! 정말 열 번 찍어 안 넘어가는 나무는 없으니까요!"
+  }
  }
 ];
