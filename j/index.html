@@ -1747,6 +1747,17 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
 }
 .dict-repeat-btn[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); color: var(--good); }
 .dict-repeat-btn:active { transform: scale(.97); }
+.dict-read-hint { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -2px 0 10px; min-width: 0; }
+.dict-punct-chip {
+  flex: 0 0 auto; min-height: 44px; padding: 4px 12px;
+  border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--sheet); color: var(--muted);
+  font-size: 12.5px; font-weight: 800; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+}
+.dict-punct-chip[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); color: var(--good); }
+.dict-punct-chip:active { transform: scale(.97); }
+.dict-read-caption { flex: 1 1 140px; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--muted); word-break: keep-all; }
 
 .dict-nav { display: flex; gap: 8px; margin-bottom: 10px; min-width: 0; }
 .dict-nav-btn {
@@ -2519,6 +2530,10 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       <div class="dict-read-row">
         <button type="button" class="dict-read-btn" id="dictReadBtn">🔊 읽어주기</button>
         <button type="button" class="dict-repeat-btn" id="dictRepeatBtn" aria-pressed="false">1번 읽기</button>
+      </div>
+      <div class="dict-read-hint">
+        <button type="button" class="dict-punct-chip" id="dictPunctBtn" aria-pressed="true">🔤 문장부호 읽기 켜짐</button>
+        <span class="dict-read-caption">띄어쓰기마다 한 템포 쉬고, 문장부호도 한글로 읽어 줘요</span>
       </div>
       <div class="dict-nav">
         <button type="button" class="dict-nav-btn" id="dictPrevBtn">◀ 이전</button>
@@ -5772,6 +5787,9 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   var dictSheetEditId = null;
   var dictSpeakTimers = [];
   var dictSpeaking = false;
+  var dictSpeakRun = 0;
+  var dictSpeakUtter = null;
+  var dictPunctOn = ssGet("dictPunct") !== "0";
 
   function dictCustomIndex() {
     var raw = lsGet("dict_sets_index");
@@ -5854,9 +5872,11 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     return (set.id || "") + "|" + (set.sentences || []).join("\u0001");
   }
   function dictStopSpeak() {
+    dictSpeakRun++;
+    dictSpeaking = false;
+    dictSpeakUtter = null;
     for (var i = 0; i < dictSpeakTimers.length; i++) clearTimeout(dictSpeakTimers[i]);
     dictSpeakTimers = [];
-    dictSpeaking = false;
     try { if (DICT_SPEECH_OK && typeof window.speechSynthesis.cancel === "function") window.speechSynthesis.cancel(); } catch (e) {}
   }
   function dictResetPractice(set) {
@@ -6096,7 +6116,115 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     showToast("받아쓰기 기록을 저장했어요! 정답 " + c.ok + "/" + c.total);
   }
 
-  /* ---------- 읽어주기 (ko-KR · 0.8배속 · 어절 사이 짧은 쉼) ---------- */
+  /* ---------- 읽어주기 (ko-KR · 0.8배속 · 어절마다 한 템포 쉼 + 문장부호 한글 읽기) ---------- */
+  /* 문장부호를 소리 내어 읽을 때 쓰는 이름 */
+  var DICT_PUNCT_NAMES = {
+    ".": "마침표", "!": "느낌표", "?": "물음표", ",": "쉼표",
+    "·": "가운뎃점", ":": "쌍점", ";": "쌍반점", "~": "물결표",
+    "(": "여는 괄호", ")": "닫는 괄호",
+    "[": "여는 대괄호", "]": "닫는 대괄호",
+    "{": "여는 중괄호", "}": "닫는 중괄호",
+    "「": "여는 낫표", "」": "닫는 낫표",
+    "『": "여는 겹낫표", "』": "닫는 겹낫표",
+    "《": "여는 겹화살괄호", "》": "닫는 겹화살괄호",
+    "〈": "여는 화살괄호", "〉": "닫는 화살괄호",
+    "/": "빗금", "-": "붙임표", "－": "붙임표", "—": "줄표", "–": "줄표"
+  };
+  var DICT_SPEAK_WORD_GAP = 550;        /* 띄어쓰기 한 템포 (0.55초) */
+  var DICT_SPEAK_PUNCT_GAP = 300;       /* 어절 끝에 붙은 문장부호를 읽기 전 쉼 */
+  var DICT_SPEAK_PUNCT_AFTER = 260;     /* 문장부호 이름 뒤에 붙은 다음 문장부호 앞 쉼 */
+  var DICT_SPEAK_AFTER_PUNCT_EOL = 480; /* 문장부호 뒤 다음 어절 앞 쉼 */
+  var DICT_SPEAK_END_GAP = 450;
+  var DICT_SPEAK_PASS_GAP = 900;
+
+  function dictTokenizeChunk(chunk, quote) {
+    var out = [];
+    var buf = "";
+    function flush() { if (buf) { out.push({ text: buf, kind: "word" }); buf = ""; } }
+    for (var i = 0; i < chunk.length; i++) {
+      var ch = chunk.charAt(i);
+      /* 줄임표는 점 하나보다 먼저 묶어서 읽는다: ... / …… / … / ‥ → 줄임표 */
+      if (ch === "." && chunk.charAt(i + 1) === "." && chunk.charAt(i + 2) === ".") {
+        flush();
+        while (chunk.charAt(i) === "." || chunk.charAt(i) === "…" || chunk.charAt(i) === "‥") i++;
+        i--;
+        out.push({ text: "줄임표", kind: "punct" });
+        continue;
+      }
+      if (ch === "…" || ch === "‥") {
+        flush();
+        while (chunk.charAt(i) === "." || chunk.charAt(i) === "…" || chunk.charAt(i) === "‥") i++;
+        i--;
+        out.push({ text: "줄임표", kind: "punct" });
+        continue;
+      }
+      /* 따옴표는 여는지 닫는지 문맥으로 구분한다 */
+      if (ch === '"' || ch === "“" || ch === "”") {
+        flush();
+        quote.dbl = (ch === '"') ? !quote.dbl : (ch === "“");
+        out.push({ text: quote.dbl ? "여는 큰따옴표" : "닫는 큰따옴표", kind: "punct" });
+        continue;
+      }
+      if (ch === "'" || ch === "‘" || ch === "’") {
+        flush();
+        quote.sgl = (ch === "'") ? !quote.sgl : (ch === "‘");
+        out.push({ text: quote.sgl ? "여는 작은따옴표" : "닫는 작은따옴표", kind: "punct" });
+        continue;
+      }
+      if (DICT_PUNCT_NAMES[ch]) {
+        flush();
+        out.push({ text: DICT_PUNCT_NAMES[ch], kind: "punct" });
+        continue;
+      }
+      buf += ch;
+    }
+    flush();
+    return out;
+  }
+
+  /* 문장 하나 → 읽을 토막 목록. 어절(띄어쓰기)마다 따로 말하고, 문장부호도 따로 이름을 읽는다. */
+  function dictBuildSpeakTokens(text, readPunct) {
+    var src = String(text == null ? "" : text).replace(/[\s\u00a0]+/g, " ").trim();
+    var tokens = [];
+    if (!src) return tokens;
+    var chunks = src.split(" ");
+    var quote = { dbl: false, sgl: false };
+    var chunkNo = 0;
+    for (var c = 0; c < chunks.length; c++) {
+      if (!chunks[c]) continue;
+      var parts = dictTokenizeChunk(chunks[c], quote);
+      var kept = 0;
+      for (var p = 0; p < parts.length; p++) {
+        var part = parts[p];
+        if (part.kind === "punct" && !readPunct) continue;
+        tokens.push({ text: part.text, kind: part.kind, chunk: chunkNo });
+        kept++;
+      }
+      if (kept) chunkNo++;
+    }
+    for (var k = 0; k < tokens.length; k++) {
+      var tok = tokens[k];
+      if (k === tokens.length - 1) tok.gap = DICT_SPEAK_END_GAP;
+      else {
+        var next = tokens[k + 1];
+        if (next.chunk === tok.chunk) tok.gap = (tok.kind === "word") ? DICT_SPEAK_PUNCT_GAP : DICT_SPEAK_PUNCT_AFTER;
+        else tok.gap = (tok.kind === "word") ? DICT_SPEAK_WORD_GAP : DICT_SPEAK_AFTER_PUNCT_EOL;
+      }
+    }
+    return tokens;
+  }
+
+  function dictPickKoreanVoice(u) {
+    try {
+      var voices = (typeof window.speechSynthesis.getVoices === "function") ? window.speechSynthesis.getVoices() : [];
+      for (var v = 0; v < voices.length; v++) {
+        if (/^ko([-_]|$)/i.test(String(voices[v].lang || ""))) { u.voice = voices[v]; break; }
+      }
+    } catch (e) {}
+  }
+
+  /* 토막 하나를 말한 뒤 onend가 오면 정해진 쉼만큼 기다렸다가 다음 토막을 말한다.
+     (iOS speechSynthesis는 한 문자열 안의 공백·쉼표 간격을 무시하므로 어절·문장부호를 따로 말한다) */
   function dictSpeakSentence(text, times) {
     dictStopSpeak();
     if (typeof text !== "string" || !text) return;
@@ -6104,38 +6232,80 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
       showToast("이 기기에서는 소리 읽어주기가 안 돼요. 엄마·아빠가 읽어 주거나 📞 크리랑 전화 받아쓰기를 해 보세요!");
       return;
     }
-    var words = text.split(/\s+/).filter(function (w) { return w.length > 0; });
-    if (!words.length) return;
+    var tokens = dictBuildSpeakTokens(text, dictPunctOn);
+    if (!tokens.length) return;
+    var passes = Math.max(1, times || 1);
+    var runId = ++dictSpeakRun;
+    var pass = 0;
+    var idx = 0;
     dictSpeaking = true;
-    function schedulePass(startAt) {
-      var cursor = startAt;
-      for (var i = 0; i < words.length; i++) {
-        (function (w, at) {
-          var id = setTimeout(function () {
-            if (!dictSpeaking) return;
-            try {
-              var u = new window.SpeechSynthesisUtterance(w);
-              u.lang = "ko-KR";
-              u.rate = 0.8;
-              u.pitch = 1.0;
-              var voices = (typeof window.speechSynthesis.getVoices === "function") ? window.speechSynthesis.getVoices() : [];
-              for (var v = 0; v < voices.length; v++) {
-                if (/^ko([-_]|$)/i.test(String(voices[v].lang || ""))) { u.voice = voices[v]; break; }
-              }
-              window.speechSynthesis.speak(u);
-            } catch (e) {}
-          }, at);
-          dictSpeakTimers.push(id);
-        })(words[i], cursor);
-        cursor += 160 + words[i].length * 185;
-      }
-      return cursor;
+
+    function later(delay, fn) {
+      var id = setTimeout(function () {
+        if (runId !== dictSpeakRun) return;
+        fn();
+      }, delay);
+      dictSpeakTimers.push(id);
+      return id;
     }
-    var pass1End = schedulePass(0);
-    var totalEnd = pass1End;
-    if ((times || 1) >= 2) totalEnd = schedulePass(pass1End + 900);
-    var resetId = setTimeout(function () { dictSpeaking = false; }, totalEnd + 400);
-    dictSpeakTimers.push(resetId);
+
+    function speakToken() {
+      if (runId !== dictSpeakRun || !dictSpeaking) return;
+      if (idx >= tokens.length) {
+        pass++;
+        if (pass >= passes) { dictSpeaking = false; return; }
+        idx = 0;
+        later(DICT_SPEAK_PASS_GAP, speakToken);
+        return;
+      }
+      var tok = tokens[idx];
+      var u;
+      try {
+        u = new window.SpeechSynthesisUtterance(tok.text);
+        u.lang = "ko-KR";
+        u.rate = 0.8;
+        u.pitch = 1.0;
+        dictPickKoreanVoice(u);
+      } catch (e) {
+        idx++;
+        later(60, speakToken);
+        return;
+      }
+      var advanced = false;
+      var fbTries = 0;
+      function advance() {
+        if (advanced || runId !== dictSpeakRun) return;
+        advanced = true;
+        dictSpeakUtter = null;
+        idx++;
+        later(tok.gap, speakToken);
+      }
+      u.onend = advance;
+      u.onerror = function (ev) {
+        if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+        advance();
+      };
+      dictSpeakUtter = u; /* Safari에서 말하는 중 객체가 사라지지 않게 붙잡아 둔다 */
+      try {
+        if (typeof window.speechSynthesis.resume === "function" && window.speechSynthesis.paused) window.speechSynthesis.resume();
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        idx++;
+        later(60, speakToken);
+        return;
+      }
+      /* 안전장치: onend가 오지 않는 기기에서도 말이 끝나면 다음 토막으로 넘어간다 */
+      var est = 700 + Math.ceil(tok.text.length / 0.8) * 280 + tok.gap;
+      function watch() {
+        if (advanced || runId !== dictSpeakRun) return;
+        var busy = false;
+        try { busy = !!(window.speechSynthesis.speaking || window.speechSynthesis.pending); } catch (e) {}
+        if (busy && fbTries < 8) { fbTries++; later(350, watch); return; }
+        advance();
+      }
+      later(est, watch);
+    }
+    speakToken();
   }
 
   /* ---------- 급수 추가·편집 시트 ---------- */
@@ -6565,8 +6735,15 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
   }
 
   /* ---------- 기본 렌더 ---------- */
+  function renderDictPunctChip() {
+    var b = document.getElementById("dictPunctBtn");
+    if (!b) return;
+    b.setAttribute("aria-pressed", dictPunctOn ? "true" : "false");
+    b.textContent = dictPunctOn ? "🔤 문장부호 읽기 켜짐" : "🔤 문장부호 읽기 꺼짐";
+  }
   function renderDictation() {
     renderDictBoard();
+    renderDictPunctChip();
     var hasSets = dictAllSets().length > 0 || !!dictRetry;
     var logs = dictAllLogs();
     document.getElementById("dictEmptyCard").hidden = hasSets;
@@ -6619,6 +6796,12 @@ textarea.think-input:focus, textarea.wr-input:focus, input:focus, select:focus, 
     ssSet("dictRepeat", dictRepeat ? "1" : "0");
     document.getElementById("dictRepeatBtn").setAttribute("aria-pressed", dictRepeat ? "true" : "false");
     document.getElementById("dictRepeatBtn").textContent = dictRepeat ? "🔁 2번 반복" : "1번 읽기";
+  });
+  document.getElementById("dictPunctBtn").addEventListener("click", function () {
+    dictPunctOn = !dictPunctOn;
+    ssSet("dictPunct", dictPunctOn ? "1" : "0");
+    renderDictPunctChip();
+    dictStopSpeak();
   });
   document.getElementById("dictReadBtn").addEventListener("click", function () {
     var set = dictCurrentSet();
