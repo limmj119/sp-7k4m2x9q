@@ -2295,7 +2295,7 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
    news_stamp:<판>:<1~5>      신문 도장 칸별 날짜 MM/DD (칸마다 개별 키)
    news_issue_stamped:<호수id> 이 호 신문 완료로 도장 찍은 기록 (중복 도장 방지)
    news-5stamp-reward:<판>    5회 완성 깜짝 선물 보관함 저장 JSON {claimed,amount,label,boxId,date,claimedAt}
-   news_hist:<판>             지난 신문 도장판 완료 기록 JSON {boardId,stamps,reward,archivedAt}
+   news_hist:<판>             지난 신문 도장판 완료 기록 JSON {boardId,stamps,reward,archivedAt} (5/5 완성 + 선물 수령/사용 완료 시 엄마 확인 없이 다음 판 news_board 로 자동 전환)
    sessionStorage(접두사 + ui:*) : 선택한 탭·호수·보관함 필터 (기기 전용 UI) */
 (function () {
   "use strict";
@@ -3301,7 +3301,11 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
       if (unused > 0) { countEl.textContent = String(unused); countEl.hidden = false; }
       else { countEl.hidden = true; }
     }
-    nbTryAutoStamp(issue);
+    var nbStamped = nbTryAutoStamp(issue);
+    if (nbPendingAdvance && !nbStamped) {
+      showToast("🎉 5칸 다 채웠어요! 새 도장판을 시작해요 ✨");
+      nbPendingAdvance = "";
+    }
     nbRenderBoard();
     if (!spinning) renderRouletteInfo();
   }
@@ -5877,6 +5881,7 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
   var NB_REWARD_AMOUNT = 2000;
   var NB_REWARD_LABEL = "2,000원";
   var nbJustSlot = 0;
+  var nbPendingAdvance = "";   // 자동으로 다음 판으로 넘어갔지만 아직 아이에게 안내하지 않은 지난 판 id
   var nbFw = { raf: 0, ctx: null, w: 0, h: 0, parts: [], startAt: 0, nextBurst: 0, bursts: 0 };
 
   function nbBoardId() {
@@ -5934,8 +5939,38 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
     return out;
   }
 
+  /* 깜짝 선물을 받았는지(보관함 저장) · 사용 완료했는지 */
+  function nbGiftReceived(bid) {
+    return !!(nbGetReward(bid) || lsGet("box:" + nbBoxId(bid)));
+  }
+  function nbGiftUsed(bid) {
+    return lsGet("use:" + nbBoxId(bid)) === "1";
+  }
+  /* 5/5로 꽉 찼고 그 판의 깜짝 선물을 받았거나 사용 완료했으면 다음 판으로 넘어갈 차례 */
+  function nbReadyForNextBoard(bid) {
+    if (nbStampCount(bid) < NB_SLOTS) return false;
+    return nbGiftReceived(bid) || nbGiftUsed(bid);
+  }
+  /* 자동 전환: 5/5 + 선물 수령/사용 완료된 판(b1→b2→b3…)은 엄마 확인 없이 다음 판으로 넘긴다.
+     지난 판 기록은 news_hist:<판>에 보존하고, 도장·보상 키는 지우지 않는다. 전환되면 지난 판 id를 돌려준다. */
+  function nbAutoNextBoard(silent) {
+    var bid = nbBoardId();
+    if (!nbReadyForNextBoard(bid)) return "";
+    if (!lsGet("news_hist:" + bid)) {
+      var stamps = [];
+      for (var i = 1; i <= NB_SLOTS; i++) stamps.push(lsGet(nbStampKey(bid, i)) || "");
+      lsSet("news_hist:" + bid, JSON.stringify({ boardId: bid, stamps: stamps, reward: nbGetReward(bid) || null, archivedAt: new Date().toISOString() }));
+    }
+    var next = nbNextBoardId(bid);
+    lsSet("news_board", next);
+    nbPendingAdvance = bid;
+    if (!silent) showToast("🎉 5칸 다 채웠어요! 새 도장판을 시작해요 ✨");
+    return bid;
+  }
+
   /* 오늘 신문 완료 처리: 이 호를 다 풀었으면(또는 종이 해금) 다음 빈 칸에 오늘 날짜로 자동 도장 1개 (호수당 1번) */
   function nbTryAutoStamp(issue) {
+    nbAutoNextBoard(true);
     if (!issue) return false;
     if (!isUnlocked(issue)) return false;
     if (String(issue.id) < NB_AUTO_FROM) return false;
@@ -5945,6 +5980,8 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
     if (!slot) return false;
     if (!lsGet("news_board")) lsSet("news_board", bid);
     var md = nbMD(todayISO());
+    var wasAdvanced = nbPendingAdvance;
+    nbPendingAdvance = "";
     lsSet(nbStampKey(bid, slot), md);
     lsSet("news_issue_stamped:" + issue.id, bid + ":" + slot);
     nbJustSlot = slot;
@@ -5953,7 +5990,7 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
       showToast("🎉 누적 5회 신문 도장 완성!");
       nbOpenPop();
     } else {
-      showToast(md + " · 신문 도장 쾅! (" + slot + "/5)");
+      showToast((wasAdvanced ? "🔄 새 도장판 시작! " : "") + md + " · 신문 도장 쾅! (" + slot + "/5)");
     }
     setTimeout(function () { nbJustSlot = 0; }, 700);
     return true;
@@ -6002,13 +6039,17 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
     renderBox();
     updateSummary();
     nbRenderBoard();
-    showToast("🎁 깜짝 선물을 보관함에 넣었어요!");
+    var just = nbJustSlot;
+    showToast(nbBoardId() !== bid
+      ? ("🎁 선물 저장 완료! 새 도장판 시작 ✨" + (just ? " · " + nbMD(todayISO()) + " 도장 쾅! (" + just + "/5)" : ""))
+      : "🎁 깜짝 선물을 보관함에 넣었어요!");
     return true;
   }
 
   function nbBoardHtml(bid) {
     var n = nbStampCount(bid);
     var reward = nbGetReward(bid);
+    var hist = nbHistoryList();
     var h = '<div class="nb-board-top">' +
       '<div class="nb-board-titlewrap">' +
         '<span class="nb-board-kicker">📰 누적 5회 신문 도장판</span>' +
@@ -6045,9 +6086,11 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
       }
       h += '<button type="button" class="nb-btn-ghost" data-nb-action="new-board">🔄 새 판 시작하기</button>';
     } else {
+      if (n === 0 && hist.length) {
+        h += '<p class="nb-surprise is-open">🔄 지난 도장판을 5칸 다 채워서 새 도장판을 시작했어요! 이번 판도 화이팅 💪</p>';
+      }
       h += '<p class="nb-surprise">🎁 5칸을 다 채우면 깜짝 선물이 열려요!</p>';
     }
-    var hist = nbHistoryList();
     if (hist.length) {
       h += '<details class="nb-hist"><summary>📜 지난 완료 기록 (' + hist.length + '판)</summary>';
       hist.forEach(function (it) {
@@ -6057,12 +6100,13 @@ textarea.wl-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
       });
       h += '</details>';
     }
-    h += '<p class="nb-lock-note">🔐 찍은 도장 취소 · 새 판 시작하기는 엄마 확인(비밀번호)이 필요해요</p>';
+    h += '<p class="nb-lock-note">🔐 찍은 도장 취소 · 새 판 시작하기는 엄마 확인(비밀번호)이 필요해요<br>5칸을 다 채우고 깜짝 선물을 받으면 새 도장판이 저절로 시작돼요! 🚀</p>';
     return h;
   }
   function nbRenderBoard() {
     var wrap = document.getElementById("newsBoard");
     if (!wrap) return;
+    nbAutoNextBoard(true);
     var bid = nbBoardId();
     wrap.innerHTML = nbBoardHtml(bid);
     var card = document.getElementById("newsBoardCard");
