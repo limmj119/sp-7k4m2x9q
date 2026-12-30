@@ -4423,5 +4423,584 @@ window.J_ISSUES =
    "meaning": "한 번에 안 되더라도 끈기 있게 계속하면 결국 이루어진다는 뜻이에요.",
    "example": "40년을 기다린 해조류 연구와 15년 논쟁을 푼 천문학자들처럼, 우리도 한 번에 안 된다고 포기하지 말고 다시 도전해 봐요! 정말 열 번 찍어 안 넘어가는 나무는 없으니까요!"
   }
+ },
+ {
+  "id": "2026-12-31",
+  "no": 11,
+  "weekday": "목",
+  "dateLabel": "2026년 12월 31일 (목)",
+  "complete": true,
+  "news": [
+   {
+    "tag": "뉴스 1 · 우주 · 달 통신망",
+    "title": "달과 지구를 잇는 위성 605기, ‘루나링크’ 추진!",
+    "body": "우주 기업 스페이스X가 12월 28일(미국 시간) 미국 연방통신위원회(FCC)에 달과 지구를 잇는 위성 통신망 ‘루나링크’ 면허를 신청했어요. 달 표면에서 쓰는 달 궤도 위성 288기와, 지구와 달 사이 ‘시스루나’ 구간에 징검다리처럼 놓는 위성 317기, 모두 605기예요. 위성은 최대 5년 동안 쓰고 달 표면을 실시간으로 보여 주는 카메라도 달았어요. 발사 시기는 아직 정하지 않았답니다.",
+    "think": "생각해 봐요: 달에 간 우주비행사가 지구와 바로 영상 통화를 하려면 어떤 위성이 필요할까요?"
+   },
+   {
+    "tag": "뉴스 2 · 지구 · 인공지능",
+    "title": "AI로 전 세계 식물의 ‘광합성’을 1시간마다 계산!",
+    "body": "울산과학기술원(UNIST) 임정호 교수팀이 12월 22일, 세계 식물이 광합성으로 흡수하는 탄소량을 1시간마다 계산하는 AI ‘어댑트(ADAPT)’를 발표했어요. 인공위성이 본 식물 정보와 최근 15일의 기온·습도를 딥러닝으로 배우고, 2001~2024년 세계 316개 관측탑의 813만 건 자료로 연습했지요. 기존 자료 3종보다 오차가 26~32% 줄었고, 폭염·가뭄 때 식물이 탄소를 덜 흡수하는 모습도 찾아냈어요.",
+    "think": "생각해 봐요: 한낮에 더위를 먹은 식물이 광합성을 덜 하면 공기 속 이산화탄소는 어떻게 될까요?"
+   },
+   {
+    "tag": "뉴스 3 · 우주 · 생물",
+    "title": "1mm 미니 벌레, 7개월 우주 여행 마치고 귀환!",
+    "body": "영국 우주국의 지원으로 레스터대가 만들고 엑서터대가 이끈 초소형 우주 실험실 ‘페트리 포드’가 국제우주정거장(ISS) 바깥에 로봇 팔로 달려 7개월 동안 원격 실험을 했어요. 그 안에서 1mm 크기의 선충 ‘예쁜꼬마선충(C. elegans)’이 우주 방사선과 무중력을 견뎠지요. 4월 11일 우주로 떠나 수천만 마일을 날아간 뒤 12월 중순 태평양에 무사히 내렸어요. 이 실험은 달·화성에 오래 머무는 우주비행사의 건강을 지키는 데 쓰인답니다.",
+    "think": "생각해 봐요: 우주비행사가 오래 우주에 있으면 뼈와 근육에 어떤 일이 생길까요?"
+   }
+  ],
+  "history": [
+   {
+    "tag": "한국사 한 컷 · 12월 31일",
+    "title": "KBS TV, 채널 9번으로 첫 방송(1961)",
+    "body": "1961년 12월 31일 KBS TV가 채널 9번으로 정식 개국했어요. 12월 24일 시험 방송 뒤 새해 전날 정규 방송을 시작했지요. 흑백 화면으로 TV 방송 시대를 열었답니다."
+   },
+   {
+    "tag": "세계사 한 컷 · 12월 31일",
+    "title": "뉴욕 타임스스퀘어 첫 ‘볼 드롭’(1907)",
+    "body": "1907년 12월 31일 자정, 뉴욕 타임스스퀘어에서 새해를 알리는 공을 처음 내렸어요. 《뉴욕타임스》 발행인 아돌프 옥스가 시작한 이 행사는 지금도 이어진답니다."
+   }
+  ],
+  "phonics": [
+   {
+    "id": "p1",
+    "badge": "파닉스 1",
+    "title": "First & Ending Sounds",
+    "instruction": "Tap 🔊, listen to the word, and choose the missing letter! (Review: v, y, z, b, x)",
+    "items": [
+     {
+      "id": "p1-0",
+      "q": "① _ an  (first sound)",
+      "options": [
+       "v",
+       "f",
+       "b"
+      ],
+      "answer": "v",
+      "explain": "van(밴)은 승합차! 윗니로 아랫입술을 살짝 물며 v(브) 소리를 내요."
+     },
+     {
+      "id": "p1-1",
+      "q": "② _ ellow  (first sound)",
+      "options": [
+       "y",
+       "j",
+       "w"
+      ],
+      "answer": "y",
+      "explain": "yellow(옐로)는 노란색! y(여) 소리로 시작해요."
+     },
+     {
+      "id": "p1-2",
+      "q": "③ _ oo  (first sound)",
+      "options": [
+       "z",
+       "s",
+       "j"
+      ],
+      "answer": "z",
+      "explain": "zoo(주)는 동물원! 벌이 나는 ‘즈’ 소리 z예요."
+     },
+     {
+      "id": "p1-3",
+      "q": "④ _ ox  (first sound)",
+      "options": [
+       "b",
+       "d",
+       "p"
+      ],
+      "answer": "b",
+      "explain": "box(박스)는 상자! 첫소리는 b(브)예요."
+     },
+     {
+      "id": "p1-4",
+      "q": "⑤ bo _  (ending sound)",
+      "options": [
+       "x",
+       "s",
+       "k"
+      ],
+      "answer": "x",
+      "explain": "같은 box(박스)의 끝소리는 x(크스)! 첫소리 b와 끝소리 x를 꼭 구별해요."
+     },
+     {
+      "id": "p1-5",
+      "q": "⑥ _ ebra  (first sound)",
+      "options": [
+       "z",
+       "s",
+       "j"
+      ],
+      "answer": "z",
+      "explain": "zebra(지브라)는 얼룩말! z(즈) 소리예요."
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "badge": "파닉스 2",
+    "title": "Missing Vowel (a, e, i, o, u)",
+    "instruction": "Tap 🔊 and choose the missing vowel!",
+    "items": [
+     {
+      "id": "p2-0",
+      "q": "① b ___ x",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "o",
+      "explain": "b + o + x = box! 상자예요. box의 첫소리 b, 끝소리 x도 기억해요!"
+     },
+     {
+      "id": "p2-1",
+      "q": "② v ___ n",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "a",
+      "explain": "v + a + n = van! 승합차예요."
+     },
+     {
+      "id": "p2-2",
+      "q": "③ f ___ x",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "o",
+      "explain": "f + o + x = fox! 여우예요."
+     },
+     {
+      "id": "p2-3",
+      "q": "④ t ___ n",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "e",
+      "explain": "t + e + n = ten! 열(10)이에요."
+     },
+     {
+      "id": "p2-4",
+      "q": "⑤ r ___ n",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "u",
+      "explain": "r + u + n = run! 달리다예요."
+     },
+     {
+      "id": "p2-5",
+      "q": "⑥ z ___ p",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "i",
+      "explain": "z + i + p = zip! 지퍼예요."
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "badge": "파닉스 3",
+    "title": "Rhyming Pairs",
+    "instruction": "Tap 🔊 and pick the word with the same ending sound!",
+    "items": [
+     {
+      "id": "p3-0",
+      "q": "① Which word rhymes with van?",
+      "options": [
+       "fan",
+       "zoo",
+       "box"
+      ],
+      "answer": "fan",
+      "explain": "van과 fan은 둘 다 '-an(앤)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-1",
+      "q": "② Which word rhymes with box?",
+      "options": [
+       "fox",
+       "van",
+       "bee"
+      ],
+      "answer": "fox",
+      "explain": "box와 fox는 둘 다 '-ox(옥스)' 소리예요!"
+     },
+     {
+      "id": "p3-2",
+      "q": "③ Which word rhymes with zoo?",
+      "options": [
+       "too",
+       "see",
+       "fox"
+      ],
+      "answer": "too",
+      "explain": "zoo와 too는 둘 다 '-oo(우)' 소리로 끝나요!"
+     },
+     {
+      "id": "p3-3",
+      "q": "④ Which word rhymes with see?",
+      "options": [
+       "bee",
+       "box",
+       "van"
+      ],
+      "answer": "bee",
+      "explain": "see와 bee는 둘 다 '-ee(이)' 소리예요!"
+     },
+     {
+      "id": "p3-4",
+      "q": "⑤ Which word rhymes with feel?",
+      "options": [
+       "heel",
+       "fan",
+       "fox"
+      ],
+      "answer": "heel",
+      "explain": "feel과 heel은 둘 다 '-eel(일)' 소리로 끝나요! feel은 ‘느끼다’, see는 ‘보다’예요."
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "badge": "파닉스 4",
+    "title": "Read & Choose",
+    "instruction": "Tap 🔊, read the sentence or word, and pick the right one!",
+    "items": [
+     {
+      "id": "p4-0",
+      "q": "① I ___ a dog.",
+      "options": [
+       "see",
+       "feel"
+      ],
+      "answer": "see",
+      "explain": "see는 ‘봐요’, feel은 ‘느껴요’! 강아지를 눈으로 보니까 I see a dog예요."
+     },
+     {
+      "id": "p4-1",
+      "q": "② A red box ___ under the tree.",
+      "options": [
+       "is",
+       "are"
+      ],
+      "answer": "is",
+      "explain": "‘빨간 상자가 나무 아래에 있어요’는 A red box is under the tree! 작은 단어 is를 꼭 넣어요."
+     },
+     {
+      "id": "p4-2",
+      "q": "③ I look ___ at the window.",
+      "options": [
+       "up",
+       "down"
+      ],
+      "answer": "up",
+      "explain": "‘나는 위쪽 창문을 올려다봐요’는 I look up at the window! up을 빼먹지 않아요."
+     },
+     {
+      "id": "p4-3",
+      "q": "④ box — What does it mean?",
+      "options": [
+       "상자",
+       "승합차",
+       "동물원"
+      ],
+      "answer": "상자",
+      "explain": "box(박스)는 ‘상자’! 첫소리 b, 끝소리 x예요."
+     },
+     {
+      "id": "p4-4",
+      "q": "⑤ van — What does it mean?",
+      "options": [
+       "승합차",
+       "노란색",
+       "동물원"
+      ],
+      "answer": "승합차",
+      "explain": "van(밴)은 ‘승합차’! v(브) 소리로 시작해요."
+     },
+     {
+      "id": "p4-5",
+      "q": "⑥ zoo — What does it mean?",
+      "options": [
+       "동물원",
+       "상자",
+       "여우"
+      ],
+      "answer": "동물원",
+      "explain": "zoo(주)는 ‘동물원’! z(즈) 소리로 시작해요."
+     }
+    ]
+   }
+  ],
+  "sightWords": [
+   {
+    "word": "come",
+    "meaning": "~오다",
+    "sentence": "Come here, please.",
+    "quiz": {
+     "id": "sw-0",
+     "q": "___ here, please.",
+     "options": [
+      "Come",
+      "Go",
+      "See"
+     ],
+     "answer": "Come",
+     "explain": "come = ~오다. '이리 와 주세요!'"
+    }
+   },
+   {
+    "word": "here",
+    "meaning": "여기",
+    "sentence": "Here is my red box.",
+    "quiz": {
+     "id": "sw-1",
+     "q": "___ is my red box.",
+     "options": [
+      "Here",
+      "Where",
+      "There"
+     ],
+     "answer": "Here",
+     "explain": "here = 여기. '여기 내 빨간 상자가 있어요!'"
+    }
+   },
+   {
+    "word": "where",
+    "meaning": "어디에",
+    "sentence": "Where is my yellow van?",
+    "quiz": {
+     "id": "sw-2",
+     "q": "___ is my yellow van?",
+     "options": [
+      "Where",
+      "Here",
+      "Now"
+     ],
+     "answer": "Where",
+     "explain": "where = 어디에. '내 노란 승합차는 어디에 있나요?'"
+    }
+   },
+   {
+    "word": "there",
+    "meaning": "저기",
+    "sentence": "The zoo is over there.",
+    "quiz": {
+     "id": "sw-3",
+     "q": "The zoo is over ___.",
+     "options": [
+      "there",
+      "here",
+      "where"
+     ],
+     "answer": "there",
+     "explain": "there = 저기. '동물원은 저기 있어요!'"
+    }
+   },
+   {
+    "word": "now",
+    "meaning": "지금",
+    "sentence": "I can see it now.",
+    "quiz": {
+     "id": "sw-4",
+     "q": "I can see it ___.",
+     "options": [
+      "now",
+      "not",
+      "new"
+     ],
+     "answer": "now",
+     "explain": "now = 지금. '나는 지금 그것이 보여요!'"
+    }
+   }
+  ],
+  "wordBank": [
+   {
+    "en": "van",
+    "ko": "승합차",
+    "kind": "phonics"
+   },
+   {
+    "en": "yellow",
+    "ko": "노란색",
+    "kind": "phonics"
+   },
+   {
+    "en": "zoo",
+    "ko": "동물원",
+    "kind": "phonics"
+   },
+   {
+    "en": "box",
+    "ko": "상자",
+    "kind": "phonics"
+   },
+   {
+    "en": "zebra",
+    "ko": "얼룩말",
+    "kind": "phonics"
+   },
+   {
+    "en": "fox",
+    "ko": "여우",
+    "kind": "phonics"
+   },
+   {
+    "en": "ten",
+    "ko": "열(10)",
+    "kind": "phonics"
+   },
+   {
+    "en": "run",
+    "ko": "달리다",
+    "kind": "phonics"
+   },
+   {
+    "en": "zip",
+    "ko": "지퍼",
+    "kind": "phonics"
+   },
+   {
+    "en": "fan",
+    "ko": "부채, 선풍기",
+    "kind": "phonics"
+   },
+   {
+    "en": "too",
+    "ko": "또한, 너무",
+    "kind": "phonics"
+   },
+   {
+    "en": "bee",
+    "ko": "꿀벌",
+    "kind": "phonics"
+   },
+   {
+    "en": "see",
+    "ko": "보다, 봐요",
+    "kind": "phonics"
+   },
+   {
+    "en": "feel",
+    "ko": "느끼다",
+    "kind": "phonics"
+   },
+   {
+    "en": "heel",
+    "ko": "발뒤꿈치",
+    "kind": "phonics"
+   },
+   {
+    "en": "tree",
+    "ko": "나무",
+    "kind": "phonics"
+   },
+   {
+    "en": "window",
+    "ko": "창문",
+    "kind": "phonics"
+   },
+   {
+    "en": "dog",
+    "ko": "강아지",
+    "kind": "phonics"
+   },
+   {
+    "en": "is",
+    "ko": "~이다",
+    "kind": "phonics"
+   },
+   {
+    "en": "up",
+    "ko": "위로",
+    "kind": "phonics"
+   },
+   {
+    "en": "come",
+    "ko": "~오다",
+    "kind": "sight"
+   },
+   {
+    "en": "here",
+    "ko": "여기",
+    "kind": "sight"
+   },
+   {
+    "en": "where",
+    "ko": "어디에",
+    "kind": "sight"
+   },
+   {
+    "en": "there",
+    "ko": "저기",
+    "kind": "sight"
+   },
+   {
+    "en": "now",
+    "ko": "지금",
+    "kind": "sight"
+   }
+  ],
+  "noEnglishNote": "",
+  "newsQuiz": [
+   {
+    "q": "스페이스X가 FCC에 신청한 달·지구 통신망 ‘루나링크’의 위성은 모두 몇 기일까요?",
+    "options": [
+     "288기",
+     "605기"
+    ],
+    "answer": 1,
+    "explain": "달 궤도 288기 + 시스루나 구간 317기 = 모두 605기예요!"
+   },
+   {
+    "q": "UNIST의 AI ‘어댑트’가 식물 광합성량을 계산하는 시간 간격은?",
+    "options": [
+     "1시간",
+     "1년"
+    ],
+    "answer": 0,
+    "explain": "1시간마다 계산해 2001~2024년 24년치 자료를 만들었어요!"
+   },
+   {
+    "q": "7개월 우주 실험을 마치고 돌아온 1mm 선충이 있던 실험실 이름은?",
+    "options": [
+     "페트리 포드",
+     "루나링크"
+    ],
+    "answer": 0,
+    "explain": "12개 실험 방이 있는 ‘페트리 포드(Petri Pod)’예요. 루나링크는 스페이스X의 달 통신망이에요!"
+   }
+  ],
+  "proverb": {
+   "text": "시작이 반이다",
+   "meaning": "무슨 일이든 일단 시작하면 이미 절반은 이룬 것과 같다는 뜻이에요.",
+   "example": "2027년 새해를 앞두고 스페이스X도, UNIST 연구팀도 첫걸음을 뗐어요. 우리도 새해 계획을 오늘 ‘시작’해 봐요! 정말 시작이 반이니까요!"
+  }
  }
 ];
