@@ -11,6 +11,7 @@
 // (newsQuiz·proverb 는 없는 호가 있어도 오류 없이 생략됨)
 // (공개 미리보기에는 인쇄용 PDF 파일을 포함하지 않습니다.)
 window.J_ISSUES =
+
 [
  {
   "id": "2026-12-19",
@@ -5001,6 +5002,524 @@ window.J_ISSUES =
    "text": "시작이 반이다",
    "meaning": "무슨 일이든 일단 시작하면 이미 절반은 이룬 것과 같다는 뜻이에요.",
    "example": "2027년 새해를 앞두고 스페이스X도, UNIST 연구팀도 첫걸음을 뗐어요. 우리도 새해 계획을 오늘 ‘시작’해 봐요! 정말 시작이 반이니까요!"
+  }
+ },
+ {
+  "id": "2027-01-01",
+  "no": 12,
+  "weekday": "금",
+  "dateLabel": "2027년 1월 1일 (금)",
+  "complete": true,
+  "news": [
+   {
+    "tag": "뉴스 1 · 우주 · 망원경",
+    "title": "허블보다 100배 넓은 ‘로먼 망원경’ 첫 사진!",
+    "body": "NASA가 12월 7일 새 우주망원경 ‘낸시 그레이스 로먼’이 찍은 첫 사진 7장을 공개했어요. 지구에서 160만 km 떨어진 곳에서 허블보다 100배 넓은 하늘, 제임스 웹보다 50배 큰 사진을 찍을 수 있답니다. 별이 태어나는 ‘카리나 성운’의 넓은 하늘을 단 9시간 만에 찍었고, 우리은하 중심의 별 3억 개도 한 장에 담았어요. 보이지 않는 암흑물질의 비밀을 푸는 데 쓰인대요.",
+    "think": "넓은 하늘을 한 번에 찍는 우주 카메라가 있으면 어떤 좋은 점이 있을까요?"
+   },
+   {
+    "tag": "뉴스 2 · 우주 · 소행성",
+    "title": "소행성 ‘베누’ 먼지에서 생명 재료가 나왔어요!",
+    "body": "NASA의 오시리스-렉스 탐사선이 2023년 지구로 가져온 소행성 ‘베누’의 먼지에서 생명을 이루는 중요한 재료인 ‘인산에스테르’와 ‘폴리인산염’이 처음 발견됐어요. 이 물질들은 우리 몸의 설계도인 DNA와 에너지를 만드는 데 꼭 필요한 재료랍니다. 옛날 소행성의 물이 마르면서 진한 소금물 속에 모였다가 바위에 그대로 남은 거래요.",
+    "think": "지구 밖 소행성에도 생명의 재료가 있다면, 다른 별에도 생명이 있을까요?"
+   },
+   {
+    "tag": "뉴스 3 · 우주 · 토성의 달",
+    "title": "토성의 달 타이탄에서 ‘메탄이민’ 첫 발견!",
+    "body": "과학자들이 칠레의 거대한 전파망원경 ‘ALMA’로 토성의 가장 큰 달 타이탄의 하늘을 살펴보다가 ‘메탄이민’이라는 분자를 처음 찾아냈어요. 메탄이민은 탄소·수소·질소로 이뤄져 있는데, 우리 몸을 만드는 단백질의 재료(아미노산)로 바뀌기 바로 전 단계 물질이에요. 생명 그 자체는 아니지만, 생명이 생기는 첫걸음을 보여 주는 소중한 단서랍니다.",
+    "think": "우주에서 아주 작은 분자 신호를 찾아내려면 어떤 도구가 필요할까요?"
+   }
+  ],
+  "history": [
+   {
+    "tag": "한국사 한 컷 · 1월 1일",
+    "title": "조선, 양력(태양력)을 처음 쓴 날(1896)",
+    "body": "1896년 1월 1일 조선이 음력 대신 지금 우리가 쓰는 양력(태양력)을 공식 달력으로 쓰기 시작했어요. 이때부터 ‘건양’이라는 연호도 함께 썼답니다."
+   },
+   {
+    "tag": "세계사 한 컷 · 1월 1일",
+    "title": "최초의 왜행성 ‘세레스’ 발견(1801)",
+    "body": "1801년 1월 1일 이탈리아 천문학자 주세페 피아치가 화성과 목성 사이에서 작은 행성 ‘세레스’를 처음 찾았어요. 지금은 왜행성으로 불린답니다."
+   },
+   {
+    "tag": "초1 교과 연계 & 오늘의 속담",
+    "title": "천 리 길도 한 걸음부터",
+    "body": "국어(새해 다짐)·통합(달력과 계절). 로먼 망원경도 첫 사진으로 큰 우주 연구를 시작했어요. 작은 약속 하나부터 한 걸음씩 시작해 봐요!"
+   }
+  ],
+  "phonics": [
+   {
+    "id": "p1",
+    "badge": "파닉스 1",
+    "title": "First & Ending Sounds",
+    "instruction": "Tap 🔊, listen to the word, and choose the missing letter! (Review: v, y, z, b, x, s)",
+    "items": [
+     {
+      "id": "p1-0",
+      "q": "① _ an  (first sound)",
+      "options": [
+       "v",
+       "f",
+       "b"
+      ],
+      "answer": "v",
+      "explain": "van(밴)은 승합차! 윗니로 아랫입술을 살짝 물며 v(브) 소리를 내요."
+     },
+     {
+      "id": "p1-1",
+      "q": "② _ ellow  (first sound)",
+      "options": [
+       "y",
+       "j",
+       "w"
+      ],
+      "answer": "y",
+      "explain": "yellow(옐로)는 노란색! y(여) 소리로 시작해요."
+     },
+     {
+      "id": "p1-2",
+      "q": "③ _ ip  (first sound)",
+      "options": [
+       "z",
+       "s",
+       "j"
+      ],
+      "answer": "z",
+      "explain": "zip(집)은 지퍼! 벌이 나는 ‘즈’ 소리 z예요."
+     },
+     {
+      "id": "p1-3",
+      "q": "④ _ ox  (first sound)",
+      "options": [
+       "b",
+       "d",
+       "p"
+      ],
+      "answer": "b",
+      "explain": "box(박스)는 상자! 첫소리는 b(브)예요."
+     },
+     {
+      "id": "p1-4",
+      "q": "⑤ fo _  (ending sound)",
+      "options": [
+       "x",
+       "s",
+       "k"
+      ],
+      "answer": "x",
+      "explain": "fox(폭스)는 여우! 끝소리는 x(크스)예요."
+     },
+     {
+      "id": "p1-5",
+      "q": "⑥ _ tar  (first sound)",
+      "options": [
+       "s",
+       "z",
+       "f"
+      ],
+      "answer": "s",
+      "explain": "star(스타)는 별! s(스) 소리로 시작해요."
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "badge": "파닉스 2",
+    "title": "Missing Vowel (a, e, i, o, u)",
+    "instruction": "Tap 🔊 and choose the missing vowel!",
+    "items": [
+     {
+      "id": "p2-0",
+      "q": "① b ___ x",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "o",
+      "explain": "b + o + x = box! 상자예요."
+     },
+     {
+      "id": "p2-1",
+      "q": "② s ___ n",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "u",
+      "explain": "s + u + n = sun! 해(태양)예요."
+     },
+     {
+      "id": "p2-2",
+      "q": "③ v ___ n",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "a",
+      "explain": "v + a + n = van! 승합차예요."
+     },
+     {
+      "id": "p2-3",
+      "q": "④ b ___ g",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "i",
+      "explain": "b + i + g = big! 큰(크다)이에요."
+     },
+     {
+      "id": "p2-4",
+      "q": "⑤ r ___ d",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "e",
+      "explain": "r + e + d = red! 빨간색이에요."
+     },
+     {
+      "id": "p2-5",
+      "q": "⑥ t ___ p",
+      "options": [
+       "a",
+       "e",
+       "i",
+       "o",
+       "u"
+      ],
+      "answer": "o",
+      "explain": "t + o + p = top! 꼭대기·팽이예요."
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "badge": "파닉스 3",
+    "title": "Rhyming Pairs",
+    "instruction": "Tap 🔊 and choose the word that ends with the same sound!",
+    "items": [
+     {
+      "id": "p3-0",
+      "q": "① star →",
+      "options": [
+       "car",
+       "box",
+       "van"
+      ],
+      "answer": "car",
+      "explain": "star(별) - car(자동차)! 끝이 -ar 소리로 똑같아요."
+     },
+     {
+      "id": "p3-1",
+      "q": "② box →",
+      "options": [
+       "fox",
+       "sun",
+       "zoo"
+      ],
+      "answer": "fox",
+      "explain": "box(상자) - fox(여우)! 끝이 -ox 소리로 똑같아요."
+     },
+     {
+      "id": "p3-2",
+      "q": "③ van →",
+      "options": [
+       "pan",
+       "big",
+       "red"
+      ],
+      "answer": "pan",
+      "explain": "van(승합차) - pan(프라이팬)! 끝이 -an 소리로 똑같아요."
+     },
+     {
+      "id": "p3-3",
+      "q": "④ sun →",
+      "options": [
+       "run",
+       "car",
+       "see"
+      ],
+      "answer": "run",
+      "explain": "sun(해) - run(달리다)! 끝이 -un 소리로 똑같아요."
+     },
+     {
+      "id": "p3-4",
+      "q": "⑤ see →",
+      "options": [
+       "bee",
+       "top",
+       "box"
+      ],
+      "answer": "bee",
+      "explain": "see(보다) - bee(벌)! 끝이 -ee(이~) 소리로 똑같아요."
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "badge": "파닉스 4",
+    "title": "Read & Choose",
+    "instruction": "Read each sentence and choose the best word!",
+    "items": [
+     {
+      "id": "p4-0",
+      "q": "① I ___ a big star in the sky.",
+      "options": [
+       "see",
+       "feel"
+      ],
+      "answer": "see",
+      "explain": "눈으로 별을 ‘보다’는 see! (feel은 마음·몸으로 ‘느끼다’예요.)"
+     },
+     {
+      "id": "p4-1",
+      "q": "② A red box ___ under the tree.",
+      "options": [
+       "is",
+       "are"
+      ],
+      "answer": "is",
+      "explain": "상자가 하나(A red box)일 때는 is를 써요!"
+     },
+     {
+      "id": "p4-2",
+      "q": "③ I look ___ at the yellow sun.",
+      "options": [
+       "up",
+       "down"
+      ],
+      "answer": "up",
+      "explain": "하늘의 해를 볼 때는 ‘위로(up)’ 올려다봐요!"
+     },
+     {
+      "id": "p4-3",
+      "q": "④ I ___ happy on New Year's Day!",
+      "options": [
+       "feel",
+       "see"
+      ],
+      "answer": "feel",
+      "explain": "기분이 행복하다고 ‘느끼다’는 feel!"
+     },
+     {
+      "id": "p4-4",
+      "q": "⑤ star",
+      "options": [
+       "별",
+       "상자",
+       "승합차"
+      ],
+      "answer": "별",
+      "explain": "star는 밤하늘에 반짝이는 ‘별’이에요."
+     },
+     {
+      "id": "p4-5",
+      "q": "⑥ sky",
+      "options": [
+       "하늘",
+       "바다",
+       "동물원"
+      ],
+      "answer": "하늘",
+      "explain": "sky는 구름과 해, 별이 있는 ‘하늘’이에요."
+     }
+    ]
+   }
+  ],
+  "sightWords": [
+   {
+    "word": "new",
+    "ko": "새로운",
+    "sentence": "Happy New Year!"
+   },
+   {
+    "word": "big",
+    "ko": "큰",
+    "sentence": "I see a big star."
+   },
+   {
+    "word": "look",
+    "ko": "보다",
+    "sentence": "Look up at the sky."
+   },
+   {
+    "word": "good",
+    "ko": "좋은",
+    "sentence": "Have a good day!"
+   },
+   {
+    "word": "jump",
+    "ko": "뛰다",
+    "sentence": "I can jump up high."
+   }
+  ],
+  "wordBank": [
+   {
+    "en": "van",
+    "ko": "승합차",
+    "kind": "phonics"
+   },
+   {
+    "en": "yellow",
+    "ko": "노란색",
+    "kind": "phonics"
+   },
+   {
+    "en": "zip",
+    "ko": "지퍼",
+    "kind": "phonics"
+   },
+   {
+    "en": "box",
+    "ko": "상자",
+    "kind": "phonics"
+   },
+   {
+    "en": "fox",
+    "ko": "여우",
+    "kind": "phonics"
+   },
+   {
+    "en": "star",
+    "ko": "별",
+    "kind": "phonics"
+   },
+   {
+    "en": "sun",
+    "ko": "해(태양)",
+    "kind": "phonics"
+   },
+   {
+    "en": "red",
+    "ko": "빨간색",
+    "kind": "phonics"
+   },
+   {
+    "en": "top",
+    "ko": "꼭대기",
+    "kind": "phonics"
+   },
+   {
+    "en": "car",
+    "ko": "자동차",
+    "kind": "phonics"
+   },
+   {
+    "en": "pan",
+    "ko": "프라이팬",
+    "kind": "phonics"
+   },
+   {
+    "en": "run",
+    "ko": "달리다",
+    "kind": "phonics"
+   },
+   {
+    "en": "see",
+    "ko": "보다",
+    "kind": "phonics"
+   },
+   {
+    "en": "feel",
+    "ko": "느끼다",
+    "kind": "phonics"
+   },
+   {
+    "en": "bee",
+    "ko": "벌",
+    "kind": "phonics"
+   },
+   {
+    "en": "sky",
+    "ko": "하늘",
+    "kind": "phonics"
+   },
+   {
+    "en": "is",
+    "ko": "~이다",
+    "kind": "phonics"
+   },
+   {
+    "en": "up",
+    "ko": "위로",
+    "kind": "phonics"
+   },
+   {
+    "en": "new",
+    "ko": "새로운",
+    "kind": "sight"
+   },
+   {
+    "en": "big",
+    "ko": "큰",
+    "kind": "sight"
+   },
+   {
+    "en": "look",
+    "ko": "보다",
+    "kind": "sight"
+   },
+   {
+    "en": "good",
+    "ko": "좋은",
+    "kind": "sight"
+   },
+   {
+    "en": "jump",
+    "ko": "뛰다",
+    "kind": "sight"
+   }
+  ],
+  "noEnglishNote": "",
+  "newsQuiz": [
+   {
+    "q": "로먼 우주망원경은 허블 망원경보다 하늘을 몇 배나 더 넓게 찍을 수 있을까요?",
+    "options": [
+     "10배",
+     "100배"
+    ],
+    "answer": 1,
+    "explain": "로먼 우주망원경은 허블보다 무려 100배 넓은 하늘, 제임스 웹보다 50배 큰 사진을 찍을 수 있어요!"
+   },
+   {
+    "q": "NASA 탐사선이 소행성 ‘베누’에서 가져온 먼지에서 무엇의 재료가 발견됐을까요?",
+    "options": [
+     "생명(DNA·에너지)",
+     "장난감 자동차"
+    ],
+    "answer": 0,
+    "explain": "DNA·RNA의 뼈대를 이루는 인산에스테르와 세포 에너지 ATP의 재료인 폴리인산염이 발견됐어요!"
+   },
+   {
+    "q": "토성의 달 ‘타이탄’ 대기에서 처음 찾은 ‘메탄이민’은 어떤 망원경으로 보았을까요?",
+    "options": [
+     "ALMA 전파망원경",
+     "돋보기"
+    ],
+    "answer": 0,
+    "explain": "칠레 아타카마 사막에 있는 거대한 ALMA 전파망원경으로 고유한 3개 스펙트럼 신호를 찾아냈어요!"
+   }
+  ],
+  "proverb": {
+   "text": "천 리 길도 한 걸음부터",
+   "meaning": "아무리 크고 먼 일이라도 첫걸음을 내디뎌야 이룰 수 있다는 뜻이에요.",
+   "example": "새해 첫날이에요! 로먼 망원경도 우주에서 첫 사진을 찍으며 큰 연구를 시작했듯, 우리도 오늘 작은 약속 하나부터 한 걸음씩 시작해 봐요!"
   }
  }
 ];
